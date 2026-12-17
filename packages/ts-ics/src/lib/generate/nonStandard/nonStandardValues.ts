@@ -4,6 +4,7 @@ import type {
 } from "@/types/nonStandard/nonStandardValues";
 import { generateIcsLine } from "../utils/addLine";
 import { generateIcsOptions } from "../utils/generateOptions";
+import { assertIcsName } from "../utils/sanitize";
 
 export const generateNonStandardValues = <T extends NonStandardValuesGeneric>(
   nonStandardValues?: T,
@@ -18,7 +19,7 @@ export const generateNonStandardValues = <T extends NonStandardValuesGeneric>(
 
     if (!option) {
       nonStandardValuesString += generateIcsLine(
-        toUpperCase(key),
+        assertIcsName(toUpperCase(key)),
         value?.toString()
       );
       return;
@@ -29,7 +30,7 @@ export const generateNonStandardValues = <T extends NonStandardValuesGeneric>(
     if (!line) return;
 
     nonStandardValuesString += generateIcsLine(
-      option.name,
+      assertIcsName(option.name),
       line.value,
       line.options
         ? generateIcsOptions(

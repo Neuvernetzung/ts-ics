@@ -2,7 +2,9 @@ import { CRLF_BREAK, CRLF_BREAK_REGEX, MAX_LINE_LENGTH } from "@/constants";
 
 const MAX_ONE_BYTE_CODE_UNIT = 0x7f;
 const MAX_TWO_BYTE_CODE_UNIT = 0x7ff;
-// A raw line feed is escaped later on, so it reserves two bytes.
+// Generated lines never contain a raw line feed (text is escaped and
+// formatIcsLine strips line breaks), but formatLines may be called with
+// unescaped text directly; reserve two bytes for its "\n" escape then.
 const LINE_FEED_LENGTH = 2;
 // A surrogate pair (a code point outside the BMP) is four bytes in UTF-8.
 const SURROGATE_PAIR_LENGTH = 4;

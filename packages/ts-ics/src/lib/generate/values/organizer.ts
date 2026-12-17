@@ -7,11 +7,12 @@ import { generateIcsOptions } from "../utils/generateOptions";
 export const generateIcsOrganizer = (organizer: IcsOrganizer) => {
   const options = generateIcsOptions(
     [
-      organizer.dir && { key: "DIR", value: `"${organizer.dir}"` },
+      organizer.dir && { key: "DIR", value: organizer.dir, quoted: true },
       organizer.name && { key: "CN", value: organizer.name },
       organizer.sentBy && {
         key: "SENT-BY",
         value: generateIcsMail(organizer.sentBy),
+        quoted: true,
       },
     ].filter((v) => !!v)
   );

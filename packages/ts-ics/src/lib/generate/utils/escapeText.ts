@@ -4,9 +4,10 @@
 //    ; \\ encodes \, \N or \n encodes newline
 //    ; \; encodes ;, \, encodes ,
 //    ; Note: A COLON character in a TEXT property value SHALL NOT be escaped
-export const escapeTextString = (inputString: string) => {
-  return inputString.replace(/([\\;,])|(\n)/g, (_m, g1) => {
-    if (g1) return `\\${g1}`;
-    return "\\n";
-  });
-};
+//
+// TSAFE-CHAR excludes CONTROL characters (except HTAB), so CRLF, a bare CR and
+// a bare LF are all encoded as "\n" and other control characters are dropped.
+import { replaceLineBreaksAndControls } from "./sanitize";
+
+export const escapeTextString = (inputString: string) =>
+  replaceLineBreaksAndControls(inputString.replace(/[\\;,]/g, "\\$&"), "\\n");
