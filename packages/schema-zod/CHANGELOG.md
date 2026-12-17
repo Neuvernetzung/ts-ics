@@ -1,5 +1,12 @@
 # @ts-ics/schema-zod
 
+## 2.4.10
+
+### Patch Changes
+
+- Updated dependencies [4304896]
+  - ts-ics@2.4.10
+
 ## 2.4.9
 
 ### Patch Changes
