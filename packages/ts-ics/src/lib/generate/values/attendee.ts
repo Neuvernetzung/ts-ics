@@ -7,21 +7,24 @@ import { generateIcsOptions } from "../utils/generateOptions";
 export const generateIcsAttendee = (attendee: IcsAttendee, key: string) => {
   const options = generateIcsOptions(
     [
-      attendee.dir && { key: "DIR", value: `"${attendee.dir}"` },
+      attendee.dir && { key: "DIR", value: attendee.dir, quoted: true },
       attendee.delegatedFrom && {
         key: "DELEGATED-FROM",
-        value: generateIcsMail(attendee.delegatedFrom, true),
+        value: generateIcsMail(attendee.delegatedFrom),
+        quoted: true,
       },
       attendee.member && {
         key: "MEMBER",
-        value: generateIcsMail(attendee.member, true),
+        value: generateIcsMail(attendee.member),
+        quoted: true,
       },
       attendee.role && { key: "ROLE", value: attendee.role },
       attendee.name && { key: "CN", value: attendee.name },
       attendee.partstat && { key: "PARTSTAT", value: attendee.partstat },
       attendee.sentBy && {
         key: "SENT-BY",
-        value: generateIcsMail(attendee.sentBy, true),
+        value: generateIcsMail(attendee.sentBy),
+        quoted: true,
       },
       attendee.rsvp !== undefined &&
         (attendee.rsvp === true || attendee.rsvp === false) && {

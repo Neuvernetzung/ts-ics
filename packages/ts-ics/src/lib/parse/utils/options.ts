@@ -10,6 +10,15 @@ export const removeDoubleQuotesFromString = (str: string) => {
   return str;
 };
 
+// https://www.rfc-editor.org/rfc/rfc6868
+// ^^ -> ^, ^n -> newline, ^' -> "; any other ^ is kept as is.
+export const unescapeParameterValue = (str: string) =>
+  str.replace(/\^([\^n'])/g, (_m, char: string) => {
+    if (char === "n") return "\n";
+    if (char === "'") return '"';
+    return "^";
+  });
+
 export const getOptions = <TKey extends string>(optionsStrings: string[]) =>
   optionsStrings.map((option) => {
     const [property, ...valueArray] = option.split(EQUAL_SIGN);
@@ -18,7 +27,7 @@ export const getOptions = <TKey extends string>(optionsStrings: string[]) =>
 
     return {
       property: property as TKey,
-      value: removeDoubleQuotesFromString(value),
+      value: unescapeParameterValue(removeDoubleQuotesFromString(value)),
     };
   }, {});
 

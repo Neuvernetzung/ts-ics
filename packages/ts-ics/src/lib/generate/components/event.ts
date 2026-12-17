@@ -60,7 +60,7 @@ export const generateIcsEvent = <T extends NonStandardValuesGeneric>(
           icsKey,
           value,
           event.descriptionAltRep
-            ? [{ key: "ALTREP", value: `"${event.descriptionAltRep}"` }]
+            ? [{ key: "ALTREP", value: event.descriptionAltRep, quoted: true }]
             : undefined
         ),
       location: ({ icsKey, value }) => generateIcsText(icsKey, value),

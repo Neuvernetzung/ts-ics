@@ -1,14 +1,20 @@
+import { EQUAL_SIGN, SEMICOLON } from "@/constants";
 import type { IcsRecurrenceRule } from "@/types";
 
 import { generateIcsLine } from "../utils/addLine";
-import { generateIcsOptions } from "../utils/generateOptions";
+import type { GenerateIcsOptionsProps } from "../utils/generateOptions";
 import { generateIcsWeekdayNumber } from "../values/weekdayNumber";
 import { generateIcsDate, generateIcsUtcDateTime } from "./date";
+
+// RRULE parts belong to the RECUR property value, not to the parameters,
+// so they must not be escaped or quoted like parameter values.
+const generateRecurParts = (parts: GenerateIcsOptionsProps) =>
+  parts.map((part) => `${part.key}${EQUAL_SIGN}${part.value}`).join(SEMICOLON);
 
 export const generateIcsRecurrenceRule = (value: IcsRecurrenceRule) => {
   let icsString = "";
 
-  const options = generateIcsOptions(
+  const options = generateRecurParts(
     [
       value.frequency && { key: "FREQ", value: value.frequency },
       value.byDay && {

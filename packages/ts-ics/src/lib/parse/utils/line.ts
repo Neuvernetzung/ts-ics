@@ -30,13 +30,39 @@ export const separateValue = (line: string) => {
   return { property, value };
 };
 
+// Parameter values may be quoted and then contain ";" (RFC 5545 3.1).
+export const splitOutsideQuotes = (input: string, separator: string) => {
+  const parts: string[] = [];
+  let isInsideQuotes = false;
+  let current = "";
+
+  for (const char of input) {
+    if (char === QUOTE) isInsideQuotes = !isInsideQuotes;
+
+    if (char === separator && !isInsideQuotes) {
+      parts.push(current);
+      current = "";
+      continue;
+    }
+
+    current += char;
+  }
+
+  parts.push(current);
+
+  return parts;
+};
+
 export const getLine = <TKey extends string>(
   line: string
 ): GetLineProps<TKey> => {
   const { property, value } = separateValue(line);
 
   if (property.includes(SEMICOLON)) {
-    const [splittedProperty, ...optionStrings] = property.split(SEMICOLON);
+    const [splittedProperty, ...optionStrings] = splitOutsideQuotes(
+      property,
+      SEMICOLON
+    );
 
     const options = splitOptions(optionStrings);
 
