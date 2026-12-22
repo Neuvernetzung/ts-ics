@@ -1,26 +1,114 @@
 name: Benchmark
 
 on:
+  pull_request:
+    branches:
+      - master
   push:
     branches:
-      - "**"
-      - "!master"
+      - master
 
-permissions:
-  # allow posting comments to pull request
-  pull-requests: write
+concurrency:
+  group: benchmark-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  benchmark:
+  # Measures the base branch and the pull request on the same runner and comments the comparison.
+  compare:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      ROUNDS: 3
+    steps:
+      - name: Checkout pull request
+        uses: actions/checkout@v5
+        with:
+          path: head
+          persist-credentials: false
+
+      - name: Checkout base branch
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: "npm"
+          cache-dependency-path: |
+            head/package-lock.json
+            base/package-lock.json
+
+      - name: Install and build pull request
+        working-directory: head
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install and build base branch
+        working-directory: base
+        run: |
+          npm ci
+          npm run build
+
+      # The benchmark script and fixtures of the pull request run against both builds,
+      # alternating between them so drifts of the runner affect both sides alike.
+      - name: Run benchmarks
+        working-directory: head
+        run: |
+          mkdir -p "$RUNNER_TEMP/bench"
+          for round in $(seq 1 "$ROUNDS"); do
+            BENCH_PACKAGES_ROOT="$GITHUB_WORKSPACE/base" BENCH_OUTPUT="$RUNNER_TEMP/bench/base-$round.json" node benchmark/index.js
+            BENCH_PACKAGES_ROOT="$GITHUB_WORKSPACE/head" BENCH_OUTPUT="$RUNNER_TEMP/bench/head-$round.json" node benchmark/index.js
+          done
+
+      - name: Compare results
+        working-directory: head
+        run: |
+          args=()
+          for round in $(seq 1 "$ROUNDS"); do
+            args+=(--base "$RUNNER_TEMP/bench/base-$round.json" --head "$RUNNER_TEMP/bench/head-$round.json")
+          done
+          node benchmark/compare.js "${args[@]}" > "$RUNNER_TEMP/bench/comment.md"
+          cat "$RUNNER_TEMP/bench/comment.md" >> "$GITHUB_STEP_SUMMARY"
+
+      # Updates the previous benchmark comment instead of adding a new one on every push.
+      # Pull requests from forks get a read-only token, so they only get the job summary.
+      - name: Comment on pull request
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          body="$RUNNER_TEMP/bench/comment.md"
+          comment_id=$(gh api --paginate "repos/$REPO/issues/$PR/comments" \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- ts-ics-benchmark -->"))) | .id' | head -n 1)
+          if [ -n "$comment_id" ]; then
+            gh api --method PATCH "repos/$REPO/issues/comments/$comment_id" -F "body=@$body" > /dev/null
+          else
+            gh api --method POST "repos/$REPO/issues/$PR/comments" -F "body=@$body" > /dev/null
+          fi
+
+  # Keeps the history of the master branch and alerts on regressions between its commits.
+  history:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v5
         with:
-          fetch-depth: 0
           persist-credentials: false
 
-      - name: NodeJs aufsetzen
+      - name: Set up Node.js
         uses: actions/setup-node@v5
         with:
           node-version: 24
@@ -34,13 +122,16 @@ jobs:
 
       - name: Run benchmark
         run: npm run benchmark
-      # Download previous benchmark result from cache (if exists)
-      - name: Download previous benchmark data
+
+      # A cache entry is immutable, so every run saves a new one and restores the latest by prefix.
+      - name: Restore previous benchmark data
         uses: actions/cache@v4
         with:
           path: ./cache
-          key: ${{ runner.os }}-benchmark
-      # Run `github-action-benchmark` action
+          key: ${{ runner.os }}-benchmark-${{ github.run_id }}
+          restore-keys: |
+            ${{ runner.os }}-benchmark-
+
       - name: Store benchmark result
         uses: benchmark-action/github-action-benchmark@v1
         with:
