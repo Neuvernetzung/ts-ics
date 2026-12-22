@@ -1,13 +1,9 @@
-import {
-  createGetRegex,
-  createReplaceRegex,
-  type IcsComponent,
-} from "@/constants";
+import type { IcsComponent } from "@/constants";
 import type { IcsTimezone, Line, UnknownTimezoneBehavior } from "@/types";
+import type { IcsComponentInput, IcsComponentNode } from "@/types/parse";
 
 import { createRecord } from "../utils/createRecord";
-import { getLine } from "../utils/line";
-import { splitLines } from "../utils/splitLines";
+import { resolveIcsComponent } from "../utils/componentTree";
 import { standardValidate } from "../utils/standardValidate";
 import type {
   NonStandardValuesGeneric,
@@ -24,7 +20,8 @@ type ConvertIcsComponentProps<
   TNonStandard extends NonStandardValuesGeneric,
   TNestedIcsComponent extends IcsComponent
 > = {
-  icsComponent: IcsComponent;
+  /** Expected component name(s); used to pick the component when the input is a string. */
+  icsComponent: IcsComponent | readonly IcsComponent[];
   objectKeyMap: Partial<Omit<Record<string, keyof TData>, "nonStandard">>;
   defaultValues?: Partial<TData>;
   convertValues: {
@@ -43,7 +40,7 @@ type ConvertIcsComponentProps<
         | NoInfer<TNestedIcsComponent>
         | NoInfer<TNestedIcsComponent>[];
       convert: (
-        childRawString: string,
+        childComponent: IcsComponentNode,
         options: NoInfer<{
           data: Partial<TData>;
         }>
@@ -61,50 +58,29 @@ export const _convertIcsComponent = <
   TNestedIcsComponent extends IcsComponent
 >(
   schema: StandardSchemaV1<TData> | undefined,
-  rawString: string,
+  input: IcsComponentInput,
   options: ConvertIcsComponentProps<TData, TNonStandard, TNestedIcsComponent>
 ): TData => {
-  const cleanedFileString = rawString.replace(
-    createReplaceRegex(options?.icsComponent),
-    ""
-  );
-
-  const childComponentIcsComponents = [
-    ...new Set(
-      Object.values<{
-        icsComponent: IcsComponent | IcsComponent[];
-      }>(options.childComponents || {}).flatMap(
-        ({ icsComponent }) => icsComponent
-      )
-    ),
-  ];
-
-  const lineStrings = splitLines(
-    childComponentIcsComponents.reduce((prevString, icsComponent) => {
-      return prevString.replace(createGetRegex(icsComponent), "");
-    }, cleanedFileString)
-  );
+  const component = resolveIcsComponent(input, options.icsComponent);
 
   const data: Partial<TData> = options.defaultValues || {};
 
   const nonStandardValues = createRecord<Line>();
 
-  lineStrings.forEach((lineString) => {
-    const { property, line } = getLine(lineString);
-
+  for (const { property, line } of component.properties) {
     if (valueIsNonStandard(property)) {
       nonStandardValues[property] = line;
     }
 
     const objectKey = options.objectKeyMap[property];
 
-    if (!objectKey) return; // unknown Object key
+    if (!objectKey) continue; // unknown Object key
 
     const convertArrayFunction = options.convertArrayValues?.[objectKey];
 
     if (convertArrayFunction) {
       const arrayValue = convertArrayFunction({ line });
-      if (arrayValue === undefined || arrayValue === null) return;
+      if (arrayValue === undefined || arrayValue === null) continue;
 
       if (
         data[objectKey] === undefined ||
@@ -120,62 +96,57 @@ export const _convertIcsComponent = <
       } else {
         (data[objectKey] as unknown[]).push(arrayValue);
       }
-      return;
+      continue;
     }
 
     const convertValue = options.convertValues?.[objectKey];
 
     if (convertValue) {
       const value = convertValue({ line });
-      if (value === undefined || value === null) return;
+      if (value === undefined || value === null) continue;
 
       data[objectKey] = value as TData[keyof TData];
-      return;
+      continue;
     }
 
     data[objectKey] = line.value as TData[keyof TData]; // Set fallback string value
-  });
+  }
 
   const childComponents = options.childComponents;
-  const childComponentKeys = childComponents
-    ? (Object.keys(childComponents || {}) as (keyof typeof childComponents)[])
-    : [];
 
-  if (childComponents && childComponentKeys.length > 0) {
-    childComponentKeys.forEach((childComponentKey) => {
-      const childComponentFunction = childComponents?.[childComponentKey];
+  if (childComponents && component.components.length > 0) {
+    // Keys are converted in declaration order, e.g. timezones before the events that use them.
+    for (const childComponentKey of Object.keys(
+      childComponents
+    ) as (keyof typeof childComponents)[]) {
+      const childComponentFunction = childComponents[childComponentKey];
 
-      if (!childComponentFunction) return;
+      if (!childComponentFunction) continue;
 
-      const icsComponents = Array.isArray(childComponentFunction.icsComponent)
+      const icsComponents: readonly string[] = Array.isArray(
+        childComponentFunction.icsComponent
+      )
         ? childComponentFunction.icsComponent
         : [childComponentFunction.icsComponent];
 
       const childData: unknown[] = [];
 
-      const rawChildStrings: RegExpExecArray[] = [];
+      // Children in document order. Components without a converter stay in the tree only.
+      for (const childComponent of component.components) {
+        if (!icsComponents.includes(childComponent.name)) continue;
 
-      icsComponents.forEach((icsComponent) => {
-        rawChildStrings.push(
-          ...cleanedFileString.matchAll(createGetRegex(icsComponent))
-        );
-      });
-
-      const childStrings = rawChildStrings.map((match) => match[0]);
-
-      childStrings.forEach((childString) => {
-        const childValue = childComponentFunction.convert(childString, {
+        const childValue = childComponentFunction.convert(childComponent, {
           data,
         });
 
-        if (!childValue) return;
+        if (!childValue) continue;
 
         childData.push(childValue);
-      });
+      }
 
-      if (childData.length === 0) return;
+      if (childData.length === 0) continue;
       data[childComponentKey] = childData as TData[keyof TData];
-    });
+    }
   }
 
   const validatedData = standardValidate(schema, data as TData);

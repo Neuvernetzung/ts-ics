@@ -20,9 +20,9 @@ import { _convertIcsComponent } from "./_component";
 export const convertIcsCalendar = <T extends NonStandardValuesGeneric>(
   ...args: Parameters<ConvertCalendar<T>>
 ): ReturnType<ConvertCalendar<T>> => {
-  const [schema, calendarString, options] = args;
+  const [schema, input, options] = args;
 
-  return _convertIcsComponent(schema, calendarString, {
+  return _convertIcsComponent(schema, input, {
     icsComponent: VCALENDAR_OBJECT_KEY,
     objectKeyMap: VCALENDAR_TO_OBJECT_KEYS,
     convertValues: {
@@ -31,15 +31,15 @@ export const convertIcsCalendar = <T extends NonStandardValuesGeneric>(
     childComponents: {
       timezones: {
         icsComponent: VTIMEZONE_OBJECT_KEY,
-        convert: (rawTimezoneString) =>
-          convertIcsTimezone(undefined, rawTimezoneString, {
+        convert: (timezoneComponent) =>
+          convertIcsTimezone(undefined, timezoneComponent, {
             nonStandard: options?.nonStandard,
           }),
       },
       events: {
         icsComponent: VEVENT_OBJECT_KEY,
-        convert: (rawEventString, { data }) =>
-          convertIcsEvent(undefined, rawEventString, {
+        convert: (eventComponent, { data }) =>
+          convertIcsEvent(undefined, eventComponent, {
             nonStandard: options?.nonStandard,
             timezones: data.timezones,
             onUnknownTimezone: options?.onUnknownTimezone,
@@ -47,8 +47,8 @@ export const convertIcsCalendar = <T extends NonStandardValuesGeneric>(
       },
       todos: {
         icsComponent: VTODO_OBJECT_KEY,
-        convert: (rawTodoString, { data }) =>
-          convertIcsTodo(undefined, rawTodoString, {
+        convert: (todoComponent, { data }) =>
+          convertIcsTodo(undefined, todoComponent, {
             nonStandard: options?.nonStandard,
             timezones: data.timezones,
             onUnknownTimezone: options?.onUnknownTimezone,
@@ -56,8 +56,8 @@ export const convertIcsCalendar = <T extends NonStandardValuesGeneric>(
       },
       journals: {
         icsComponent: VJOURNAL_OBJECT_KEY,
-        convert: (rawJournalString, { data }) =>
-          convertIcsJournal(undefined, rawJournalString, {
+        convert: (journalComponent, { data }) =>
+          convertIcsJournal(undefined, journalComponent, {
             nonStandard: options?.nonStandard,
             timezones: data.timezones,
             onUnknownTimezone: options?.onUnknownTimezone,
@@ -65,8 +65,8 @@ export const convertIcsCalendar = <T extends NonStandardValuesGeneric>(
       },
       freeBusy: {
         icsComponent: VFREEBUSY_OBJECT_KEY,
-        convert: (rawFreeBusyString, { data }) =>
-          convertIcsFreeBusy(undefined, rawFreeBusyString, {
+        convert: (freeBusyComponent, { data }) =>
+          convertIcsFreeBusy(undefined, freeBusyComponent, {
             nonStandard: options?.nonStandard,
             timezones: data.timezones,
             onUnknownTimezone: options?.onUnknownTimezone,

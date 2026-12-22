@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 
-import { createGetRegex, VTIMEZONE_OBJECT_KEY } from "@/constants";
+import { VTIMEZONE_OBJECT_KEY } from "@/constants";
+import { parseIcsComponentTree } from "@/lib/parse/utils/componentTree";
 import { convertIcsTimezone } from "@/lib";
 import { convertIcsTimeStamp } from "@/lib/parse/values/timeStamp";
 import { getLine } from "@/lib/parse/utils/line";
@@ -53,13 +54,9 @@ it("Test Ics Timestamp Parse - IcsTimezones - Standard", async () => {
     `${__dirname}/fixtures/timezones.ics`,
     "utf8"
   );
-  const timezoneStrings = [
-    ...timezoneString.matchAll(createGetRegex(VTIMEZONE_OBJECT_KEY)),
-  ].map((match) => match[0]);
-
-  const timezones = timezoneStrings.map((timezoneString) =>
-    convertIcsTimezone(undefined, timezoneString)
-  );
+  const timezones = parseIcsComponentTree(timezoneString)
+    .components.filter(({ name }) => name === VTIMEZONE_OBJECT_KEY)
+    .map((timezone) => convertIcsTimezone(undefined, timezone));
 
   const { line } = getLine(timestamp);
 
@@ -80,13 +77,9 @@ it("Test Ics Timestamp Parse - IcsTimezones - Daylight", async () => {
     `${__dirname}/fixtures/timezones.ics`,
     "utf8"
   );
-  const timezoneStrings = [
-    ...timezoneString.matchAll(createGetRegex(VTIMEZONE_OBJECT_KEY)),
-  ].map((match) => match[0]);
-
-  const timezones = timezoneStrings.map((timezoneString) =>
-    convertIcsTimezone(undefined, timezoneString)
-  );
+  const timezones = parseIcsComponentTree(timezoneString)
+    .components.filter(({ name }) => name === VTIMEZONE_OBJECT_KEY)
+    .map((timezone) => convertIcsTimezone(undefined, timezone));
 
   const { line } = getLine(timestamp);
 

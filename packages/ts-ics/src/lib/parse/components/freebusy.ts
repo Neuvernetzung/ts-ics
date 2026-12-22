@@ -13,9 +13,9 @@ import { convertIcsText } from "../values";
 export const convertIcsFreeBusy = <T extends NonStandardValuesGeneric>(
   ...args: Parameters<ConvertFreeBusy<T>>
 ): ReturnType<ConvertFreeBusy<T>> => {
-  const [schema, rawFreeBusyString, options] = args;
+  const [schema, input, options] = args;
 
-  return _convertIcsComponent(schema, rawFreeBusyString, {
+  return _convertIcsComponent(schema, input, {
     icsComponent: VFREEBUSY_OBJECT_KEY,
     objectKeyMap: VFREEBUSY_TO_OBJECT_KEYS,
     convertValues: {

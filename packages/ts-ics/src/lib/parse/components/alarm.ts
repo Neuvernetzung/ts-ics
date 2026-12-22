@@ -13,9 +13,9 @@ import { convertIcsInteger, convertIcsText } from "../values";
 export const convertIcsAlarm = <T extends NonStandardValuesGeneric>(
   ...args: Parameters<ConvertAlarm<T>>
 ): ReturnType<ConvertAlarm<T>> => {
-  const [schema, rawAlarmString, options] = args;
+  const [schema, input, options] = args;
 
-  return _convertIcsComponent(schema, rawAlarmString, {
+  return _convertIcsComponent(schema, input, {
     icsComponent: VALARM_OBJECT_KEY,
     objectKeyMap: VALARM_TO_OBJECT_KEYS,
     convertValues: {

@@ -22,11 +22,11 @@ import { convertIcsText } from "../values";
 export const convertIcsEvent = <T extends NonStandardValuesGeneric>(
   ...args: Parameters<ConvertEvent<T>>
 ): ReturnType<ConvertEvent<T>> => {
-  const [schema, rawEventString, options] = args;
+  const [schema, input, options] = args;
 
   let altRep: string | undefined;
 
-  const event = _convertIcsComponent(schema, rawEventString, {
+  const event = _convertIcsComponent(schema, input, {
     icsComponent: VEVENT_OBJECT_KEY,
     objectKeyMap: VEVENT_TO_OBJECT_KEYS,
     convertValues: {
@@ -95,8 +95,8 @@ export const convertIcsEvent = <T extends NonStandardValuesGeneric>(
     childComponents: {
       alarms: {
         icsComponent: VALARM_OBJECT_KEY,
-        convert: (rawAlarmString) =>
-          convertIcsAlarm(undefined, rawAlarmString, {
+        convert: (alarmComponent) =>
+          convertIcsAlarm(undefined, alarmComponent, {
             nonStandard: options?.nonStandard,
             timezones: options?.timezones,
             onUnknownTimezone: options?.onUnknownTimezone,
