@@ -66,11 +66,12 @@ export const getLine = <TKey extends string>(
 
     const options = splitOptions(optionStrings);
 
+    // Property names are case-insensitive (RFC 5545 3.1).
     return {
-      property: splittedProperty as TKey,
+      property: splittedProperty.toUpperCase() as TKey,
       line: { options, value },
     };
   }
 
-  return { property: property as TKey, line: { value } };
+  return { property: property.toUpperCase() as TKey, line: { value } };
 };

@@ -17,16 +17,18 @@ export const convertIcsTimezoneProp = <T extends NonStandardValuesGeneric>(
 ): ReturnType<ConvertTimezoneProp<T>> => {
   const [schema, rawTimezonePropString, options] = args;
 
+  // Component and property names are case-insensitive (RFC 5545 3.1).
   const rawType = rawTimezonePropString
-    .split("BEGIN:")[1]
-    .split(BREAK_REGEX)[0];
+    .split(/BEGIN:/i)[1]
+    .split(BREAK_REGEX)[0]
+    .toUpperCase();
 
   const type = TIMEZONE_PROP_COMPONENTS.includes(rawType as IcsTimezonePropType)
     ? (rawType as IcsTimezonePropType)
     : "STANDARD";
 
   const offsetTo = rawTimezonePropString
-    .split("TZOFFSETTO:")[1]
+    .split(/TZOFFSETTO:/i)[1]
     .split(BREAK_REGEX)[0];
 
   return _convertIcsComponent(schema, rawTimezonePropString, {
