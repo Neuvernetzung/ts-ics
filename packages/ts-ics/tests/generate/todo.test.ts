@@ -1,5 +1,5 @@
 import { generateIcsTodo } from "@/lib";
-import type { IcsTodo } from "@/types";
+import type { IcsDateObject, IcsTodo } from "@/types";
 
 it("Generate non standard value", () => {
   const date = new Date(2025, 2, 13);
@@ -146,4 +146,34 @@ it("Generate date-less todo gh#257", () => {
   expect(todoString).not.toContain("DTSTART");
   expect(todoString).not.toContain("DUE");
   expect(todoString).not.toContain("DURATION");
+});
+
+it("Generate todo - CREATED, LAST-MODIFIED and COMPLETED in UTC - gh#274", () => {
+  const local: IcsDateObject = {
+    date: new Date("2025-04-14T08:30+0200"),
+    type: "DATE-TIME",
+    local: {
+      date: new Date("2025-04-14T08:30Z"),
+      timezone: "Europe/Berlin",
+      tzoffset: "+0200",
+    },
+  };
+
+  const todo: IcsTodo = {
+    stamp: local,
+    uid: "123",
+    created: local,
+    lastModified: local,
+    completed: local,
+  };
+
+  const todoString = generateIcsTodo(todo);
+
+  expect(todoString).toContain("DTSTAMP;VALUE=DATE-TIME:20250414T063000Z");
+  expect(todoString).toContain("CREATED;VALUE=DATE-TIME:20250414T063000Z");
+  expect(todoString).toContain(
+    "LAST-MODIFIED;VALUE=DATE-TIME:20250414T063000Z"
+  );
+  expect(todoString).toContain("COMPLETED;VALUE=DATE-TIME:20250414T063000Z");
+  expect(todoString).not.toContain("TZID");
 });

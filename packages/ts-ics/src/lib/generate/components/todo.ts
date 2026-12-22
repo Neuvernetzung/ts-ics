@@ -47,14 +47,17 @@ export const generateIcsTodo = <T extends NonStandardValuesGeneric>(
       created: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value, undefined, {
           timezones: options?.timezones,
+          forceUtc: true,
         }),
       lastModified: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value, undefined, {
           timezones: options?.timezones,
+          forceUtc: true,
         }),
       completed: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value, undefined, {
           timezones: options?.timezones,
+          forceUtc: true,
         }),
       categories: ({ icsKey, value }) => generateIcsCategories(icsKey, value),
       description: ({ icsKey, value }) => generateIcsText(icsKey, value),

@@ -89,3 +89,21 @@ it("Test Ics Timestamp Generate - Z is stripped correctly when local date is pro
     "DTSTART;VALUE=DATE-TIME;TZID=Europe/Berlin:20250414T083000"
   );
 });
+
+it("Test Ics Timestamp Generate - no TZID on DATE values - gh#274", async () => {
+  const dateObject: IcsDateObject = {
+    date: new Date("2025-01-01T00:00:00Z"),
+    type: "DATE",
+    local: {
+      date: new Date("2025-01-01T00:00:00Z"),
+      timezone: "Europe/Berlin",
+      tzoffset: "+0100",
+    },
+  };
+
+  const dateTimeString = generateIcsTimeStamp("DTSTART", dateObject);
+
+  expect(dateTimeString.replace(CRLF_BREAK, "")).toEqual(
+    "DTSTART;VALUE=DATE:20250101"
+  );
+});
