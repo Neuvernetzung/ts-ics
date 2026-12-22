@@ -13,6 +13,7 @@ import {
 } from "./_component";
 import { VALARM_OBJECT_KEY } from "@/constants";
 import { generateIcsInteger } from "../values/integer";
+import { generateIcsText } from "../values/text";
 
 export const generateIcsAlarm = <T extends NonStandardValuesGeneric>(
   alarm: IcsAlarm,
@@ -29,6 +30,8 @@ export const generateIcsAlarm = <T extends NonStandardValuesGeneric>(
       duration: ({ icsKey, value }) =>
         generateIcsLine(icsKey, generateIcsDuration(value)),
       repeat: ({ icsKey, value }) => generateIcsInteger(icsKey, value),
+      description: ({ icsKey, value }) => generateIcsText(icsKey, value),
+      summary: ({ icsKey, value }) => generateIcsText(icsKey, value),
     },
     generateArrayValues: {
       attendees: ({ value }) => generateIcsAttendee(value, "ATTENDEE"),
