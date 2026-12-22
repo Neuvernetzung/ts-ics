@@ -1,6 +1,5 @@
-import type { IcsDateObject } from "./date";
+import type { IcsDateObject, TimezoneOptions } from "./date";
 import type { ConvertLineType, ParseLineType } from "../parse";
-import type { IcsTimezone } from "../components/timezone";
 import type { IcsWeekDay, IcsWeekdayNumber } from "./weekday";
 
 export const recurrenceRuleFrequencies = [
@@ -33,9 +32,7 @@ export type IcsRecurrenceRule = {
   workweekStart?: IcsWeekDay;
 };
 
-export type ParseRecurrenceRuleOptions = {
-  timezones?: IcsTimezone[];
-};
+export type ParseRecurrenceRuleOptions = TimezoneOptions;
 
 export type ConvertRecurrenceRule = ConvertLineType<
   IcsRecurrenceRule,

@@ -4,7 +4,11 @@ import type { Line, ParseTimeStampOptions, ConvertTimeStamp } from "@/types";
 import type { DateObjectType } from "@/types/values/date";
 
 import { convertIcsDateTime, convertIcsDate } from "./date";
-import { getTimezoneObjectOffset } from "@/utils/timezone/getTimezone";
+import {
+  createUnknownTimezoneError,
+  FLOATING_TZOFFSET,
+  getTimezoneObjectOffset,
+} from "@/utils/timezone/getTimezone";
 import { standardValidate } from "../utils/standardValidate";
 
 const __convertIcsTimeStamp = (line: Line, options?: ParseTimeStampOptions) => {
@@ -19,34 +23,41 @@ const __convertIcsTimeStamp = (line: Line, options?: ParseTimeStampOptions) => {
 
   const dateTime = convertIcsDateTime(undefined, line);
 
-  if (!line.options?.TZID)
+  const tzid = line.options?.TZID;
+
+  if (!tzid)
     return {
       date: dateTime,
       type,
     };
 
-  const timezone = getTimezoneObjectOffset(
-    dateTime,
-    line.options.TZID,
-    options?.timezones
-  );
+  const timezone = getTimezoneObjectOffset(dateTime, tzid, options?.timezones);
 
-  if (!timezone)
+  if (!timezone) {
+    // TZID is neither a VTIMEZONE nor an IANA timezone (#275).
+    if (options?.onUnknownTimezone === "throw")
+      throw createUnknownTimezoneError(tzid);
+
+    // Floating time: keep the wall clock as UTC fields and the TZID, never use the process timezone.
     return {
       date: dateTime,
       type,
+      local: {
+        date: dateTime,
+        timezone: tzid,
+        tzoffset: FLOATING_TZOFFSET,
+      },
     };
+  }
 
   return {
     date: addMilliseconds(dateTime, -timezone.milliseconds),
     type,
-    local: line.options?.TZID
-      ? {
-          date: dateTime,
-          timezone: line.options?.TZID,
-          tzoffset: timezone.offset,
-        }
-      : undefined,
+    local: {
+      date: dateTime,
+      timezone: tzid,
+      tzoffset: timezone.offset,
+    },
   };
 };
 

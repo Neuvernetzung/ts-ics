@@ -28,26 +28,32 @@ export const convertIcsTodo = <T extends NonStandardValuesGeneric>(
       stamp: ({ line }) =>
         convertIcsTimeStamp(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       start: ({ line }) =>
         convertIcsTimeStamp(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       due: ({ line }) =>
         convertIcsTimeStamp(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       created: ({ line }) =>
         convertIcsTimeStamp(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       lastModified: ({ line }) =>
         convertIcsTimeStamp(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       completed: ({ line }) =>
         convertIcsTimeStamp(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       description: ({ line }) => convertIcsText(undefined, line),
       location: ({ line }) => convertIcsText(undefined, line),
@@ -56,6 +62,7 @@ export const convertIcsTodo = <T extends NonStandardValuesGeneric>(
       recurrenceRule: ({ line }) =>
         convertIcsRecurrenceRule(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       duration: ({ line }) => convertIcsDuration(undefined, line),
       organizer: ({ line }) => convertIcsOrganizer(undefined, line),
@@ -65,6 +72,7 @@ export const convertIcsTodo = <T extends NonStandardValuesGeneric>(
       recurrenceId: ({ line }) =>
         convertIcsRecurrenceId(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       status: ({ line }) => convertIcsTodoStatus(undefined, line),
     },
@@ -75,9 +83,11 @@ export const convertIcsTodo = <T extends NonStandardValuesGeneric>(
       exceptionDates: ({ line }) =>
         convertIcsExceptionDates(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
     },
     nonStandard: options?.nonStandard,
     timezones: options?.timezones,
+    onUnknownTimezone: options?.onUnknownTimezone,
   });
 };

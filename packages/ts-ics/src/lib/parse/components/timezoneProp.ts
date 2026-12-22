@@ -41,13 +41,16 @@ export const convertIcsTimezoneProp = <T extends NonStandardValuesGeneric>(
       recurrenceRule: ({ line }) =>
         convertIcsRecurrenceRule(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       recurrenceDate: ({ line }) =>
         convertIcsTimeStamp(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
     },
     nonStandard: options?.nonStandard,
     timezones: options?.timezones,
+    onUnknownTimezone: options?.onUnknownTimezone,
   });
 };

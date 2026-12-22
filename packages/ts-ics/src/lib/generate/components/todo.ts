@@ -24,7 +24,7 @@ export const generateIcsTodo = <T extends NonStandardValuesGeneric>(
   todo: IcsTodo,
   options?: Pick<
     GenerateIcsComponentProps<IcsTodo, T>,
-    "nonStandard" | "skipFormatLines" | "timezones"
+    "nonStandard" | "skipFormatLines" | "timezones" | "onUnknownTimezone"
   >
 ) =>
   _generateIcsComponent(todo, {
@@ -34,29 +34,35 @@ export const generateIcsTodo = <T extends NonStandardValuesGeneric>(
       stamp: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value, undefined, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
           forceUtc: true,
         }),
       start: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value, undefined, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       due: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value, undefined, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       created: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value, undefined, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
           forceUtc: true,
         }),
       lastModified: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value, undefined, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
           forceUtc: true,
         }),
       completed: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value, undefined, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
           forceUtc: true,
         }),
       categories: ({ icsKey, value }) => generateIcsCategories(icsKey, value),
@@ -73,6 +79,7 @@ export const generateIcsTodo = <T extends NonStandardValuesGeneric>(
       recurrenceId: ({ value }) =>
         generateIcsRecurrenceId(value, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
     },
     generateArrayValues: {
@@ -80,9 +87,11 @@ export const generateIcsTodo = <T extends NonStandardValuesGeneric>(
       exceptionDates: ({ value }) =>
         generateIcsExceptionDate(value, "EXDATE", {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
     },
     nonStandard: options?.nonStandard,
     skipFormatLines: options?.skipFormatLines,
     timezones: options?.timezones,
+    onUnknownTimezone: options?.onUnknownTimezone,
   });

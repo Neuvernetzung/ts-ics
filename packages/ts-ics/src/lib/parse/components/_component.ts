@@ -3,7 +3,7 @@ import {
   createReplaceRegex,
   type IcsComponent,
 } from "@/constants";
-import type { IcsTimezone, Line } from "@/types";
+import type { IcsTimezone, Line, UnknownTimezoneBehavior } from "@/types";
 
 import { createRecord } from "../utils/createRecord";
 import { getLine } from "../utils/line";
@@ -51,6 +51,7 @@ type ConvertIcsComponentProps<
     };
   };
   timezones?: IcsTimezone[];
+  onUnknownTimezone?: UnknownTimezoneBehavior;
   nonStandard?: ParseNonStandardValues<TNonStandard>;
 };
 

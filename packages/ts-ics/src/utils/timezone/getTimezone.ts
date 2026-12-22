@@ -55,3 +55,15 @@ export const getTimezoneObjectOffset = (
 		};
 	}
 };
+
+/** Offset written to `local.tzoffset` of a floating time, whose wall clock is stored as UTC fields. */
+export const FLOATING_TZOFFSET = "+0000";
+
+/**
+ * Error for a `TZID` that matches neither a `VTIMEZONE` nor an IANA timezone,
+ * thrown with `onUnknownTimezone: "throw"`. RFC 5545 §3.2.19
+ */
+export const createUnknownTimezoneError = (tzid: string) =>
+	new Error(
+		`Unknown timezone "${tzid}": no matching VTIMEZONE and not a valid IANA timezone (RFC 5545 §3.2.19).`,
+	);

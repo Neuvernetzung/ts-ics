@@ -2,6 +2,7 @@ import type { IcsComponent } from "@/constants";
 import type {
   GenerateNonStandardValues,
   IcsTimezone,
+  UnknownTimezoneBehavior,
   NonStandardValuesGeneric,
 } from "@/types";
 import { getKeys } from "../utils/getKeys";
@@ -32,6 +33,7 @@ export type GenerateIcsComponentProps<
   skipFormatLines?: boolean;
   nonStandard?: GenerateNonStandardValues<TNonStandard>;
   timezones?: IcsTimezone[];
+  onUnknownTimezone?: UnknownTimezoneBehavior;
   generateValues: {
     [K in keyof TData]?: (props: {
       icsKey: string;

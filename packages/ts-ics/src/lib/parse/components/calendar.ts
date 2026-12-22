@@ -42,6 +42,7 @@ export const convertIcsCalendar = <T extends NonStandardValuesGeneric>(
           convertIcsEvent(undefined, rawEventString, {
             nonStandard: options?.nonStandard,
             timezones: data.timezones,
+            onUnknownTimezone: options?.onUnknownTimezone,
           }),
       },
       todos: {
@@ -50,6 +51,7 @@ export const convertIcsCalendar = <T extends NonStandardValuesGeneric>(
           convertIcsTodo(undefined, rawTodoString, {
             nonStandard: options?.nonStandard,
             timezones: data.timezones,
+            onUnknownTimezone: options?.onUnknownTimezone,
           }),
       },
       journals: {
@@ -58,6 +60,7 @@ export const convertIcsCalendar = <T extends NonStandardValuesGeneric>(
           convertIcsJournal(undefined, rawJournalString, {
             nonStandard: options?.nonStandard,
             timezones: data.timezones,
+            onUnknownTimezone: options?.onUnknownTimezone,
           }),
       },
       freeBusy: {
@@ -66,6 +69,7 @@ export const convertIcsCalendar = <T extends NonStandardValuesGeneric>(
           convertIcsFreeBusy(undefined, rawFreeBusyString, {
             nonStandard: options?.nonStandard,
             timezones: data.timezones,
+            onUnknownTimezone: options?.onUnknownTimezone,
           }),
       },
     },

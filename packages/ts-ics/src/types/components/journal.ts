@@ -1,4 +1,7 @@
-import type { IcsDateObject } from "../values/date";
+import type {
+  IcsDateObject,
+  UnknownTimezoneBehavior,
+} from "../values/date";
 import type { IcsTimezone } from "./timezone";
 import type { ConvertComponentType, ParseComponentType } from "../parse";
 import type {
@@ -43,6 +46,7 @@ export type ParseJournalOptions<
   TNonStandardValues extends NonStandardValuesGeneric
 > = {
   timezones?: IcsTimezone[];
+  onUnknownTimezone?: UnknownTimezoneBehavior;
   nonStandard?: ParseNonStandardValues<TNonStandardValues>;
 };
 

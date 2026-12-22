@@ -28,11 +28,13 @@ export const convertIcsTimezone = <T extends NonStandardValuesGeneric>(
             convertIcsTimezoneProp(undefined, rawTimezonePropString, {
               nonStandard: options?.nonStandard,
               timezones: options?.timezones,
+              onUnknownTimezone: options?.onUnknownTimezone,
             }),
         },
       },
       nonStandard: options?.nonStandard,
       timezones: options?.timezones,
+      onUnknownTimezone: options?.onUnknownTimezone,
     }
   );
 };

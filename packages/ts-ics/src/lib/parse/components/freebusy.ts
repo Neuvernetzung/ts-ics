@@ -22,14 +22,17 @@ export const convertIcsFreeBusy = <T extends NonStandardValuesGeneric>(
       stamp: ({ line }) =>
         convertIcsTimeStamp(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       start: ({ line }) =>
         convertIcsTimeStamp(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       end: ({ line }) =>
         convertIcsTimeStamp(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       comment: ({ line }) => convertIcsText(undefined, line),
       organizer: ({ line }) => convertIcsOrganizer(undefined, line),
@@ -40,5 +43,6 @@ export const convertIcsFreeBusy = <T extends NonStandardValuesGeneric>(
     },
     nonStandard: options?.nonStandard,
     timezones: options?.timezones,
+    onUnknownTimezone: options?.onUnknownTimezone,
   });
 };

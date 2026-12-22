@@ -8,6 +8,7 @@ import type {
 import type { ConvertComponentType, ParseComponentType } from "../parse";
 import type { IcsTimezone } from "./timezone";
 import type { IcsTodo } from "./todo";
+import type { UnknownTimezoneBehavior } from "../values/date";
 
 export const calendarMethods = ["PUBLISH"] as const;
 
@@ -38,6 +39,7 @@ export type ParseCalendarOptions<
   TNonStandardValues extends NonStandardValuesGeneric
 > = {
   nonStandard?: ParseNonStandardValues<TNonStandardValues>;
+  onUnknownTimezone?: UnknownTimezoneBehavior;
 };
 
 export type ConvertCalendar<

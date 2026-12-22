@@ -33,22 +33,27 @@ export const convertIcsEvent = <T extends NonStandardValuesGeneric>(
       stamp: ({ line }) =>
         convertIcsTimeStamp(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       start: ({ line }) =>
         convertIcsTimeStamp(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       end: ({ line }) =>
         convertIcsTimeStamp(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       created: ({ line }) =>
         convertIcsTimeStamp(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       lastModified: ({ line }) =>
         convertIcsTimeStamp(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       description: ({ line }) => {
         if (line.options?.ALTREP) {
@@ -63,6 +68,7 @@ export const convertIcsEvent = <T extends NonStandardValuesGeneric>(
       recurrenceRule: ({ line }) =>
         convertIcsRecurrenceRule(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       duration: ({ line }) => convertIcsDuration(undefined, line),
       organizer: ({ line }) => convertIcsOrganizer(undefined, line),
@@ -71,6 +77,7 @@ export const convertIcsEvent = <T extends NonStandardValuesGeneric>(
       recurrenceId: ({ line }) =>
         convertIcsRecurrenceId(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       status: ({ line }) => convertIcsEventStatus(undefined, line),
       timeTransparent: ({ line }) => convertIcsTimeTransparent(undefined, line),
@@ -82,6 +89,7 @@ export const convertIcsEvent = <T extends NonStandardValuesGeneric>(
       exceptionDates: ({ line }) =>
         convertIcsExceptionDates(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
     },
     childComponents: {
@@ -91,10 +99,12 @@ export const convertIcsEvent = <T extends NonStandardValuesGeneric>(
           convertIcsAlarm(undefined, rawAlarmString, {
             nonStandard: options?.nonStandard,
             timezones: options?.timezones,
+            onUnknownTimezone: options?.onUnknownTimezone,
           }),
       },
     },
     timezones: options?.timezones,
+    onUnknownTimezone: options?.onUnknownTimezone,
     nonStandard: options?.nonStandard,
   });
 

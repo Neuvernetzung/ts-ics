@@ -1,3 +1,4 @@
+import type { UnknownTimezoneBehavior } from "../values/date";
 import type {
   NonStandardValuesGeneric,
   ParseNonStandardValues,
@@ -20,6 +21,7 @@ export type ParseTimezoneOptions<
 > = {
   nonStandard?: ParseNonStandardValues<TNonStandardValues>;
   timezones?: IcsTimezone[];
+  onUnknownTimezone?: UnknownTimezoneBehavior;
 };
 
 export type ConvertTimezone<
