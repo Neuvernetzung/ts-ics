@@ -23,11 +23,18 @@ export const getOffsetFromTimezoneId = (
   }
 };
 
+/**
+ * Upper bound for cached ids. TZIDs come from parsed input and the runtime accepts any case variant
+ * (`EUROPE/berlin`) and offsets (`+01:00`), so the set of ids is unbounded.
+ */
+export const IANA_TIMEZONE_CACHE_SIZE = 1000;
+
 const ianaTimezoneCache = new Map<string, boolean>();
 
 /**
  * Whether the runtime knows the IANA timezone, i.e. `getOffsetFromTimezoneId` does not return `NaN` for it.
- * Cached per id, so it is cheap to call for every date (#279).
+ * Cached per id, so it is cheap to call for every date (#279). The cache is cleared once it holds
+ * `IANA_TIMEZONE_CACHE_SIZE` ids, so input with many distinct TZIDs cannot grow it without bound.
  */
 export const isIanaTimezone = (timeZone: string): boolean => {
   const cached = ianaTimezoneCache.get(timeZone);
@@ -41,6 +48,9 @@ export const isIanaTimezone = (timeZone: string): boolean => {
   } catch {
     valid = false;
   }
+
+  if (ianaTimezoneCache.size >= IANA_TIMEZONE_CACHE_SIZE)
+    ianaTimezoneCache.clear();
 
   ianaTimezoneCache.set(timeZone, valid);
 
