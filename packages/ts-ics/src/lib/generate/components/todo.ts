@@ -2,6 +2,7 @@ import { VTODO_TO_KEYS } from "@/constants/keys/todo";
 
 import type { IcsTodo } from "@/types";
 
+import { generateIcsAlarm } from "./alarm";
 import { generateIcsAttendee } from "../values/attendee";
 import { generateIcsExceptionDate } from "../values/exceptionDate";
 import { generateIcsDuration } from "../values/duration";
@@ -88,6 +89,13 @@ export const generateIcsTodo = <T extends NonStandardValuesGeneric>(
         generateIcsExceptionDate(value, "EXDATE", {
           timezones: options?.timezones,
           onUnknownTimezone: options?.onUnknownTimezone,
+        }),
+    },
+    childComponents: {
+      alarms: (alarm) =>
+        generateIcsAlarm(alarm, {
+          nonStandard: options?.nonStandard,
+          skipFormatLines: true,
         }),
     },
     nonStandard: options?.nonStandard,

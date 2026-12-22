@@ -1,3 +1,4 @@
+import type { IcsAlarm } from "./alarm";
 import type {
   IcsDateObject,
   UnknownTimezoneBehavior,
@@ -48,6 +49,7 @@ export type IcsTodoBase<
   categories?: string[];
   comment?: string;
   exceptionDates?: IcsExceptionDates;
+  alarms?: IcsAlarm<TNonStandardValues>[];
   nonStandard?: Partial<TNonStandardValues>;
 };
 

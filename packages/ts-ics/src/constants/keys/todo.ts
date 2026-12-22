@@ -6,6 +6,7 @@ export type IcsTodoObjectKey = Exclude<keyof IcsTodo, "nonStandard">;
 export type IcsTodoObjectKeys = IcsTodoObjectKey[];
 
 export const VTODO_TO_KEYS = {
+  alarms: "ALARM",
   categories: "CATEGORIES",
   created: "CREATED",
   description: "DESCRIPTION",

@@ -168,3 +168,32 @@ it("Keeps SEQUENCE:0, PRIORITY:0 and PERCENT-COMPLETE:0 (#267)", () => {
 	expect(reparsed.priority).toBe("0");
 	expect(reparsed.percentComplete).toBe(0);
 });
+
+it("Test Ics Todo Parse - parse nested Alarm gh#276", async () => {
+	const todo = icsTestData([
+		"BEGIN:VTODO",
+		"UID:19970901T130000Z-123404@example.com",
+		"DTSTAMP:19970901T130000Z",
+		"DUE:19970903T190000Z",
+		"SUMMARY:Submit Income Taxes",
+		"BEGIN:VALARM",
+		"TRIGGER;VALUE=DATE-TIME:19970317T133000Z",
+		"REPEAT:4",
+		"DURATION:PT15M",
+		"ACTION:AUDIO",
+		"ATTACH;FMTTYPE=audio/basic:ftp://example.com/pub/sounds/bell-01.aud",
+		"END:VALARM",
+		"BEGIN:VALARM",
+		"TRIGGER:-PT1H",
+		"ACTION:DISPLAY",
+		"DESCRIPTION:Taxes due soon",
+		"END:VALARM",
+		"END:VTODO",
+	]);
+
+	const parsed = convertIcsTodo(undefined, todo);
+	expect(parsed.alarms?.length).toEqual(2);
+	expect(parsed.alarms?.[0].action).toEqual("AUDIO");
+	expect(parsed.alarms?.[1].description).toEqual("Taxes due soon");
+	expect(parsed.summary).toEqual("Submit Income Taxes");
+});

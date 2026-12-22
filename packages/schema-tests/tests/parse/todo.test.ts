@@ -31,6 +31,11 @@ describe("Tests if all values from IcsTodo are parsed from schema package", () =
       "CLASS:CONFIDENTIAL",
       "CATEGORIES:ANNIVERSARY,PERSONAL,SPECIAL OCCASION",
       "RRULE:FREQ=YEARLY",
+      "BEGIN:VALARM",
+      "TRIGGER:-PT15M",
+      "ACTION:DISPLAY",
+      "DESCRIPTION:Reminder",
+      "END:VALARM",
       "END:VTODO",
     ]);
 
