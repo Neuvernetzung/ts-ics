@@ -1,7 +1,7 @@
 import type { DateObjectTzProps, IcsTimezone, TimezoneOptions } from "@/types";
 import {
   createUnknownTimezoneError,
-  getTimezoneObjectOffset,
+  isTimezoneResolvable,
   timeZoneOffsetToMilliseconds,
 } from "@/utils";
 import { addMilliseconds, isDate } from "date-fns";
@@ -33,15 +33,12 @@ export const generateIcsLocalDateTime = (
 
   if (!isDate(localDate)) throw Error(`Incorrect date object: ${localDate}`);
 
-  const timezone = getTimezoneObjectOffset(
-    localDate,
-    local.timezone,
-    timezones
-  );
-
   // Unresolvable TZID (#275): throw, or write the local wall clock as a floating time.
   // The TZID parameter is left out by generateIcsTimeStamp in that case.
-  if (!timezone && options?.onUnknownTimezone === "throw")
+  if (
+    options?.onUnknownTimezone === "throw" &&
+    !isTimezoneResolvable(localDate, local.timezone, timezones)
+  )
     throw createUnknownTimezoneError(local.timezone);
 
   return generateIcsDateTime(localDate, true);

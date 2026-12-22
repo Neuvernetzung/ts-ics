@@ -22,3 +22,27 @@ export const getOffsetFromTimezoneId = (
     return Number.NaN;
   }
 };
+
+const ianaTimezoneCache = new Map<string, boolean>();
+
+/**
+ * Whether the runtime knows the IANA timezone, i.e. `getOffsetFromTimezoneId` does not return `NaN` for it.
+ * Cached per id, so it is cheap to call for every date (#279).
+ */
+export const isIanaTimezone = (timeZone: string): boolean => {
+  const cached = ianaTimezoneCache.get(timeZone);
+  if (cached !== undefined) return cached;
+
+  let valid: boolean;
+
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone });
+    valid = true;
+  } catch {
+    valid = false;
+  }
+
+  ianaTimezoneCache.set(timeZone, valid);
+
+  return valid;
+};

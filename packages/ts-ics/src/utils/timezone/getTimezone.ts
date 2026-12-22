@@ -1,14 +1,13 @@
-import {
-	compareAsc,
-	millisecondsToHours,
-	millisecondsToMinutes,
-} from "date-fns";
+import { millisecondsToHours, millisecondsToMinutes } from "date-fns";
 
 import type { DateObjectTzProps, IcsTimezone } from "@/types";
 
-import { extendTimezoneProps } from "./extendProps";
-import { getOffsetFromTimezoneId } from "./getOffsetFromTimezoneId";
+import {
+	getOffsetFromTimezoneId,
+	isIanaTimezone,
+} from "./getOffsetFromTimezoneId";
 import { timeZoneOffsetToMilliseconds } from "./offsetToMilliseconds";
+import { findTimezone, getTimezonePropAt } from "./transitions";
 
 export const getTimezoneObjectOffset = (
 	date: Date,
@@ -17,24 +16,14 @@ export const getTimezoneObjectOffset = (
 ):
 	| { offset: DateObjectTzProps["tzoffset"]; milliseconds: number }
 	| undefined => {
-	const vTimezone = timezones?.find((timezone) => timezone.id === tzid);
+	const vTimezone = findTimezone(tzid, timezones);
+	const prop = vTimezone && getTimezonePropAt(vTimezone, date);
 
-	if (vTimezone) {
-		const sortedProps = extendTimezoneProps(date, vTimezone.props).sort(
-			(a, b) => compareAsc(a.start, b.start),
-		);
+	if (prop) {
+		const icsOffset = prop.offsetTo;
+		const offset = icsOffset.length > 5 ? icsOffset.substring(0, 5) : icsOffset;
 
-		for (let i = sortedProps.length - 1; i >= 0; i -= 1) {
-			const prop = sortedProps[i];
-
-			if (date < prop.start) continue;
-
-			const icsOffset = prop.offsetTo;
-			const offset =
-				icsOffset.length > 5 ? icsOffset.substring(0, 5) : icsOffset;
-
-			return { offset, milliseconds: timeZoneOffsetToMilliseconds(offset) };
-		}
+		return { offset, milliseconds: timeZoneOffsetToMilliseconds(offset) };
 	}
 
 	const ianaTimezone = getOffsetFromTimezoneId(tzid, date);
@@ -54,6 +43,21 @@ export const getTimezoneObjectOffset = (
 			milliseconds: ianaTimezone,
 		};
 	}
+};
+
+/**
+ * Whether `getTimezoneObjectOffset` resolves `tzid` at `date`, without computing the offset (#279).
+ */
+export const isTimezoneResolvable = (
+	date: Date,
+	tzid: string,
+	timezones?: IcsTimezone[],
+): boolean => {
+	const vTimezone = findTimezone(tzid, timezones);
+
+	if (vTimezone && getTimezonePropAt(vTimezone, date)) return true;
+
+	return isIanaTimezone(tzid);
 };
 
 /** Offset written to `local.tzoffset` of a floating time, whose wall clock is stored as UTC fields. */
