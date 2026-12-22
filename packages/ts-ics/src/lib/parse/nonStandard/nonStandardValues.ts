@@ -21,7 +21,7 @@ export const convertNonStandardValues = <
   Object.entries(nonStandardValues).forEach(([property, line]) => {
     const nonStandardOption: [string, ParseNonStandardValue] | undefined =
       Object.entries(nonStandardOptions || {}).find(
-        ([_, option]) => option.name === property
+        ([_, option]) => option.name.toUpperCase() === property.toUpperCase()
       );
 
     if (!nonStandardOption) {

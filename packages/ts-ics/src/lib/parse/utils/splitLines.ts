@@ -1,8 +1,8 @@
 import { BREAK_REGEX, LF_BREAK } from "../../../constants";
 
 const startsWithWhiteSpace = (value: string): boolean => /^[ \t]/.test(value);
-const isNewValue = (value: string): boolean =>
-  /^[A-Z]+(?:-[A-Z]+)*[:;]/.test(value); // regex checks for uppercase, "-" between and ":" or ";" at the end to know if its a new line value
+// A content line starts with a name (RFC 5545 3.1: ALPHA / DIGIT / "-", case-insensitive) followed by ":" or ";".
+const isNewValue = (value: string): boolean => /^[A-Za-z0-9-]+[:;]/.test(value);
 
 export const splitLines = (str: string) => {
   const lines: string[] = [];

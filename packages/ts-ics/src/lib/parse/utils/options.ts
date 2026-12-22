@@ -26,7 +26,8 @@ export const getOptions = <TKey extends string>(optionsStrings: string[]) =>
     const value = valueArray.join(EQUAL_SIGN);
 
     return {
-      property: property as TKey,
+      // Parameter names are case-insensitive (RFC 5545 3.1).
+      property: property.toUpperCase() as TKey,
       value: unescapeParameterValue(removeDoubleQuotesFromString(value)),
     };
   }, {});
