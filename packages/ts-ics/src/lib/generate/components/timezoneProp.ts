@@ -22,10 +22,11 @@ export const generateIcsTimezoneProp = <T extends NonStandardValuesGeneric>(
     icsComponent: timezoneProp.type,
     icsKeyMap: VTIMEZONE_PROP_TO_KEYS,
     generateValues: {
+      // DTSTART is the onset written in the offset in use before it, TZOFFSETFROM (RFC 5545 §3.6.5).
       start: ({ icsKey, value }) =>
         generateIcsLine(
           icsKey,
-          generateIcsLocalOnlyDateTime(value, timezoneProp.offsetTo)
+          generateIcsLocalOnlyDateTime(value, timezoneProp.offsetFrom)
         ),
       recurrenceRule: ({ value }) => generateIcsRecurrenceRule(value),
       recurrenceDate: ({ icsKey, value }) =>
