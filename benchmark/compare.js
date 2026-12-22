@@ -93,7 +93,7 @@ const compare = ({ base, head }) => {
     "| --- | ---: | ---: | ---: |",
     ...rows,
     "",
-    `<sub>Mean latency, lowest of ${head.length} interleaved round(s) on the same runner. 🔴/🟢 beyond ±${THRESHOLD} %, ⚪ within noise.</sub>`,
+    `<sub>Median latency, lowest of ${head.length} interleaved round(s) on the same runner. 🔴/🟢 beyond ±${THRESHOLD} %, ⚪ within noise.</sub>`,
     "",
   ].join("\n");
 };

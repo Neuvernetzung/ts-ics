@@ -27,7 +27,23 @@ const { parseIcsCalendar } = require(
   resolve(packagesRoot, "packages/schema-zod/dist/index.cjs")
 );
 
-const bench = new Bench({ name: "Calendar Benchmark", time: 100 });
+/**
+ * Measuring budget per task. The defaults suit the master history; the PR comparison lowers them,
+ * because tinybench otherwise takes at least 64 samples per task (about 1 s for a 15 ms task).
+ */
+const numberFromEnv = (name, fallback) =>
+  process.env[name] ? Number(process.env[name]) : fallback;
+
+const bench = new Bench({
+  name: "Calendar Benchmark",
+  time: numberFromEnv("BENCH_TIME", 100),
+  iterations: numberFromEnv("BENCH_ITERATIONS", 64),
+  warmupTime: numberFromEnv("BENCH_WARMUP_TIME", 250),
+  warmupIterations: numberFromEnv("BENCH_WARMUP_ITERATIONS", 16),
+});
+
+/** `median` is more robust with few samples; the history keeps the `mean` it has always stored. */
+const statistic = process.env.BENCH_STAT === "median" ? "p50" : "mean";
 
 const file = readFileSync(resolve(benchmarkDir, "calendar.ics"), "utf-8");
 
@@ -73,7 +89,7 @@ writeFileSync(
       {
         name: `${t.name} - latency`,
         unit: "ms",
-        value: t.result.latency.mean.toFixed(3),
+        value: t.result.latency[statistic].toFixed(3),
       },
     ])
   )
