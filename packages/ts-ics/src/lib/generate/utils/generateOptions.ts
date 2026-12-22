@@ -1,10 +1,11 @@
-import { EQUAL_SIGN, QUOTE, SEMICOLON } from "@/constants";
+import { COMMA, EQUAL_SIGN, QUOTE, SEMICOLON } from "@/constants";
 
 import { assertIcsName, replaceLineBreaksAndControls } from "./sanitize";
 
 export type GenerateIcsOption = {
   key: string;
-  value: string;
+  /** Several values are written as a comma-separated list, each escaped and quoted on its own (RFC 5545 3.2). */
+  value: string | readonly string[];
   /** Always wrap the value in double quotes, e.g. for URI or CAL-ADDRESS parameters (DIR, ALTREP, MEMBER, SENT-BY, ...). */
   quoted?: boolean;
 };
@@ -31,15 +32,21 @@ export const escapeIcsParameterValue = (value: string, quoted?: boolean) => {
   return escaped;
 };
 
+const generateIcsOptionValue = (option: GenerateIcsOption) =>
+  typeof option.value === "string"
+    ? escapeIcsParameterValue(option.value, option.quoted)
+    : option.value
+        .map((value) => escapeIcsParameterValue(value, option.quoted))
+        .join(COMMA);
+
 export const generateIcsOptions = (options: GenerateIcsOptionsProps) => {
   if (options.length < 1) return;
 
   return `${options
     .map(
       (option) =>
-        `${assertIcsName(option.key)}${EQUAL_SIGN}${escapeIcsParameterValue(
-          option.value,
-          option.quoted
+        `${assertIcsName(option.key)}${EQUAL_SIGN}${generateIcsOptionValue(
+          option
         )}`
     )
     .join(SEMICOLON)}`;

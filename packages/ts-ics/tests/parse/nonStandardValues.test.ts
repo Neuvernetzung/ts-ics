@@ -80,7 +80,7 @@ it("Parse non standard values with options", () => {
 			name: propertyName,
 			convert: (line) => ({
 				name: line.value,
-				age: line.options?.age ? parseInt(line.options.age) : undefined,
+				age: line.options?.age ? parseInt(String(line.options.age)) : undefined,
 			}),
 			schema: z.object({ name: z.string(), age: z.number().optional() }),
 		},

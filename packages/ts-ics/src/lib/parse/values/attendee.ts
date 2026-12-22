@@ -3,31 +3,32 @@ import type {
   IcsAttendeePartStatusType,
 } from "@/types/values/attendee";
 
+import { getLineOptionValue, getLineOptionValues } from "../utils/options";
 import { replaceMailTo } from "../utils/replaceMailTo";
 import { standardValidate } from "../utils/standardValidate";
 
-export const convertIcsAttendee: ConvertAttendee = (schema, line) =>
-  standardValidate(schema, {
+export const convertIcsAttendee: ConvertAttendee = (schema, line) => {
+  const sentBy = getLineOptionValue(line.options, "SENT-BY");
+  const rsvp = getLineOptionValue(line.options, "RSVP")?.toUpperCase();
+
+  return standardValidate(schema, {
     email: replaceMailTo(line.value),
-    delegatedFrom: line.options?.["DELEGATED-FROM"]
-      ? replaceMailTo(line.options?.["DELEGATED-FROM"])
-      : undefined,
-    dir: line.options?.DIR,
-    member: line.options?.MEMBER
-      ? replaceMailTo(line.options.MEMBER)
-      : undefined,
-    name: line.options?.CN,
-    partstat: line.options?.PARTSTAT as IcsAttendeePartStatusType,
-    role: line.options?.ROLE,
-    sentBy: line.options?.["SENT-BY"]
-      ? replaceMailTo(line.options["SENT-BY"])
-      : undefined,
-    rsvp: line.options?.RSVP
-      ? line.options?.RSVP === "TRUE"
-        ? true
-        : line.options?.RSVP === "FALSE"
-        ? false
-        : undefined
-      : undefined,
-    cutype: line.options?.CUTYPE,
+    // DELEGATED-FROM, DELEGATED-TO and MEMBER hold one or more CAL-ADDRESSes (RFC 5545 3.2.4, 3.2.5, 3.2.11).
+    delegatedFrom: getLineOptionValues(line.options, "DELEGATED-FROM")?.map(
+      replaceMailTo
+    ),
+    delegatedTo: getLineOptionValues(line.options, "DELEGATED-TO")?.map(
+      replaceMailTo
+    ),
+    dir: getLineOptionValue(line.options, "DIR"),
+    member: getLineOptionValues(line.options, "MEMBER")?.map(replaceMailTo),
+    name: getLineOptionValue(line.options, "CN"),
+    partstat: getLineOptionValue(line.options, "PARTSTAT") as
+      | IcsAttendeePartStatusType
+      | undefined,
+    role: getLineOptionValue(line.options, "ROLE"),
+    sentBy: sentBy ? replaceMailTo(sentBy) : undefined,
+    rsvp: rsvp === "TRUE" ? true : rsvp === "FALSE" ? false : undefined,
+    cutype: getLineOptionValue(line.options, "CUTYPE"),
   });
+};

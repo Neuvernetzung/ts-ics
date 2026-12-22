@@ -1,11 +1,10 @@
-import { EQUAL_SIGN } from "@/constants";
+import { COMMA, EQUAL_SIGN, QUOTE } from "@/constants";
+import type { LineOptions } from "@/types";
 
 import { createRecord } from "./createRecord";
 
-type RawOption = { property: string; value: string };
-
 export const removeDoubleQuotesFromString = (str: string) => {
-  if (str.startsWith('"') && str.endsWith('"')) {
+  if (str.length >= 2 && str.startsWith(QUOTE) && str.endsWith(QUOTE)) {
     const result = str.slice(1, -1);
     return result;
   }
@@ -21,25 +20,99 @@ export const unescapeParameterValue = (str: string) =>
     return "^";
   });
 
-export const getOptions = <TKey extends string>(optionsStrings: string[]) =>
-  optionsStrings.map((option) => {
-    const [property, ...valueArray] = option.split(EQUAL_SIGN);
+// https://www.rfc-editor.org/rfc/rfc5545#section-3.2
+// param = param-name "=" param-value *("," param-value)
+// A quoted param-value may itself contain ",", so the values are split outside quotes
+// and every value is unquoted and unescaped on its own.
+export const splitParameterValues = (rawValue: string): string[] => {
+  const values: string[] = [];
+  let isInsideQuotes = false;
+  let start = 0;
 
-    const value = valueArray.join(EQUAL_SIGN);
+  for (let i = 0; i < rawValue.length; i += 1) {
+    const char = rawValue.charAt(i);
 
-    return {
-      // Parameter names are case-insensitive (RFC 5545 3.1).
-      property: property.toUpperCase() as TKey,
-      value: unescapeParameterValue(removeDoubleQuotesFromString(value)),
-    };
-  }, {});
+    if (char === QUOTE) {
+      isInsideQuotes = !isInsideQuotes;
+      continue;
+    }
 
-export const reduceOptions = (options: RawOption[]) =>
-  options.reduce<Record<string, string>>((prev, next) => {
-    prev[next.property] = next.value;
+    if (char === COMMA && !isInsideQuotes) {
+      values.push(rawValue.slice(start, i));
+      start = i + 1;
+    }
+  }
 
-    return prev;
-  }, createRecord<string>());
+  values.push(rawValue.slice(start));
 
-export const splitOptions = (optionsStrings: string[]) =>
-  reduceOptions(getOptions(optionsStrings));
+  return values.map((value) =>
+    unescapeParameterValue(removeDoubleQuotesFromString(value))
+  );
+};
+
+export type ParsedParameter = { name: string; values: string[] };
+
+export const parseParameter = (parameter: string): ParsedParameter => {
+  const index = parameter.indexOf(EQUAL_SIGN);
+
+  const name = index === -1 ? parameter : parameter.slice(0, index);
+  const rawValue = index === -1 ? "" : parameter.slice(index + 1);
+
+  // Parameter names are case-insensitive (RFC 5545 3.1).
+  return { name: name.toUpperCase(), values: splitParameterValues(rawValue) };
+};
+
+/**
+ * Parses the parameters of a content line (RFC 5545 3.2). A parameter with one value is
+ * kept as a string, one with several values (`MEMBER="a","b"`) as an array. A parameter
+ * that occurs more than once keeps all its values. Unknown IANA and X- parameters are kept.
+ */
+export const splitOptions = (parameterStrings: string[]): LineOptions => {
+  const options = createRecord<string | string[]>();
+
+  for (const parameterString of parameterStrings) {
+    const { name, values } = parseParameter(parameterString);
+
+    const existing = options[name];
+
+    const merged =
+      existing === undefined
+        ? values
+        : [...(Array.isArray(existing) ? existing : [existing]), ...values];
+
+    options[name] = merged.length === 1 ? merged[0] : merged;
+  }
+
+  return options;
+};
+
+/**
+ * Returns all values of a parameter as an array, e.g. for MEMBER, DELEGATED-FROM or
+ * DELEGATED-TO (RFC 5545 3.2.4, 3.2.5, 3.2.11). The name is matched case-insensitively.
+ */
+export const getLineOptionValues = (
+  options: LineOptions | undefined,
+  name: string
+): string[] | undefined => {
+  const value = options?.[name.toUpperCase()];
+
+  if (value === undefined) return undefined;
+
+  return Array.isArray(value) ? value : [value];
+};
+
+/**
+ * Returns a single-valued parameter as a string. If the input carries several values
+ * (e.g. an unquoted `CN=Doe, John`, which RFC 5545 3.1 does not allow), they are joined
+ * with "," again, so no text is lost. The name is matched case-insensitively.
+ */
+export const getLineOptionValue = (
+  options: LineOptions | undefined,
+  name: string
+): string | undefined => {
+  const value = options?.[name.toUpperCase()];
+
+  if (value === undefined) return undefined;
+
+  return Array.isArray(value) ? value.join(COMMA) : value;
+};

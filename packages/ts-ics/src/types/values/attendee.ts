@@ -14,8 +14,12 @@ export type IcsAttendeePartStatusType = IcsAttendeePartStatusTypes[number];
 export type IcsAttendee = {
   email: string;
   name?: string;
-  member?: string;
-  delegatedFrom?: string;
+  /** MEMBER: the groups the attendee belongs to (RFC 5545 3.2.11). */
+  member?: string[];
+  /** DELEGATED-FROM: who delegated the participation (RFC 5545 3.2.4). */
+  delegatedFrom?: string[];
+  /** DELEGATED-TO: to whom the participation was delegated (RFC 5545 3.2.5). */
+  delegatedTo?: string[];
   role?: string;
   partstat?: IcsAttendeePartStatusType;
   dir?: string;

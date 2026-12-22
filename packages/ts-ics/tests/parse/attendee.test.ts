@@ -21,7 +21,7 @@ it("Test Ics IcsAttendee Parse", async () => {
 
   expect(parsed).toEqual({
     role: "REQ-PARTICIPANT",
-    delegatedFrom: "bob@example.com",
+    delegatedFrom: ["bob@example.com"],
     partstat: "ACCEPTED",
     name: "Jane Doe",
     email: "jdoe@example.com",

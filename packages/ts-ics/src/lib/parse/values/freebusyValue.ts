@@ -1,11 +1,12 @@
 import type { ConvertFreeBusyTime, FreeBusyType } from "@/types";
+import { getLineOptionValue } from "../utils/options";
 import { standardValidate } from "../utils/standardValidate";
 import { convertIcsDateTime } from "./date";
 import { convertIcsDuration } from "./duration";
 
 export const convertIcsFreeBusyTime: ConvertFreeBusyTime = (schema, line) =>
   standardValidate(schema, {
-    type: line.options?.FBTYPE as FreeBusyType | undefined,
+    type: getLineOptionValue(line.options, "FBTYPE") as FreeBusyType | undefined,
     values: line.value.split(",").map((v) => {
       const [startString, durationOrEndString] = v.split("/");
 
