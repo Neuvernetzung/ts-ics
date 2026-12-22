@@ -181,3 +181,28 @@ it("Event Description AltRep support #197", async () => {
 		"data:text/html,%3Cb%3Erich%20%3Ci%3Etext%3C%2Fi%3E%3C%2Fb%3E",
 	);
 });
+
+it("Keeps SEQUENCE:0 and PRIORITY:0 (#267)", () => {
+	const event = icsTestData([
+		"BEGIN:VEVENT",
+		"UID:falsy@example.com",
+		"DTSTAMP:19970901T130000Z",
+		"DTSTART:19970903T163000Z",
+		"DURATION:PT1H",
+		"SEQUENCE:0",
+		"PRIORITY:0",
+		"END:VEVENT",
+	]);
+
+	const parsed = convertIcsEvent(undefined, event);
+	expect(parsed.sequence).toBe(0);
+	expect(parsed.priority).toBe("0");
+
+	const generated = generateIcsEvent(parsed);
+	expect(generated).toContain("SEQUENCE:0\r\n");
+	expect(generated).toContain("PRIORITY:0\r\n");
+
+	const reparsed = convertIcsEvent(undefined, generated);
+	expect(reparsed.sequence).toBe(0);
+	expect(reparsed.priority).toBe("0");
+});

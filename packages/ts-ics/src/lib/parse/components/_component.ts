@@ -102,7 +102,7 @@ export const _convertIcsComponent = <
 
     if (convertArrayFunction) {
       const arrayValue = convertArrayFunction({ line });
-      if (!arrayValue) return;
+      if (arrayValue === undefined || arrayValue === null) return;
 
       if (
         data[objectKey] === undefined ||
@@ -125,7 +125,7 @@ export const _convertIcsComponent = <
 
     if (convertValue) {
       const value = convertValue({ line });
-      if (!value) return;
+      if (value === undefined || value === null) return;
 
       data[objectKey] = value as TData[keyof TData];
       return;

@@ -1,4 +1,5 @@
 import * as z from "zod";
+import { generateIcsAlarm } from "@/lib";
 import { convertIcsAlarm } from "@/lib/parse/components/alarm";
 import { icsTestData } from "../utils";
 
@@ -70,6 +71,24 @@ it("Test non standard value", async () => {
 	});
 
 	expect(alarm.nonStandard?.wtf).toBe(nonStandardValue);
+});
+
+it("Keeps REPEAT:0 (#267)", () => {
+	const alarm = icsTestData([
+		"BEGIN:VALARM",
+		"ACTION:DISPLAY",
+		"DESCRIPTION:Reminder",
+		"TRIGGER:-PT15M",
+		"REPEAT:0",
+		"END:VALARM",
+	]);
+
+	const parsed = convertIcsAlarm(undefined, alarm);
+	expect(parsed.repeat).toBe(0);
+
+	const generated = generateIcsAlarm(parsed);
+	expect(generated).toContain("REPEAT:0\r\n");
+	expect(convertIcsAlarm(undefined, generated).repeat).toBe(0);
 });
 
 it("Unescapes TEXT in DESCRIPTION and SUMMARY", async () => {

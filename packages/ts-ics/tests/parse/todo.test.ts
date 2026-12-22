@@ -141,3 +141,30 @@ it("Test Ics Todo Parse - date-less todo gh#257", async () => {
 	expect(parsed.due).toBeUndefined();
 	expect(parsed.duration).toBeUndefined();
 });
+
+it("Keeps SEQUENCE:0, PRIORITY:0 and PERCENT-COMPLETE:0 (#267)", () => {
+	const todo = icsTestData([
+		"BEGIN:VTODO",
+		"UID:falsy-todo@example.com",
+		"DTSTAMP:19970901T130000Z",
+		"SEQUENCE:0",
+		"PRIORITY:0",
+		"PERCENT-COMPLETE:0",
+		"END:VTODO",
+	]);
+
+	const parsed = convertIcsTodo(undefined, todo);
+	expect(parsed.sequence).toBe(0);
+	expect(parsed.priority).toBe("0");
+	expect(parsed.percentComplete).toBe(0);
+
+	const generated = generateIcsTodo(parsed);
+	expect(generated).toContain("SEQUENCE:0\r\n");
+	expect(generated).toContain("PRIORITY:0\r\n");
+	expect(generated).toContain("PERCENT-COMPLETE:0\r\n");
+
+	const reparsed = convertIcsTodo(undefined, generated);
+	expect(reparsed.sequence).toBe(0);
+	expect(reparsed.priority).toBe("0");
+	expect(reparsed.percentComplete).toBe(0);
+});
