@@ -15,7 +15,11 @@ export const generateNonStandardValues = <T extends NonStandardValuesGeneric>(
   let nonStandardValuesString = "";
 
   Object.entries(nonStandardValues).forEach(([key, value]) => {
-    const option = nonStandardOptions?.[key];
+    // Own keys only: `constructor`, `toString` etc. must not resolve to Object.prototype members.
+    const option =
+      nonStandardOptions && Object.hasOwn(nonStandardOptions, key)
+        ? nonStandardOptions[key]
+        : undefined;
 
     if (!option) {
       nonStandardValuesString += generateIcsLine(

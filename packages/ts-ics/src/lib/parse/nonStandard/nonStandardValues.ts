@@ -4,6 +4,7 @@ import type {
   ParseNonStandardValue,
   ParseNonStandardValues,
 } from "@/types/nonStandard/nonStandardValues";
+import { createRecord } from "../utils/createRecord";
 import { standardValidate } from "../utils/standardValidate";
 
 export const convertNonStandardValues = <
@@ -16,7 +17,7 @@ export const convertNonStandardValues = <
 ) => {
   if (!nonStandardValues) return base;
 
-  const finalNonStandardValues: NonStandardValuesGeneric = {};
+  const finalNonStandardValues: NonStandardValuesGeneric = createRecord();
 
   Object.entries(nonStandardValues).forEach(([property, line]) => {
     const nonStandardOption: [string, ParseNonStandardValue] | undefined =

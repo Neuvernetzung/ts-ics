@@ -5,6 +5,7 @@ import {
 } from "@/constants";
 import type { IcsTimezone, Line } from "@/types";
 
+import { createRecord } from "../utils/createRecord";
 import { getLine } from "../utils/line";
 import { splitLines } from "../utils/splitLines";
 import { standardValidate } from "../utils/standardValidate";
@@ -85,7 +86,7 @@ export const _convertIcsComponent = <
 
   const data: Partial<TData> = options.defaultValues || {};
 
-  const nonStandardValues: Record<string, Line> = {};
+  const nonStandardValues = createRecord<Line>();
 
   lineStrings.forEach((lineString) => {
     const { property, line } = getLine(lineString);
