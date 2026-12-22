@@ -69,7 +69,7 @@ describe("CAL-ADDRESS generation - #277", () => {
         member: "https://example.com/group",
       },
       "ATTENDEE"
-    );
+    ).replace(/\r\n /g, "");
 
     expect(attendeeString).toContain(":urn:uuid:123");
     expect(attendeeString).toContain('SENT-BY="mailto:jane@example.com"');
