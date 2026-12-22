@@ -1,4 +1,4 @@
-import { generateIcsTimezoneProp } from "@/lib";
+import { convertIcsTimezoneProp, generateIcsTimezoneProp } from "@/lib";
 import type { IcsTimezoneProp } from "@/types";
 
 it("Generate non standard value", () => {
@@ -25,7 +25,7 @@ it("Generate non standard value", () => {
 });
 
 it("Generate DTSTART - MUST be specified as a date with a local time value - gh#232", () => {
-  const date = new Date("2025-10-01T12:00:00-04:00");
+  const date = new Date("2025-10-01T12:00:00-05:00");
 
   const timezoneProp: IcsTimezoneProp = {
     type: "STANDARD",
@@ -37,4 +37,20 @@ it("Generate DTSTART - MUST be specified as a date with a local time value - gh#
   const timezonePropString = generateIcsTimezoneProp(timezoneProp);
 
   expect(timezonePropString).toContain("DTSTART:20251001T120000");
+});
+
+it("Generate DTSTART with TZOFFSETFROM and round trip - gh#278", () => {
+  const timezoneProp: IcsTimezoneProp = {
+    type: "DAYLIGHT",
+    offsetFrom: "+0100",
+    offsetTo: "+0200",
+    start: new Date("1970-03-29T01:00:00Z"),
+  };
+
+  const timezonePropString = generateIcsTimezoneProp(timezoneProp);
+
+  expect(timezonePropString).toContain("DTSTART:19700329T020000");
+  expect(
+    convertIcsTimezoneProp(undefined, timezonePropString).start
+  ).toStrictEqual(timezoneProp.start);
 });
