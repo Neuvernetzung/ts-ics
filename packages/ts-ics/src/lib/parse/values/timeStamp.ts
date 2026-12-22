@@ -9,21 +9,25 @@ import {
   FLOATING_TZOFFSET,
   getTimezoneObjectOffset,
 } from "@/utils/timezone/getTimezone";
+import { getLineOptionValue } from "../utils/options";
 import { standardValidate } from "../utils/standardValidate";
 
 const __convertIcsTimeStamp = (line: Line, options?: ParseTimeStampOptions) => {
-  if (line.options?.VALUE === "DATE")
+  const valueType = getLineOptionValue(line.options, "VALUE") as
+    | DateObjectType
+    | undefined;
+
+  if (valueType === "DATE")
     return {
       date: convertIcsDate(undefined, line),
-      type: line.options?.VALUE as DateObjectType,
+      type: valueType,
     };
 
-  const type: DateObjectType =
-    (line.options?.VALUE as DateObjectType) || "DATE-TIME";
+  const type: DateObjectType = valueType || "DATE-TIME";
 
   const dateTime = convertIcsDateTime(undefined, line);
 
-  const tzid = line.options?.TZID;
+  const tzid = getLineOptionValue(line.options, "TZID");
 
   if (!tzid)
     return {

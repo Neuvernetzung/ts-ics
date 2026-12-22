@@ -1,4 +1,4 @@
-import { COMMA, SEMICOLON } from "@/constants";
+import { COMMA, EQUAL_SIGN, SEMICOLON } from "@/constants";
 import {
   RRULE_TO_OBJECT_KEYS,
   type IcsRecurrenceRuleKey,
@@ -12,10 +12,22 @@ import {
 } from "@/types";
 
 import { convertIcsTimeStamp } from "../values/timeStamp";
-import { getOptions } from "../utils/options";
 import { convertIcsWeekDayNumber } from "../values/weekDayNumber";
 import { convertIcsWeekDay } from "../values/weekDay";
 import { standardValidate } from "../utils/standardValidate";
+
+// RRULE parts are "NAME=VALUE" pairs separated by ";" (RFC 5545 3.3.10); they are not parameters.
+const splitRecurrenceRuleParts = (value: string) =>
+  value.split(SEMICOLON).map((part) => {
+    const index = part.indexOf(EQUAL_SIGN);
+
+    const property = index === -1 ? part : part.slice(0, index);
+
+    return {
+      property: property.toUpperCase() as IcsRecurrenceRuleKey,
+      value: index === -1 ? "" : part.slice(index + 1),
+    };
+  });
 
 const recurrenceTimestampKeys = [
   "until",
@@ -78,7 +90,7 @@ export const convertIcsRecurrenceRule: ConvertRecurrenceRule = (
 ) => {
   const rule: Partial<IcsRecurrenceRule> = {};
 
-  const options = getOptions<IcsRecurrenceRuleKey>(line.value.split(SEMICOLON));
+  const options = splitRecurrenceRuleParts(line.value);
 
   options.forEach((r) => {
     const { property, value } = r;

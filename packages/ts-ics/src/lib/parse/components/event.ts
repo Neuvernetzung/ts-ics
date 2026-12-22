@@ -18,6 +18,7 @@ import { _convertIcsComponent } from "./_component";
 import { convertIcsCategories } from "../values/categories";
 import { convertIcsInteger } from "../values/integer";
 import { convertIcsText } from "../values";
+import { getLineOptionValue } from "../utils/options";
 
 export const convertIcsEvent = <T extends NonStandardValuesGeneric>(
   ...args: Parameters<ConvertEvent<T>>
@@ -56,9 +57,9 @@ export const convertIcsEvent = <T extends NonStandardValuesGeneric>(
           onUnknownTimezone: options?.onUnknownTimezone,
         }),
       description: ({ line }) => {
-        if (line.options?.ALTREP) {
-          altRep = line.options.ALTREP;
-        }
+        const altRepOption = getLineOptionValue(line.options, "ALTREP");
+
+        if (altRepOption) altRep = altRepOption;
 
         return convertIcsText(undefined, line);
       },

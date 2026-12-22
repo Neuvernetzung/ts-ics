@@ -66,7 +66,7 @@ describe("CAL-ADDRESS generation - #277", () => {
       {
         email: "urn:uuid:123",
         sentBy: "mailto:jane@example.com",
-        member: "https://example.com/group",
+        member: ["https://example.com/group"],
       },
       "ATTENDEE"
     ).replace(/\r\n /g, "");

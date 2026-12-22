@@ -2,7 +2,7 @@ import { convertIcsEvent } from "@/lib/parse/components/event";
 import { convertNonStandardValues } from "@/lib/parse/nonStandard/nonStandardValues";
 import type { NonStandardValuesGeneric } from "@/types";
 import { getLine } from "@/lib/parse/utils/line";
-import { reduceOptions } from "@/lib/parse/utils/options";
+import { splitOptions } from "@/lib/parse/utils/options";
 import { generateNonStandardValues } from "@/lib/generate/nonStandard/nonStandardValues";
 import { icsTestData } from "../utils";
 
@@ -66,14 +66,12 @@ it("Does not touch the prototype for a parameter named __proto__", () => {
 });
 
 it("Builds parameter records without a prototype, independent of casing", () => {
-	const options = reduceOptions([
-		{ property: "__proto__", value: "bar" },
-		{ property: "hasOwnProperty", value: "baz" },
-	]);
+	const options = splitOptions(["__proto__=bar", "hasOwnProperty=baz"]);
 
 	expect(Object.getPrototypeOf(options)).toBeNull();
-	expect(Object.keys(options)).toEqual(["__proto__", "hasOwnProperty"]);
-	expect(options.__proto__).toBe("bar");
+	// Parameter names are upper-cased (RFC 5545 3.1).
+	expect(Object.keys(options)).toEqual(["__PROTO__", "HASOWNPROPERTY"]);
+	expect(options.__PROTO__).toBe("bar");
 	expect(Object.getPrototypeOf({})).toBe(Object.prototype);
 });
 

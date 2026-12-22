@@ -9,8 +9,9 @@ import * as z from "zod";
 export const zIcsAttendee: z.ZodType<IcsAttendee, IcsAttendee> = z.object({
 	email: z.email(),
 	name: z.string().optional(),
-	member: z.email().optional(),
-	delegatedFrom: z.email().optional(),
+	member: z.array(z.email()).optional(),
+	delegatedFrom: z.array(z.email()).optional(),
+	delegatedTo: z.array(z.email()).optional(),
 	role: z.string().optional(),
 	partstat: z.enum(attendeePartStatusTypes).optional(),
 	dir: z.url().optional(),

@@ -8,14 +8,19 @@ export const generateIcsAttendee = (attendee: IcsAttendee, key: string) => {
   const options = generateIcsOptions(
     [
       attendee.dir && { key: "DIR", value: attendee.dir, quoted: true },
-      attendee.delegatedFrom && {
+      attendee.delegatedFrom?.length && {
         key: "DELEGATED-FROM",
-        value: generateIcsMail(attendee.delegatedFrom),
+        value: attendee.delegatedFrom.map((v) => generateIcsMail(v)),
         quoted: true,
       },
-      attendee.member && {
+      attendee.delegatedTo?.length && {
+        key: "DELEGATED-TO",
+        value: attendee.delegatedTo.map((v) => generateIcsMail(v)),
+        quoted: true,
+      },
+      attendee.member?.length && {
         key: "MEMBER",
-        value: generateIcsMail(attendee.member),
+        value: attendee.member.map((v) => generateIcsMail(v)),
         quoted: true,
       },
       attendee.role && { key: "ROLE", value: attendee.role },

@@ -20,7 +20,7 @@ describe("CAL-ADDRESS parsing - #277", () => {
     const attendee = convertIcsAttendee(undefined, line);
 
     expect(attendee.email).toBe("urn:uuid:123");
-    expect(attendee.member).toBe("list@example.com");
-    expect(attendee.delegatedFrom).toBe("boss@example.com");
+    expect(attendee.member).toEqual(["list@example.com"]);
+    expect(attendee.delegatedFrom).toEqual(["boss@example.com"]);
   });
 });
