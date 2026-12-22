@@ -71,3 +71,19 @@ it("Test non standard value", async () => {
 
 	expect(alarm.nonStandard?.wtf).toBe(nonStandardValue);
 });
+
+it("Unescapes TEXT in DESCRIPTION and SUMMARY", async () => {
+	const alarmString = icsTestData([
+		"BEGIN:VALARM",
+		"TRIGGER:-PT15M",
+		"ACTION:DISPLAY",
+		"DESCRIPTION:a\\,b\\;c\\\\d\\nnext",
+		"SUMMARY:x\\,y\\;z",
+		"END:VALARM",
+	]);
+
+	const alarm = convertIcsAlarm(undefined, alarmString);
+
+	expect(alarm.description).toBe("a,b;c\\d\nnext");
+	expect(alarm.summary).toBe("x,y;z");
+});

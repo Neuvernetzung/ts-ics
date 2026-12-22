@@ -15,3 +15,17 @@ it("Generate non standard value", () => {
 
   expect(alarmString).toContain("X-WTF:yeah");
 });
+
+it("Escapes TEXT in DESCRIPTION and SUMMARY", () => {
+  const alarm: IcsAlarm = {
+    trigger: { type: "relative", value: { minutes: 15 } },
+    action: "DISPLAY",
+    description: "a,b;c\\d\nnext",
+    summary: "x,y;z",
+  };
+
+  const alarmString = generateIcsAlarm(alarm);
+
+  expect(alarmString).toContain("DESCRIPTION:a\\,b\\;c\\\\d\\nnext");
+  expect(alarmString).toContain("SUMMARY:x\\,y\\;z");
+});

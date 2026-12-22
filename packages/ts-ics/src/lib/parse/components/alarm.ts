@@ -8,7 +8,7 @@ import { convertIcsDuration } from "../values/duration";
 import { convertIcsTrigger } from "../values/trigger";
 import type { NonStandardValuesGeneric } from "@/types/nonStandard/nonStandardValues";
 import { _convertIcsComponent } from "./_component";
-import { convertIcsInteger } from "../values";
+import { convertIcsInteger, convertIcsText } from "../values";
 
 export const convertIcsAlarm = <T extends NonStandardValuesGeneric>(
   ...args: Parameters<ConvertAlarm<T>>
@@ -25,6 +25,8 @@ export const convertIcsAlarm = <T extends NonStandardValuesGeneric>(
         }),
       duration: ({ line }) => convertIcsDuration(undefined, line),
       repeat: ({ line }) => convertIcsInteger(undefined, line),
+      description: ({ line }) => convertIcsText(undefined, line),
+      summary: ({ line }) => convertIcsText(undefined, line),
     },
     convertArrayValues: {
       attachments: ({ line }) => convertIcsAttachment(undefined, line),
