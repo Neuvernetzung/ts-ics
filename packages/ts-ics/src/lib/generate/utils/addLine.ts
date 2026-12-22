@@ -14,9 +14,10 @@ export const generateIcsLine = (
   value: string | number | undefined | null,
   options?: string
 ) => {
-  if (!options) return formatIcsLine(`${key}:${value}`);
-
+  // A missing value produces no line at all, never "KEY:undefined".
   if (value === undefined || value === null) return "";
+
+  if (!options) return formatIcsLine(`${key}:${value}`);
 
   return formatIcsLine(`${key};${options}:${value}`);
 };

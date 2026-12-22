@@ -78,6 +78,8 @@ export const _generateIcsComponent = <
     ? getKeys(generateArrayValues)
     : [];
 
+  const omitGenerateKeys = options.omitGenerateKeys ?? [];
+
   let icsString = "";
 
   icsString += getIcsStartLine(options.icsComponent);
@@ -92,6 +94,8 @@ export const _generateIcsComponent = <
     if (key === "nonStandard") {
       return;
     }
+
+    if (omitGenerateKeys.includes(key)) return;
 
     const icsKey = options.icsKeyMap[key as keyof Omit<TData, "nonStandard">];
 
