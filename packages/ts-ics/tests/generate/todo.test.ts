@@ -177,3 +177,27 @@ it("Generate todo - CREATED, LAST-MODIFIED and COMPLETED in UTC - gh#274", () =>
   expect(todoString).toContain("COMPLETED;VALUE=DATE-TIME:20250414T063000Z");
   expect(todoString).not.toContain("TZID");
 });
+
+it("Generate todo with nested alarm gh#276", () => {
+  const date = new Date("2025-02-20T00:00:00Z");
+
+  const todo: IcsTodo = {
+    stamp: { date },
+    due: { date },
+    summary: "123",
+    uid: "123",
+    alarms: [
+      {
+        action: "DISPLAY",
+        description: "Reminder",
+        trigger: { type: "relative", value: { before: true, minutes: 15 } },
+      },
+    ],
+  };
+
+  const todoString = generateIcsTodo(todo);
+
+  expect(todoString).toContain(
+    "BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Reminder\r\nTRIGGER:-PT15M\r\nEND:VALARM\r\nEND:VTODO"
+  );
+});

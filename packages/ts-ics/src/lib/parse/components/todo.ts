@@ -1,7 +1,8 @@
-import { VTODO_OBJECT_KEY } from "@/constants";
+import { VALARM_OBJECT_KEY, VTODO_OBJECT_KEY } from "@/constants";
 import { VTODO_TO_OBJECT_KEYS } from "@/constants/keys/todo";
 import type { ConvertTodo } from "@/types";
 
+import { convertIcsAlarm } from "./alarm";
 import { convertIcsAttendee } from "../values/attendee";
 import { convertIcsDuration } from "../values/duration";
 import { convertIcsOrganizer } from "../values/organizer";
@@ -76,6 +77,16 @@ export const convertIcsTodo = <T extends NonStandardValuesGeneric>(
         convertIcsExceptionDates(undefined, line, {
           timezones: options?.timezones,
         }),
+    },
+    childComponents: {
+      alarms: {
+        icsComponent: VALARM_OBJECT_KEY,
+        convert: (rawAlarmString) =>
+          convertIcsAlarm(undefined, rawAlarmString, {
+            nonStandard: options?.nonStandard,
+            timezones: options?.timezones,
+          }),
+      },
     },
     nonStandard: options?.nonStandard,
     timezones: options?.timezones,
