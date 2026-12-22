@@ -6,23 +6,26 @@ import { generateIcsOptions } from "../utils/generateOptions";
 import { generateIcsUtcDateTime } from "./date";
 
 export const generateIcsTrigger = (trigger: IcsTrigger) => {
-  const options = generateIcsOptions(
-    [
-      trigger.options?.related && {
-        key: "RELATED",
-        value: trigger.options.related,
-      },
-    ].filter((v) => !!v)
-  );
-
+  // https://www.rfc-editor.org/rfc/rfc5545#section-3.8.6.3
+  // An absolute trigger MUST be a UTC DATE-TIME and needs VALUE=DATE-TIME, since the default value type is DURATION.
   if (trigger.type === "absolute") {
     return generateIcsLine(
       "TRIGGER",
-      generateIcsUtcDateTime(trigger.value?.date)
+      generateIcsUtcDateTime(trigger.value?.date),
+      generateIcsOptions([{ key: "VALUE", value: "DATE-TIME" }])
     );
   }
 
   if (trigger.type === "relative") {
+    const options = generateIcsOptions(
+      [
+        trigger.options?.related && {
+          key: "RELATED",
+          value: trigger.options.related,
+        },
+      ].filter((v) => !!v)
+    );
+
     return generateIcsLine(
       "TRIGGER",
       generateIcsDuration(trigger.value),
