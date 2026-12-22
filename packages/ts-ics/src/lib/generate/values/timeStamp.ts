@@ -25,7 +25,8 @@ export const generateIcsTimeStamp = (
   const icsOptions = generateIcsOptions(
     [
       dateObject.type && { key: "VALUE", value: dateObject.type },
-      dateObject.local &&
+      dateObject.type !== "DATE" &&
+        dateObject.local &&
         !options?.forceUtc && { key: "TZID", value: dateObject.local.timezone },
       ...lineOptions,
     ].filter((v) => !!v)
