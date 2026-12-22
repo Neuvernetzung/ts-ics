@@ -1,5 +1,5 @@
 import type { IcsDateObject, TimezoneOptions } from "@/types";
-import { getTimezoneObjectOffset } from "@/utils";
+import { isTimezoneResolvable } from "@/utils";
 
 import {
   generateIcsDate,
@@ -30,7 +30,7 @@ export const generateIcsTimeStamp = (
   // RFC 5545 §3.2.19: only write a TZID that resolves to a VTIMEZONE or an IANA timezone (#275).
   const writeTzid =
     !!local &&
-    !!getTimezoneObjectOffset(local.date, local.timezone, options?.timezones);
+    isTimezoneResolvable(local.date, local.timezone, options?.timezones);
 
   const icsOptions = generateIcsOptions(
     [

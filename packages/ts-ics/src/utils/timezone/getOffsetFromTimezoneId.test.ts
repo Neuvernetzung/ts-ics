@@ -1,4 +1,8 @@
-import { getOffsetFromTimezoneId } from "./getOffsetFromTimezoneId";
+import {
+  getOffsetFromTimezoneId,
+  IANA_TIMEZONE_CACHE_SIZE,
+  isIanaTimezone,
+} from "./getOffsetFromTimezoneId";
 
 it("Test getOffsetFromTimezoneId", async () => {
   const date = new Date(2023, 6, 2, 14, 30);
@@ -22,4 +26,12 @@ it("Test getOffsetFromTimezoneId - unknown timezone returns NaN instead of the p
   const date = new Date(2023, 6, 2, 14, 30);
 
   expect(getOffsetFromTimezoneId("Foo/Bar", date)).toBeNaN();
+});
+
+it("Test isIanaTimezone - stays correct past the cache limit (#279)", async () => {
+  for (let i = 0; i <= IANA_TIMEZONE_CACHE_SIZE; i += 1)
+    expect(isIanaTimezone(`Unknown/Zone${i}`)).toBe(false);
+
+  expect(isIanaTimezone("Europe/Berlin")).toBe(true);
+  expect(isIanaTimezone("Unknown/Zone0")).toBe(false);
 });
