@@ -18,9 +18,9 @@ import { convertIcsInteger, convertIcsText } from "../values";
 export const convertIcsJournal = <T extends NonStandardValuesGeneric>(
   ...args: Parameters<ConvertJournal<T>>
 ): ReturnType<ConvertJournal<T>> => {
-  const [schema, rawJournalString, options] = args;
+  const [schema, input, options] = args;
 
-  return _convertIcsComponent(schema, rawJournalString, {
+  return _convertIcsComponent(schema, input, {
     icsComponent: VJOURNAL_OBJECT_KEY,
     objectKeyMap: VJOURNAL_TO_OBJECT_KEYS,
     convertValues: {

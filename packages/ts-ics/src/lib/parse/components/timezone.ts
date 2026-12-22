@@ -10,11 +10,11 @@ import { _convertIcsComponent } from "./_component";
 export const convertIcsTimezone = <T extends NonStandardValuesGeneric>(
   ...args: Parameters<ConvertTimezone<T>>
 ): ReturnType<ConvertTimezone<T>> => {
-  const [schema, rawTimezoneString, options] = args;
+  const [schema, input, options] = args;
 
   return _convertIcsComponent<IcsTimezone<T>, T, "DAYLIGHT" | "STANDARD">(
     schema,
-    rawTimezoneString,
+    input,
     {
       icsComponent: VTIMEZONE_OBJECT_KEY,
       objectKeyMap: VTIMEZONE_TO_OBJECT_KEYS,
@@ -24,8 +24,8 @@ export const convertIcsTimezone = <T extends NonStandardValuesGeneric>(
       childComponents: {
         props: {
           icsComponent: ["DAYLIGHT", "STANDARD"],
-          convert: (rawTimezonePropString) =>
-            convertIcsTimezoneProp(undefined, rawTimezonePropString, {
+          convert: (timezonePropComponent) =>
+            convertIcsTimezoneProp(undefined, timezonePropComponent, {
               nonStandard: options?.nonStandard,
               timezones: options?.timezones,
               onUnknownTimezone: options?.onUnknownTimezone,

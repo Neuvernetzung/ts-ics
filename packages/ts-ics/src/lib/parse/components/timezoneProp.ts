@@ -10,22 +10,20 @@ import { convertIcsRecurrenceRule } from "../values/recurrenceRule";
 import { convertIcsTimeStamp } from "../values/timeStamp";
 import type { NonStandardValuesGeneric } from "@/types/nonStandard/nonStandardValues";
 import { _convertIcsComponent } from "./_component";
-import { BREAK_REGEX } from "@/constants";
-import { splitLines } from "../utils/splitLines";
-import { getLine } from "../utils/line";
+import type { IcsComponentNode } from "@/types/parse";
+import { resolveIcsComponent } from "../utils/componentTree";
 
 const UTC_OFFSET_REGEX = /^[+-]\d{4}(\d{2})?$/;
 
 /**
- * Reads `TZOFFSETFROM` through the line parser, so parameters and any case are allowed.
+ * Reads `TZOFFSETFROM` from the parsed properties, so parameters and any case are allowed.
  * It is combined with `DTSTART` to define the onset of the sub-component (RFC 5545 §3.6.5, §3.8.3.3).
  */
 const getIcsTimezonePropOffsetFrom = (
-  rawTimezonePropString: string,
+  component: IcsComponentNode,
   type: IcsTimezonePropType
 ) => {
-  for (const lineString of splitLines(rawTimezonePropString)) {
-    const { property, line } = getLine(lineString);
+  for (const { property, line } of component.properties) {
     if (property !== "TZOFFSETFROM") continue;
 
     const offset = line.value.trim();
@@ -45,19 +43,18 @@ const getIcsTimezonePropOffsetFrom = (
 export const convertIcsTimezoneProp = <T extends NonStandardValuesGeneric>(
   ...args: Parameters<ConvertTimezoneProp<T>>
 ): ReturnType<ConvertTimezoneProp<T>> => {
-  const [schema, rawTimezonePropString, options] = args;
+  const [schema, input, options] = args;
 
-  // Component and property names are case-insensitive (RFC 5545 3.1).
-  const rawType = rawTimezonePropString
-    .split(/BEGIN:/i)[1]
-    .split(BREAK_REGEX)[0]
-    .toUpperCase();
+  const component = resolveIcsComponent(input, TIMEZONE_PROP_COMPONENTS);
 
-  const type = TIMEZONE_PROP_COMPONENTS.includes(rawType as IcsTimezonePropType)
-    ? (rawType as IcsTimezonePropType)
+  // The tree upper-cases component names, which are case-insensitive (RFC 5545 3.1).
+  const type = TIMEZONE_PROP_COMPONENTS.includes(
+    component.name as IcsTimezonePropType
+  )
+    ? (component.name as IcsTimezonePropType)
     : "STANDARD";
 
-  return _convertIcsComponent(schema, rawTimezonePropString, {
+  return _convertIcsComponent(schema, component, {
     icsComponent: type,
     objectKeyMap: VTIMEZONE_PROP_TO_OBJECT_KEYS,
     defaultValues: { type },
@@ -67,7 +64,7 @@ export const convertIcsTimezoneProp = <T extends NonStandardValuesGeneric>(
         convertIcsLocalOnlyDateTime(
           undefined,
           line,
-          getIcsTimezonePropOffsetFrom(rawTimezonePropString, type)
+          getIcsTimezonePropOffsetFrom(component, type)
         ),
       recurrenceRule: ({ line }) =>
         convertIcsRecurrenceRule(undefined, line, {

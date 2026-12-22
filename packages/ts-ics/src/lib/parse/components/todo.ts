@@ -20,9 +20,9 @@ import { convertIcsInteger, convertIcsText } from "../values";
 export const convertIcsTodo = <T extends NonStandardValuesGeneric>(
   ...args: Parameters<ConvertTodo<T>>
 ): ReturnType<ConvertTodo<T>> => {
-  const [schema, rawTodoString, options] = args;
+  const [schema, input, options] = args;
 
-  return _convertIcsComponent(schema, rawTodoString, {
+  return _convertIcsComponent(schema, input, {
     icsComponent: VTODO_OBJECT_KEY,
     objectKeyMap: VTODO_TO_OBJECT_KEYS,
     convertValues: {
@@ -90,8 +90,8 @@ export const convertIcsTodo = <T extends NonStandardValuesGeneric>(
     childComponents: {
       alarms: {
         icsComponent: VALARM_OBJECT_KEY,
-        convert: (rawAlarmString) =>
-          convertIcsAlarm(undefined, rawAlarmString, {
+        convert: (alarmComponent) =>
+          convertIcsAlarm(undefined, alarmComponent, {
             nonStandard: options?.nonStandard,
             timezones: options?.timezones,
             onUnknownTimezone: options?.onUnknownTimezone,
