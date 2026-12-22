@@ -90,3 +90,19 @@ it("Keeps REPEAT:0 (#267)", () => {
 	expect(generated).toContain("REPEAT:0\r\n");
 	expect(convertIcsAlarm(undefined, generated).repeat).toBe(0);
 });
+
+it("Unescapes TEXT in DESCRIPTION and SUMMARY", async () => {
+	const alarmString = icsTestData([
+		"BEGIN:VALARM",
+		"TRIGGER:-PT15M",
+		"ACTION:DISPLAY",
+		"DESCRIPTION:a\\,b\\;c\\\\d\\nnext",
+		"SUMMARY:x\\,y\\;z",
+		"END:VALARM",
+	]);
+
+	const alarm = convertIcsAlarm(undefined, alarmString);
+
+	expect(alarm.description).toBe("a,b;c\\d\nnext");
+	expect(alarm.summary).toBe("x,y;z");
+});
