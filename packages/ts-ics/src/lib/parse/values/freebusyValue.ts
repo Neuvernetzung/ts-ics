@@ -11,7 +11,7 @@ export const convertIcsFreeBusyTime: ConvertFreeBusyTime = (schema, line) =>
 
       const start = convertIcsDateTime(undefined, { value: startString });
 
-      if (durationOrEndString.startsWith("PT")) {
+      if (/^[+-]?P/.test(durationOrEndString)) {
         const duration = convertIcsDuration(undefined, {
           value: durationOrEndString,
         });

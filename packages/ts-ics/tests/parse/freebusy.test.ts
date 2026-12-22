@@ -96,3 +96,26 @@ it("Test non standard value", async () => {
 
 	expect(freeBusy.nonStandard?.wtf).toBe(nonStandardValue);
 });
+
+it.each([
+	["P1D", { days: 1 }],
+	["P1W", { weeks: 1 }],
+	["P1DT2H", { days: 1, hours: 2 }],
+])("Parses FREEBUSY period with duration %s", (value, expected) => {
+	const freeBusyString = icsTestData([
+		"BEGIN:VFREEBUSY",
+		"UID:19970901T095957Z-76A912@example.com",
+		"DTSTAMP:19970901T100000Z",
+		`FREEBUSY:20250101T000000Z/${value}`,
+		"END:VFREEBUSY",
+	]);
+
+	const freeBusy = convertIcsFreeBusy(undefined, freeBusyString);
+	const period = freeBusy.freeBusy?.[0].values[0];
+
+	expect(period?.start.toISOString()).toBe(
+		new Date("2025-01-01T00:00:00Z").toISOString(),
+	);
+	expect(period?.end).toBeUndefined();
+	expect(period?.duration).toStrictEqual(expected);
+});
