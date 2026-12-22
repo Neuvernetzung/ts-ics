@@ -25,7 +25,6 @@ export const generateIcsUtcDateTime = (date: Date) => {
 };
 
 export const generateIcsLocalDateTime = (
-  _date: Date,
   local: DateObjectTzProps,
   timezones?: IcsTimezone[],
   options?: Pick<TimezoneOptions, "onUnknownTimezone">

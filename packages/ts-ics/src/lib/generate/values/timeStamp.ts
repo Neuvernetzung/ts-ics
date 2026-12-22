@@ -44,7 +44,7 @@ export const generateIcsTimeStamp = (
     dateObject.type === "DATE"
       ? generateIcsDate(dateObject.date)
       : local
-      ? generateIcsLocalDateTime(dateObject.date, local, options?.timezones, {
+      ? generateIcsLocalDateTime(local, options?.timezones, {
           onUnknownTimezone: options?.onUnknownTimezone,
         })
       : generateIcsUtcDateTime(dateObject.date);
