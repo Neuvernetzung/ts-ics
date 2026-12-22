@@ -134,3 +134,20 @@ it("Generate Description AltRep - gh#197", () => {
     `DESCRIPTION;ALTREP="data:text/html,%3Cb%3Erich%3C%2Fb%3E":rich`
   );
 });
+
+it("Generate event - omit DURATION line for empty duration gh#273", () => {
+  const date = new Date("2025-02-20T00:00:00Z");
+
+  const event: IcsEvent = {
+    stamp: { date },
+    start: { date },
+    summary: "123",
+    uid: "123",
+    duration: {},
+  };
+
+  const eventString = generateIcsEvent(event);
+
+  expect(eventString).not.toContain("undefined");
+  expect(eventString).not.toContain("DURATION");
+});
