@@ -1,4 +1,4 @@
-import { COMMA, VJOURNAL_OBJECT_KEY } from "@/constants";
+import { VJOURNAL_OBJECT_KEY } from "@/constants";
 import { VJOURNAL_TO_OBJECT_KEYS } from "@/constants/keys/journal";
 import type { ConvertJournal } from "@/types";
 
@@ -12,6 +12,7 @@ import { convertIcsClass } from "../values/class";
 import { convertIcsJournalStatus } from "../values/status";
 import type { NonStandardValuesGeneric } from "@/types/nonStandard/nonStandardValues";
 import { _convertIcsComponent } from "./_component";
+import { convertIcsCategories } from "../values/categories";
 import { convertIcsInteger, convertIcsText } from "../values";
 
 export const convertIcsJournal = <T extends NonStandardValuesGeneric>(
@@ -39,7 +40,6 @@ export const convertIcsJournal = <T extends NonStandardValuesGeneric>(
         convertIcsTimeStamp(undefined, line, {
           timezones: options?.timezones,
         }),
-      categories: ({ line }) => line.value.split(COMMA),
       description: ({ line }) => convertIcsText(undefined, line),
       comment: ({ line }) => convertIcsText(undefined, line),
       summary: ({ line }) => convertIcsText(undefined, line),
@@ -57,6 +57,8 @@ export const convertIcsJournal = <T extends NonStandardValuesGeneric>(
       status: ({ line }) => convertIcsJournalStatus(undefined, line),
     },
     convertArrayValues: {
+      // CATEGORIES may appear more than once; all lines are merged (RFC 5545 §3.8.1.2)
+      categories: ({ line }) => convertIcsCategories(line),
       attendees: ({ line }) => convertIcsAttendee(undefined, line),
       exceptionDates: ({ line }) =>
         convertIcsExceptionDates(undefined, line, {

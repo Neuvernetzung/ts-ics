@@ -10,6 +10,7 @@ import { generateIcsOrganizer } from "../values/organizer";
 import { generateIcsRecurrenceRule } from "../values/recurrenceRule";
 import { generateIcsTimeStamp } from "../values/timeStamp";
 import { generateIcsLine } from "../utils/addLine";
+import { generateIcsCategories } from "../values/categories";
 import type { NonStandardValuesGeneric } from "@/types/nonStandard/nonStandardValues";
 import { generateIcsRecurrenceId } from "../values/recurrenceId";
 import {
@@ -53,8 +54,7 @@ export const generateIcsEvent = <T extends NonStandardValuesGeneric>(
         generateIcsTimeStamp(icsKey, value, undefined, {
           timezones: options?.timezones,
         }),
-      categories: ({ icsKey, value }) =>
-        generateIcsLine(icsKey, value.join(",")),
+      categories: ({ icsKey, value }) => generateIcsCategories(icsKey, value),
       description: ({ icsKey, value }) =>
         generateIcsText(
           icsKey,
