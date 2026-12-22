@@ -27,18 +27,22 @@ export const convertIcsJournal = <T extends NonStandardValuesGeneric>(
       stamp: ({ line }) =>
         convertIcsTimeStamp(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       start: ({ line }) =>
         convertIcsTimeStamp(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       created: ({ line }) =>
         convertIcsTimeStamp(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       lastModified: ({ line }) =>
         convertIcsTimeStamp(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       description: ({ line }) => convertIcsText(undefined, line),
       comment: ({ line }) => convertIcsText(undefined, line),
@@ -46,6 +50,7 @@ export const convertIcsJournal = <T extends NonStandardValuesGeneric>(
       recurrenceRule: ({ line }) =>
         convertIcsRecurrenceRule(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       organizer: ({ line }) => convertIcsOrganizer(undefined, line),
       sequence: ({ line }) => convertIcsInteger(undefined, line),
@@ -53,6 +58,7 @@ export const convertIcsJournal = <T extends NonStandardValuesGeneric>(
       recurrenceId: ({ line }) =>
         convertIcsRecurrenceId(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       status: ({ line }) => convertIcsJournalStatus(undefined, line),
     },
@@ -63,9 +69,11 @@ export const convertIcsJournal = <T extends NonStandardValuesGeneric>(
       exceptionDates: ({ line }) =>
         convertIcsExceptionDates(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
     },
     nonStandard: options?.nonStandard,
     timezones: options?.timezones,
+    onUnknownTimezone: options?.onUnknownTimezone,
   });
 };

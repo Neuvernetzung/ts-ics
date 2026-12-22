@@ -1,6 +1,9 @@
 import type { IcsAlarm } from "./alarm";
 import type { IcsAttendee } from "../values/attendee";
-import type { IcsDateObject } from "../values/date";
+import type {
+  IcsDateObject,
+  UnknownTimezoneBehavior,
+} from "../values/date";
 import type { IcsDuration } from "../values/duration";
 import type { IcsOrganizer } from "../values/organizer";
 import type { IcsRecurrenceRule } from "../values/recurrenceRule";
@@ -59,6 +62,7 @@ export type ParseEventOptions<
   TNonStandardValues extends NonStandardValuesGeneric,
 > = {
   timezones?: IcsTimezone[];
+  onUnknownTimezone?: UnknownTimezoneBehavior;
   nonStandard?: ParseNonStandardValues<TNonStandardValues>;
 };
 

@@ -1,5 +1,8 @@
 import type { IcsAlarm } from "./alarm";
-import type { IcsDateObject } from "../values/date";
+import type {
+  IcsDateObject,
+  UnknownTimezoneBehavior,
+} from "../values/date";
 import type { IcsDuration } from "../values/duration";
 import type { IcsTimezone } from "./timezone";
 import type { ConvertComponentType, ParseComponentType } from "../parse";
@@ -58,6 +61,7 @@ export type ParseTodoOptions<
   TNonStandardValues extends NonStandardValuesGeneric,
 > = {
   timezones?: IcsTimezone[];
+  onUnknownTimezone?: UnknownTimezoneBehavior;
   nonStandard?: ParseNonStandardValues<TNonStandardValues>;
 };
 

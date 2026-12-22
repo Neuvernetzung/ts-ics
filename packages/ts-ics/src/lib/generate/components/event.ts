@@ -25,7 +25,7 @@ export const generateIcsEvent = <T extends NonStandardValuesGeneric>(
   event: IcsEvent,
   options?: Pick<
     GenerateIcsComponentProps<IcsEvent, T>,
-    "nonStandard" | "skipFormatLines" | "timezones"
+    "nonStandard" | "skipFormatLines" | "timezones" | "onUnknownTimezone"
   >
 ) =>
   _generateIcsComponent(event, {
@@ -36,24 +36,29 @@ export const generateIcsEvent = <T extends NonStandardValuesGeneric>(
       stamp: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value, undefined, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
           forceUtc: true,
         }),
       start: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value, undefined, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       end: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value, undefined, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       created: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value, undefined, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
           forceUtc: true,
         }),
       lastModified: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value, undefined, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
           forceUtc: true,
         }),
       categories: ({ icsKey, value }) => generateIcsCategories(icsKey, value),
@@ -76,6 +81,7 @@ export const generateIcsEvent = <T extends NonStandardValuesGeneric>(
       recurrenceId: ({ value }) =>
         generateIcsRecurrenceId(value, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
     },
     generateArrayValues: {
@@ -83,6 +89,7 @@ export const generateIcsEvent = <T extends NonStandardValuesGeneric>(
       exceptionDates: ({ value }) =>
         generateIcsExceptionDate(value, "EXDATE", {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
     },
     childComponents: {
@@ -95,4 +102,5 @@ export const generateIcsEvent = <T extends NonStandardValuesGeneric>(
     nonStandard: options?.nonStandard,
     skipFormatLines: options?.skipFormatLines,
     timezones: options?.timezones,
+    onUnknownTimezone: options?.onUnknownTimezone,
   });

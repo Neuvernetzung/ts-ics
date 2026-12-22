@@ -1,10 +1,8 @@
 import type { IcsExceptionDate } from "@/types/values/exceptionDate";
 import { generateIcsTimeStamp } from "./timeStamp";
-import type { IcsTimezone } from "@/types";
+import type { TimezoneOptions } from "@/types";
 
-type GenerateIcsExceptionDateOptions = {
-  timezones?: IcsTimezone[];
-};
+type GenerateIcsExceptionDateOptions = TimezoneOptions;
 
 export const generateIcsExceptionDate = (
   exceptionDate: IcsExceptionDate,

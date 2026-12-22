@@ -22,6 +22,7 @@ export const convertIcsAlarm = <T extends NonStandardValuesGeneric>(
       trigger: ({ line }) =>
         convertIcsTrigger(undefined, line, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       duration: ({ line }) => convertIcsDuration(undefined, line),
       repeat: ({ line }) => convertIcsInteger(undefined, line),
@@ -34,5 +35,6 @@ export const convertIcsAlarm = <T extends NonStandardValuesGeneric>(
     },
     nonStandard: options?.nonStandard,
     timezones: options?.timezones,
+    onUnknownTimezone: options?.onUnknownTimezone,
   });
 };

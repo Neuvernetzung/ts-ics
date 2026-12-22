@@ -1,3 +1,4 @@
+import type { UnknownTimezoneBehavior } from "../values/date";
 import type { IcsAttachment } from "../values/attachment";
 import type { IcsAttendee } from "../values/attendee";
 import type { IcsDuration } from "../values/duration";
@@ -27,6 +28,7 @@ export type ParseAlarmOptions<
   TNonStandardValues extends NonStandardValuesGeneric
 > = {
   timezones?: IcsTimezone[];
+  onUnknownTimezone?: UnknownTimezoneBehavior;
   nonStandard?: ParseNonStandardValues<TNonStandardValues>;
 };
 

@@ -1,7 +1,6 @@
-import type { IcsDateObject } from "./date";
+import type { IcsDateObject, TimezoneOptions } from "./date";
 import type { IcsDuration } from "./duration";
 import type { ConvertLineType, ParseLineType } from "../parse";
-import type { IcsTimezone } from "../components/timezone";
 
 export const triggerRelations = ["START", "END"] as const;
 
@@ -18,7 +17,7 @@ export type IcsTriggerBase = { options?: IcsTriggerOptions };
 
 export type IcsTrigger = IcsTriggerBase & IcsTriggerUnion;
 
-export type ParseTriggerOptions = { timezones?: IcsTimezone[] };
+export type ParseTriggerOptions = TimezoneOptions;
 
 export type ConvertTrigger = ConvertLineType<IcsTrigger, ParseTriggerOptions>;
 

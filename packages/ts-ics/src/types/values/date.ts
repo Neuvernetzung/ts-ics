@@ -22,7 +22,25 @@ export type ConvertDate = ConvertLineType<Date>;
 
 export type ParseDate = ParseLineType<Date>;
 
-export type ParseTimeStampOptions = { timezones?: IcsTimezone[] };
+/**
+ * What to do with a `TZID` that matches neither a `VTIMEZONE` of the calendar nor an IANA timezone (RFC 5545 §3.2.19).
+ *
+ * - `"floating"` (default): treat the time as a floating time (RFC 5545 §3.3.5, form #1).
+ *   Parsing keeps the wall clock as UTC fields and keeps the `TZID` in `local.timezone`;
+ *   generating writes the local wall clock without a `TZID` parameter.
+ * - `"throw"`: throw an `Error`.
+ */
+export const unknownTimezoneBehaviors = ["floating", "throw"] as const;
+
+export type UnknownTimezoneBehaviors = typeof unknownTimezoneBehaviors;
+export type UnknownTimezoneBehavior = UnknownTimezoneBehaviors[number];
+
+export type TimezoneOptions = {
+  timezones?: IcsTimezone[];
+  onUnknownTimezone?: UnknownTimezoneBehavior;
+};
+
+export type ParseTimeStampOptions = TimezoneOptions;
 
 export type ConvertTimeStamp = ConvertLineType<
   IcsDateObject,

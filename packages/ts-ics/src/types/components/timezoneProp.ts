@@ -2,7 +2,10 @@ import {
   VTIMEZONE_DAYLIGHT_OBJECT_KEY,
   VTIMEZONE_STANDARD_OBJECT_KEY,
 } from "@/constants";
-import type { IcsDateObject } from "../values/date";
+import type {
+  IcsDateObject,
+  UnknownTimezoneBehavior,
+} from "../values/date";
 import type {
   NonStandardValuesGeneric,
   ParseNonStandardValues,
@@ -37,6 +40,7 @@ export type ParseTimezonePropOptions<
   TNonStandardValues extends NonStandardValuesGeneric
 > = {
   timezones?: IcsTimezone[];
+  onUnknownTimezone?: UnknownTimezoneBehavior;
   nonStandard?: ParseNonStandardValues<TNonStandardValues>;
 };
 

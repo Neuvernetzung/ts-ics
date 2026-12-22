@@ -1,10 +1,8 @@
-import type { IcsRecurrenceId, IcsTimezone } from "@/types";
+import type { IcsRecurrenceId, TimezoneOptions } from "@/types";
 
 import { generateIcsTimeStamp } from "./timeStamp";
 
-type GenerateIcsExceptionDateOptions = {
-  timezones?: IcsTimezone[];
-};
+type GenerateIcsExceptionDateOptions = TimezoneOptions;
 
 export const generateIcsRecurrenceId = (
   value: IcsRecurrenceId,

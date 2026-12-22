@@ -140,6 +140,21 @@ const calendar = convertIcsCalendar(undefined, calendarString, {
 });
 ```
 
+## unknown timezones
+
+RFC 5545 requires a `VTIMEZONE` for every `TZID`. If a `TZID` matches neither a `VTIMEZONE` of the calendar nor an IANA timezone, `onUnknownTimezone` decides what happens. The result never depends on the timezone of the server.
+
+- `"floating"` (default): parsing treats the time as a floating time (the wall clock as UTC fields) and keeps the `TZID` in `local.timezone`. Generating writes the local wall clock without a `TZID`.
+- `"throw"`: parsing and generating throw an `Error`.
+
+```ts
+const calendar = convertIcsCalendar(undefined, calendarString, {
+  onUnknownTimezone: "throw",
+});
+
+const icsString = generateIcsCalendar(calendar, { onUnknownTimezone: "throw" });
+```
+
 ## utils
 
 ### extendByRecurrenceRule

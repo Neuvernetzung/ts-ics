@@ -18,7 +18,7 @@ export const generateIcsFreeBusy = <T extends NonStandardValuesGeneric>(
   freeBusy: IcsFreeBusy,
   options?: Pick<
     GenerateIcsComponentProps<IcsFreeBusy, T>,
-    "nonStandard" | "skipFormatLines" | "timezones"
+    "nonStandard" | "skipFormatLines" | "timezones" | "onUnknownTimezone"
   >
 ) =>
   _generateIcsComponent(freeBusy, {
@@ -28,15 +28,18 @@ export const generateIcsFreeBusy = <T extends NonStandardValuesGeneric>(
       stamp: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value, undefined, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
           forceUtc: true,
         }),
       start: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value, undefined, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       end: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value, undefined, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       comment: ({ icsKey, value }) => generateIcsText(icsKey, value),
       organizer: ({ value }) => generateIcsOrganizer(value),
@@ -48,4 +51,5 @@ export const generateIcsFreeBusy = <T extends NonStandardValuesGeneric>(
     nonStandard: options?.nonStandard,
     skipFormatLines: options?.skipFormatLines,
     timezones: options?.timezones,
+    onUnknownTimezone: options?.onUnknownTimezone,
   });

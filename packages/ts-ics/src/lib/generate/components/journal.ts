@@ -22,7 +22,7 @@ export const generateIcsJournal = <T extends NonStandardValuesGeneric>(
   journal: IcsJournal,
   options?: Pick<
     GenerateIcsComponentProps<IcsJournal, T>,
-    "nonStandard" | "skipFormatLines" | "timezones"
+    "nonStandard" | "skipFormatLines" | "timezones" | "onUnknownTimezone"
   >
 ) =>
   _generateIcsComponent(journal, {
@@ -32,20 +32,24 @@ export const generateIcsJournal = <T extends NonStandardValuesGeneric>(
       stamp: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value, undefined, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
           forceUtc: true,
         }),
       start: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value, undefined, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
       created: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value, undefined, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
           forceUtc: true,
         }),
       lastModified: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value, undefined, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
           forceUtc: true,
         }),
       categories: ({ icsKey, value }) => generateIcsCategories(icsKey, value),
@@ -58,6 +62,7 @@ export const generateIcsJournal = <T extends NonStandardValuesGeneric>(
       recurrenceId: ({ value }) =>
         generateIcsRecurrenceId(value, {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
     },
     generateArrayValues: {
@@ -65,9 +70,11 @@ export const generateIcsJournal = <T extends NonStandardValuesGeneric>(
       exceptionDates: ({ value }) =>
         generateIcsExceptionDate(value, "EXDATE", {
           timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
         }),
     },
     nonStandard: options?.nonStandard,
     skipFormatLines: options?.skipFormatLines,
     timezones: options?.timezones,
+    onUnknownTimezone: options?.onUnknownTimezone,
   });

@@ -14,7 +14,10 @@ import {
 
 export const generateIcsCalendar = <T extends NonStandardValuesGeneric>(
   calendar: IcsCalendar,
-  options?: Pick<GenerateIcsComponentProps<IcsCalendar, T>, "nonStandard">
+  options?: Pick<
+    GenerateIcsComponentProps<IcsCalendar, T>,
+    "nonStandard" | "onUnknownTimezone"
+  >
 ) =>
   _generateIcsComponent(calendar, {
     icsComponent: VCALENDAR_OBJECT_KEY,
@@ -30,24 +33,28 @@ export const generateIcsCalendar = <T extends NonStandardValuesGeneric>(
         generateIcsEvent(event, {
           skipFormatLines: true,
           timezones: calendar.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
           nonStandard: options?.nonStandard,
         }),
       todos: (todo) =>
         generateIcsTodo(todo, {
           skipFormatLines: true,
           timezones: calendar.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
           nonStandard: options?.nonStandard,
         }),
       journals: (journal) =>
         generateIcsJournal(journal, {
           skipFormatLines: true,
           timezones: calendar.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
           nonStandard: options?.nonStandard,
         }),
       freeBusy: (freeBusy) =>
         generateIcsFreeBusy(freeBusy, {
           skipFormatLines: true,
           timezones: calendar.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
           nonStandard: options?.nonStandard,
         }),
     },
