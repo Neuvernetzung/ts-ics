@@ -1,4 +1,4 @@
-import { COMMA, VALARM_OBJECT_KEY, VEVENT_OBJECT_KEY } from "@/constants";
+import { VALARM_OBJECT_KEY, VEVENT_OBJECT_KEY } from "@/constants";
 import { VEVENT_TO_OBJECT_KEYS } from "@/constants/keys/event";
 import type { ConvertEvent } from "@/types";
 
@@ -15,6 +15,7 @@ import { convertIcsEventStatus } from "../values/status";
 import { convertIcsTimeTransparent } from "../values/timeTransparent";
 import type { NonStandardValuesGeneric } from "@/types/nonStandard/nonStandardValues";
 import { _convertIcsComponent } from "./_component";
+import { convertIcsCategories } from "../values/categories";
 import { convertIcsInteger } from "../values/integer";
 import { convertIcsText } from "../values";
 
@@ -49,7 +50,6 @@ export const convertIcsEvent = <T extends NonStandardValuesGeneric>(
         convertIcsTimeStamp(undefined, line, {
           timezones: options?.timezones,
         }),
-      categories: ({ line }) => line.value.split(COMMA),
       description: ({ line }) => {
         if (line.options?.ALTREP) {
           altRep = line.options.ALTREP;
@@ -76,6 +76,8 @@ export const convertIcsEvent = <T extends NonStandardValuesGeneric>(
       timeTransparent: ({ line }) => convertIcsTimeTransparent(undefined, line),
     },
     convertArrayValues: {
+      // CATEGORIES may appear more than once; all lines are merged (RFC 5545 §3.8.1.2)
+      categories: ({ line }) => convertIcsCategories(line),
       attendees: ({ line }) => convertIcsAttendee(undefined, line),
       exceptionDates: ({ line }) =>
         convertIcsExceptionDates(undefined, line, {
