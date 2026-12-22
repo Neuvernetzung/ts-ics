@@ -1,4 +1,4 @@
-import { generateIcsAttendee } from "@/lib";
+import { generateIcsAttendee, generateIcsOrganizer } from "@/lib";
 import { IcsAttendee } from "@/types";
 
 it("Dont generate attendee role twice - #194", () => {
@@ -51,5 +51,35 @@ describe("Generate RSPV Param - #194", () => {
     const attendeeString = generateIcsAttendee(attendee, "ATTENDEE");
 
     expect(attendeeString).toContain("RSVP=FALSE");
+  });
+});
+
+describe("CAL-ADDRESS generation - #277", () => {
+  it("prefixes plain emails with MAILTO:", () => {
+    expect(generateIcsAttendee({ email: "w@w.com" }, "ATTENDEE")).toContain(
+      "ATTENDEE:MAILTO:w@w.com"
+    );
+  });
+
+  it("does not prefix values that already have a URI scheme", () => {
+    const attendeeString = generateIcsAttendee(
+      {
+        email: "urn:uuid:123",
+        sentBy: "mailto:jane@example.com",
+        member: "https://example.com/group",
+      },
+      "ATTENDEE"
+    );
+
+    expect(attendeeString).toContain(":urn:uuid:123");
+    expect(attendeeString).toContain('SENT-BY="mailto:jane@example.com"');
+    expect(attendeeString).toContain('MEMBER="https://example.com/group"');
+    expect(attendeeString).not.toMatch(/MAILTO:(urn|mailto|https)/i);
+  });
+
+  it("organizer keeps URI values", () => {
+    expect(generateIcsOrganizer({ email: "urn:uuid:123" })).toContain(
+      "ORGANIZER:urn:uuid:123"
+    );
   });
 });
