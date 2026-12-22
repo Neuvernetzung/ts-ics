@@ -1,5 +1,7 @@
 import { EQUAL_SIGN } from "@/constants";
 
+import { createRecord } from "./createRecord";
+
 type RawOption = { property: string; value: string };
 
 export const removeDoubleQuotesFromString = (str: string) => {
@@ -37,7 +39,7 @@ export const reduceOptions = (options: RawOption[]) =>
     prev[next.property] = next.value;
 
     return prev;
-  }, {});
+  }, createRecord<string>());
 
 export const splitOptions = (optionsStrings: string[]) =>
   reduceOptions(getOptions(optionsStrings));
