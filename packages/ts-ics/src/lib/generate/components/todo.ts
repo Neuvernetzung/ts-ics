@@ -31,7 +31,6 @@ export const generateIcsTodo = <T extends NonStandardValuesGeneric>(
   _generateIcsComponent(todo, {
     icsComponent: VTODO_OBJECT_KEY,
     icsKeyMap: VTODO_TO_KEYS,
-    legacyArrayKeys: { comment: "comments" },
     generateValues: {
       stamp: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value, undefined, {

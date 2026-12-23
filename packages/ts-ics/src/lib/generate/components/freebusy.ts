@@ -24,7 +24,6 @@ export const generateIcsFreeBusy = <T extends NonStandardValuesGeneric>(
   _generateIcsComponent(freeBusy, {
     icsComponent: VFREEBUSY_OBJECT_KEY,
     icsKeyMap: VFREEBUSY_TO_KEYS,
-    legacyArrayKeys: { comment: "comments" },
     generateValues: {
       stamp: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value, undefined, {

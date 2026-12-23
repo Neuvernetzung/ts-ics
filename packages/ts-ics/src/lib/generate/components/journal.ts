@@ -28,7 +28,6 @@ export const generateIcsJournal = <T extends NonStandardValuesGeneric>(
   _generateIcsComponent(journal, {
     icsComponent: VJOURNAL_OBJECT_KEY,
     icsKeyMap: VJOURNAL_TO_KEYS,
-    legacyArrayKeys: { comment: "comments", description: "descriptions" },
     generateValues: {
       stamp: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value, undefined, {

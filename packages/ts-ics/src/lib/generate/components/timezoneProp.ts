@@ -22,7 +22,6 @@ export const generateIcsTimezoneProp = <T extends NonStandardValuesGeneric>(
   _generateIcsComponent(timezoneProp, {
     icsComponent: timezoneProp.type,
     icsKeyMap: VTIMEZONE_PROP_TO_KEYS,
-    legacyArrayKeys: { comment: "comments" },
     generateValues: {
       // DTSTART is the onset written in the offset in use before it, TZOFFSETFROM (RFC 5545 §3.6.5).
       start: ({ icsKey, value }) =>

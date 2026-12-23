@@ -31,7 +31,6 @@ export const generateIcsEvent = <T extends NonStandardValuesGeneric>(
   _generateIcsComponent(event, {
     icsComponent: VEVENT_OBJECT_KEY,
     icsKeyMap: VEVENT_TO_KEYS,
-    legacyArrayKeys: { comment: "comments" },
     generateValues: {
       stamp: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value, undefined, {
