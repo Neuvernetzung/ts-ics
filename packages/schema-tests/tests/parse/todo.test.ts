@@ -83,3 +83,45 @@ describe("Date-less todo is parsed from schema package gh#257", () => {
     });
   });
 });
+
+describe("Todo with DTSTART only or DTSTART and DUE is parsed from schema package gh#289", () => {
+  schemaPackageNames.forEach((name) => {
+    const todo = (lines: string[]) =>
+      icsTestData([
+        "BEGIN:VTODO",
+        "UID:todo-289@example.com",
+        "DTSTAMP:19970901T130000Z",
+        ...lines,
+        "END:VTODO",
+      ]);
+
+    it(name, async () => {
+      const schemaPackage = await import(name);
+
+      const startOnly = schemaPackage.parseIcsTodo(
+        todo(["DTSTART:19970903T163000Z"]),
+      );
+      expect(startOnly.start.date).toEqual(new Date("1997-09-03T16:30:00Z"));
+      expect(startOnly.due).toBeUndefined();
+
+      const startAndDue = schemaPackage.parseIcsTodo(
+        todo(["DTSTART:19970903T163000Z", "DUE:19970904T163000Z"]),
+      );
+      expect(startAndDue.start.date).toEqual(new Date("1997-09-03T16:30:00Z"));
+      expect(startAndDue.due.date).toEqual(new Date("1997-09-04T16:30:00Z"));
+
+      expect(() =>
+        schemaPackage.parseIcsTodo(todo(["DURATION:PT1H"])),
+      ).toThrow();
+      expect(() =>
+        schemaPackage.parseIcsTodo(
+          todo([
+            "DTSTART:19970903T163000Z",
+            "DUE:19970904T163000Z",
+            "DURATION:PT1H",
+          ]),
+        ),
+      ).toThrow();
+    });
+  });
+});

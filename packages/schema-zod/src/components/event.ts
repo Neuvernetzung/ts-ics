@@ -38,10 +38,11 @@ export const zIcsDurationOrEnd: z.ZodType<
 > = z.union([
   z.object({ duration: zIcsDurationProperty, end: z.never().nullish() }),
   z.object({ duration: z.never().nullish(), end: zIcsDateObject }),
+  z.object({ duration: z.never().nullish(), end: z.never().nullish() }),
 ]);
 
 export const zIcsEventBase: z.ZodType<IcsEventBase, IcsEventBase> = z.object({
-  summary: zIcsText,
+  summary: zIcsText.optional(),
   uid: zIcsProperty(z.string()),
   created: zIcsDateObject.optional(),
   lastModified: zIcsDateObject.optional(),

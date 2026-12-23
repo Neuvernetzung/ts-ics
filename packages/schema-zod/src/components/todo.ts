@@ -40,8 +40,11 @@ export const zIcsDurationOrDue: z.ZodType<
 		start: zIcsDateObject,
 		due: z.never().nullish(),
 	}),
-	z.object({ duration: z.never().nullish(), due: zIcsDateObject }),
-	z.object({})
+	z.object({
+		start: zIcsDateObject.optional(),
+		duration: z.never().nullish(),
+		due: zIcsDateObject.optional(),
+	}),
 ]);
 
 export const zIcsTodoBase: z.ZodType<IcsTodoBase, IcsTodoBase> = z.object({

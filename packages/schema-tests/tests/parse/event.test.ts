@@ -63,3 +63,46 @@ describe("Tests if all values from IcsEvent are parsed from schema package", () 
     });
   });
 });
+
+describe("Event without SUMMARY, DTEND and DURATION is parsed from schema package gh#289", () => {
+  schemaPackageNames.forEach((name) => {
+    const eventString = icsTestData([
+      "BEGIN:VEVENT",
+      "UID:event-289@example.com",
+      "DTSTAMP:19970901T130000Z",
+      "DTSTART:19970903T163000Z",
+      "END:VEVENT",
+    ]);
+
+    it(name, async () => {
+      const schemaPackage = await import(name);
+
+      const event = schemaPackage.parseIcsEvent(eventString);
+
+      expect(event.start.date).toEqual(new Date("1997-09-03T16:30:00Z"));
+      expect(event.summary).toBeUndefined();
+      expect(event.end).toBeUndefined();
+      expect(event.duration).toBeUndefined();
+    });
+  });
+});
+
+describe("Event with DTEND and DURATION is rejected by schema package gh#289", () => {
+  schemaPackageNames.forEach((name) => {
+    const eventString = icsTestData([
+      "BEGIN:VEVENT",
+      "UID:event-289@example.com",
+      "DTSTAMP:19970901T130000Z",
+      "DTSTART:19970903T163000Z",
+      "DTEND:19970903T190000Z",
+      "DURATION:PT1H",
+      "END:VEVENT",
+    ]);
+
+    it(name, async () => {
+      const schemaPackage = await import(name);
+
+      expect(() => schemaPackage.parseIcsEvent(eventString)).toThrow();
+    });
+  });
+});
