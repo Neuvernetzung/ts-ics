@@ -1,7 +1,7 @@
 import type { IcsTodo } from "@/types";
 import { invertKeys, keysFromObject } from "./utils";
 
-export type IcsTodoObjectKey = Exclude<keyof IcsTodo, "nonStandard" | "iana" | "unknownComponents" | "attach">;
+export type IcsTodoObjectKey = Exclude<keyof IcsTodo, "nonStandard" | "iana" | "unknownComponents">;
 
 export type IcsTodoObjectKeys = IcsTodoObjectKey[];
 

@@ -38,11 +38,6 @@ export type IcsJournal<
   recurrenceRule?: IcsRecurrenceRule;
   /** Every ATTACH property, with its parameters (RFC 5545 §3.8.1.1). */
   attachments?: IcsAttachment[];
-  /**
-   * @deprecated Use `attachments`. A value given here is still generated,
-   * as a URI attachment ahead of `attachments`. Parsing never sets it.
-   */
-  attach?: string;
   attendees?: IcsAttendee[];
   categories?: string[];
   comments?: IcsText[];

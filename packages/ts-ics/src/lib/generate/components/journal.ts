@@ -10,10 +10,7 @@ import { generateIcsTimeStamp } from "../values/timeStamp";
 import { generateIcsCategories } from "../values/categories";
 import type { NonStandardValuesGeneric } from "@/types/nonStandard/nonStandardValues";
 import { generateIcsRecurrenceId } from "../values/recurrenceId";
-import {
-  generateIcsAttachment,
-  migrateIcsAttach,
-} from "../values/attachment";
+import { generateIcsAttachment } from "../values/attachment";
 import {
   _generateIcsComponent,
   type GenerateIcsComponentProps,
@@ -29,7 +26,7 @@ export const generateIcsJournal = <T extends NonStandardValuesGeneric>(
     "nonStandard" | "skipFormatLines" | "timezones" | "onUnknownTimezone"
   >
 ) =>
-  _generateIcsComponent(migrateIcsAttach(journal), {
+  _generateIcsComponent(journal, {
     icsComponent: VJOURNAL_OBJECT_KEY,
     icsKeyMap: VJOURNAL_TO_KEYS,
     generateValues: {
