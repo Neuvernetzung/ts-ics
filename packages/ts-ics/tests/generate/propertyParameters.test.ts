@@ -28,7 +28,7 @@ describe("Text properties", () => {
 				language: "de",
 			},
 			location: { value: "Room", altRep: "http://example.com/room" },
-			comment: { value: "Note" },
+			comments: [{ value: "Note" }],
 		};
 
 		const generated = unfold(generateIcsEvent(event));
@@ -99,7 +99,7 @@ describe("Other parameters on single values", () => {
 							},
 							offsetFrom: { value: "+0200", nonStandard: { "X-F": "1" } },
 							offsetTo: { value: "+0100" },
-							comment: { value: "Winterzeit", language: "de" },
+							comments: [{ value: "Winterzeit", language: "de" }],
 						},
 					],
 				},

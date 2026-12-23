@@ -31,6 +31,7 @@ export const generateIcsTodo = <T extends NonStandardValuesGeneric>(
   _generateIcsComponent(todo, {
     icsComponent: VTODO_OBJECT_KEY,
     icsKeyMap: VTODO_TO_KEYS,
+    legacyArrayKeys: { comment: "comments" },
     generateValues: {
       stamp: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value, undefined, {
@@ -69,7 +70,6 @@ export const generateIcsTodo = <T extends NonStandardValuesGeneric>(
       categories: ({ icsKey, value }) => generateIcsCategories(icsKey, value),
       description: ({ icsKey, value }) => generateIcsText(icsKey, value),
       location: ({ icsKey, value }) => generateIcsText(icsKey, value),
-      comment: ({ icsKey, value }) => generateIcsText(icsKey, value),
       summary: ({ icsKey, value }) => generateIcsText(icsKey, value),
       recurrenceRule: ({ value }) => generateIcsRecurrenceRule(value),
       duration: ({ icsKey, value }) =>
@@ -84,6 +84,7 @@ export const generateIcsTodo = <T extends NonStandardValuesGeneric>(
         }),
     },
     generateArrayValues: {
+      comments: ({ icsKey, value }) => generateIcsText(icsKey, value),
       attendees: ({ value }) => generateIcsAttendee(value, "ATTENDEE"),
       exceptionDates: ({ value }) =>
         generateIcsExceptionDate(value, "EXDATE", {

@@ -52,7 +52,7 @@ export type IcsEventBase<
   attach?: string;
   recurrenceId?: IcsRecurrenceId;
   attendees?: IcsAttendee[];
-  comment?: IcsText;
+  comments?: IcsText[];
   nonStandard?: Partial<TNonStandardValues>;
   iana?: IcsUnknownComponentValues["iana"];
   unknownComponents?: IcsUnknownComponentValues["unknownComponents"];

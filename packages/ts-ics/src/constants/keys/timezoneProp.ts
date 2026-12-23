@@ -8,7 +8,7 @@ export type IcsTimezonePropObjectKey = Exclude<
 export type IcsTimezonePropObjectKeys = IcsTimezonePropObjectKey[];
 
 export const VTIMEZONE_PROP_TO_KEYS = {
-  comment: "COMMENT",
+  comments: "COMMENT",
   name: "TZNAME",
   offsetFrom: "TZOFFSETFROM",
   offsetTo: "TZOFFSETTO",

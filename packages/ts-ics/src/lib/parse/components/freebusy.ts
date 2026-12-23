@@ -34,10 +34,10 @@ export const convertIcsFreeBusy = <T extends NonStandardValuesGeneric>(
           timezones: options?.timezones,
           onUnknownTimezone: options?.onUnknownTimezone,
         }),
-      comment: ({ line }) => convertIcsText(undefined, line),
       organizer: ({ line }) => convertIcsOrganizer(undefined, line),
     },
     convertArrayValues: {
+      comments: ({ line }) => convertIcsText(undefined, line),
       attendees: ({ line }) => convertIcsAttendee(undefined, line),
       freeBusy: ({ line }) => convertIcsFreeBusyTime(undefined, line),
     },

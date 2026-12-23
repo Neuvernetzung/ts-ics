@@ -60,7 +60,7 @@ export const zIcsFreeBusy: z.ZodType<
 	class: zIcsProperty(zIcsClassType).optional(),
 	organizer: zIcsOrganizer.optional(),
 	attendees: z.array(zIcsAttendee).optional(),
-	comment: zIcsText.optional(),
+	comments: z.array(zIcsText).optional(),
 	freeBusy: z.array(zIcsFreeBusyTime).optional(),
 	nonStandard: z.record(z.string(), z.any()).optional(),
 	...zIcsUnknownComponentValuesShape,

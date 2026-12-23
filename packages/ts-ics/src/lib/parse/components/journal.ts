@@ -45,8 +45,6 @@ export const convertIcsJournal = <T extends NonStandardValuesGeneric>(
           timezones: options?.timezones,
           onUnknownTimezone: options?.onUnknownTimezone,
         }),
-      description: ({ line }) => convertIcsText(undefined, line),
-      comment: ({ line }) => convertIcsText(undefined, line),
       summary: ({ line }) => convertIcsText(undefined, line),
       recurrenceRule: ({ line }) =>
         convertIcsRecurrenceRule(undefined, line, {
@@ -69,6 +67,9 @@ export const convertIcsJournal = <T extends NonStandardValuesGeneric>(
       attach: ({ line }) => line.value,
     },
     convertArrayValues: {
+      // DESCRIPTION may occur more than once only in VJOURNAL (RFC 5545 §3.8.1.5).
+      descriptions: ({ line }) => convertIcsText(undefined, line),
+      comments: ({ line }) => convertIcsText(undefined, line),
       // CATEGORIES may appear more than once; all lines are merged (RFC 5545 §3.8.1.2)
       categories: ({ line }) => convertIcsCategories(line),
       attendees: ({ line }) => convertIcsAttendee(undefined, line),

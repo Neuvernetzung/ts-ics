@@ -81,10 +81,12 @@ it("Expect 'formatLines' to handle multiple line breaks correctly", async () => 
 		stamp: { date: new Date("2024-08-23T22:00:00Z") },
 		summary: { value: "Holiday" },
 		uid: { value: "123" },
-		description: {
-			value:
+		descriptions: [
+			{
+				value:
 				"Dear Mr. Admin,\n\nWe would like to use the appointment to discuss the information regarding the administration of travel documents for the trip to Norway for [Travel Company].\n\n\n\nBest regards,\n\nTest User",
-		},
+			},
+		],
 	};
 
 	const generatedJournal = generateIcsJournal(journal);
@@ -93,7 +95,7 @@ it("Expect 'formatLines' to handle multiple line breaks correctly", async () => 
 
 	const parsed = convertIcsJournal(undefined, generatedJournal);
 
-	expect(parsed.description).toEqual(journal.description);
+	expect(parsed.descriptions).toEqual(journal.descriptions);
 });
 
 it("Test non standard value", async () => {

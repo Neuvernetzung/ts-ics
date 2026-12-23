@@ -114,7 +114,7 @@ describe("Generate non standard value", () => {
           stamp: { date },
           summary: { value: "Title" },
           uid: { value: "1" },
-          description: { value: "1" },
+          descriptions: [{ value: "1" }],
           nonStandard: { wtf: "yeah" },
         },
       ],

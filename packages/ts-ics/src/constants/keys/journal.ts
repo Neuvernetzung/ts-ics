@@ -8,7 +8,7 @@ export type IcsJournalObjectKeys = IcsJournalObjectKey[];
 export const VJOURNAL_TO_KEYS = {
   categories: "CATEGORIES",
   created: "CREATED",
-  description: "DESCRIPTION",
+  descriptions: "DESCRIPTION",
   lastModified: "LAST-MODIFIED",
   exceptionDates: "EXDATE",
   recurrenceRule: "RRULE",
@@ -25,7 +25,7 @@ export const VJOURNAL_TO_KEYS = {
   attach: "ATTACH",
   recurrenceId: "RECURRENCE-ID",
   attendees: "ATTENDEE",
-  comment: "COMMENT",
+  comments: "COMMENT",
 } as const satisfies Record<IcsJournalObjectKey, string>;
 
 export const VJOURNAL_TO_OBJECT_KEYS = invertKeys(VJOURNAL_TO_KEYS);

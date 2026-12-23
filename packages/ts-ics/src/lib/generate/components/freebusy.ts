@@ -24,6 +24,7 @@ export const generateIcsFreeBusy = <T extends NonStandardValuesGeneric>(
   _generateIcsComponent(freeBusy, {
     icsComponent: VFREEBUSY_OBJECT_KEY,
     icsKeyMap: VFREEBUSY_TO_KEYS,
+    legacyArrayKeys: { comment: "comments" },
     generateValues: {
       stamp: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value, undefined, {
@@ -41,10 +42,10 @@ export const generateIcsFreeBusy = <T extends NonStandardValuesGeneric>(
           timezones: options?.timezones,
           onUnknownTimezone: options?.onUnknownTimezone,
         }),
-      comment: ({ icsKey, value }) => generateIcsText(icsKey, value),
       organizer: ({ value }) => generateIcsOrganizer(value),
     },
     generateArrayValues: {
+      comments: ({ icsKey, value }) => generateIcsText(icsKey, value),
       attendees: ({ value }) => generateIcsAttendee(value, "ATTENDEE"),
       freeBusy: ({ value }) => generateIcsFreeBusyTime(value, "FREEBUSY"),
     },

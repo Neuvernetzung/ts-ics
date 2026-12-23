@@ -16,6 +16,10 @@ import {
 import { generateNonStandardValues } from "../nonStandard";
 import { generateIcsUnknownComponentValues } from "../utils/unknown";
 import { generateIcsProperty } from "../values/property";
+import {
+  type LegacyArrayKeys,
+  migrateLegacyArrayValues,
+} from "../utils/legacyArrayValues";
 
 const isIcsProperty = (value: unknown): value is IcsProperty<unknown> =>
   typeof value === "object" &&
@@ -40,6 +44,11 @@ export type GenerateIcsComponentProps<
 > = {
   icsComponent: IcsComponent;
   icsKeyMap: Partial<Omit<Record<keyof TData, string>, "nonStandard">>;
+  /**
+   * Fields that held one value before they became an array, e.g. `{ comment: "comments" }`.
+   * Their value is generated as the first entry of the array (#200).
+   */
+  legacyArrayKeys?: LegacyArrayKeys<TData>;
   /**
    * @deprecated Has no effect. Every line is folded as it is generated
    * (RFC 5545 3.1), so there is no document-wide formatting pass to skip.
@@ -76,7 +85,7 @@ export const _generateIcsComponent = <
   TArrayData extends PickArrays<TData> = PickArrays<TData>,
   TChildComponentData extends PickArrays<TData> = PickArrays<TData>
 >(
-  data: TData,
+  input: TData,
   options: GenerateIcsComponentProps<
     TData,
     TNonStandard,
@@ -84,6 +93,10 @@ export const _generateIcsComponent = <
     TChildComponentData
   >
 ) => {
+  const data = options.legacyArrayKeys
+    ? migrateLegacyArrayValues(input, options.legacyArrayKeys)
+    : input;
+
   const dataKeys = getKeys(data);
 
   const childComponents = options.childComponents;

@@ -28,6 +28,7 @@ export const generateIcsJournal = <T extends NonStandardValuesGeneric>(
   _generateIcsComponent(journal, {
     icsComponent: VJOURNAL_OBJECT_KEY,
     icsKeyMap: VJOURNAL_TO_KEYS,
+    legacyArrayKeys: { comment: "comments", description: "descriptions" },
     generateValues: {
       stamp: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value, undefined, {
@@ -53,8 +54,6 @@ export const generateIcsJournal = <T extends NonStandardValuesGeneric>(
           forceUtc: true,
         }),
       categories: ({ icsKey, value }) => generateIcsCategories(icsKey, value),
-      description: ({ icsKey, value }) => generateIcsText(icsKey, value),
-      comment: ({ icsKey, value }) => generateIcsText(icsKey, value),
       summary: ({ icsKey, value }) => generateIcsText(icsKey, value),
       recurrenceRule: ({ value }) => generateIcsRecurrenceRule(value),
       organizer: ({ value }) => generateIcsOrganizer(value),
@@ -66,6 +65,8 @@ export const generateIcsJournal = <T extends NonStandardValuesGeneric>(
         }),
     },
     generateArrayValues: {
+      descriptions: ({ icsKey, value }) => generateIcsText(icsKey, value),
+      comments: ({ icsKey, value }) => generateIcsText(icsKey, value),
       attendees: ({ value }) => generateIcsAttendee(value, "ATTENDEE"),
       exceptionDates: ({ value }) =>
         generateIcsExceptionDate(value, "EXDATE", {

@@ -38,8 +38,8 @@ export type IcsJournal<
   attach?: string;
   attendees?: IcsAttendee[];
   categories?: string[];
-  comment?: IcsText;
-  description?: IcsText;
+  comments?: IcsText[];
+  descriptions?: IcsText[];
   geo?: IcsProperty<string>;
   exceptionDates?: IcsExceptionDates;
   nonStandard?: Partial<TNonStandardValues>;

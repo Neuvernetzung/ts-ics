@@ -41,7 +41,7 @@ describe("Text properties", () => {
 			value: "Room 1",
 			altRep: "http://example.com/room",
 		});
-		expect(event.comment).toEqual({ value: "Commentaire", language: "fr" });
+		expect(event.comments).toEqual([{ value: "Commentaire", language: "fr" }]);
 	});
 
 	it("Keeps other IANA and X- parameters", () => {
@@ -105,7 +105,7 @@ describe("Text properties", () => {
 			]),
 		);
 
-		expect(journal.description).toEqual({
+		expect(journal.descriptions?.[0]).toEqual({
 			value: "Journal",
 			altRep: "http://example.com/j",
 		});
@@ -122,7 +122,7 @@ describe("Text properties", () => {
 		);
 
 		expect(freeBusy.uid).toEqual({ value: "1", nonStandard: { "X-A": "1" } });
-		expect(freeBusy.comment).toEqual({ value: "Busy", language: "en" });
+		expect(freeBusy.comments).toEqual([{ value: "Busy", language: "en" }]);
 	});
 });
 
@@ -287,7 +287,7 @@ describe("Other parameters on single values", () => {
 			nonStandard: { "X-T": "1" },
 		});
 		expect(timezone.props[0].name).toBe("CET");
-		expect(timezone.props[0].comment).toEqual({
+		expect(timezone.props[0].comments?.[0]).toEqual({
 			value: "Winterzeit",
 			language: "de",
 		});
