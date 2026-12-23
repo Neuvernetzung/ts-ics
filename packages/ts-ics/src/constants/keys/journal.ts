@@ -1,7 +1,7 @@
 import type { IcsJournal } from "@/types";
 import { invertKeys, keysFromObject } from "./utils";
 
-export type IcsJournalObjectKey = Exclude<keyof IcsJournal, "nonStandard" | "iana" | "unknownComponents">;
+export type IcsJournalObjectKey = Exclude<keyof IcsJournal, "nonStandard" | "iana" | "unknownComponents" | "attach">;
 
 export type IcsJournalObjectKeys = IcsJournalObjectKey[];
 
@@ -22,7 +22,7 @@ export const VJOURNAL_TO_KEYS = {
   organizer: "ORGANIZER",
   sequence: "SEQUENCE",
   status: "STATUS",
-  attach: "ATTACH",
+  attachments: "ATTACH",
   recurrenceId: "RECURRENCE-ID",
   attendees: "ATTENDEE",
   comments: "COMMENT",

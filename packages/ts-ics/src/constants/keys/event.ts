@@ -3,7 +3,7 @@ import { invertKeys, keysFromObject } from "./utils";
 
 export type IcsEventObjectKey = Exclude<
   keyof IcsEvent,
-  "nonStandard" | "iana" | "unknownComponents"
+  "nonStandard" | "iana" | "unknownComponents" | "attach"
 >;
 
 export type IcsEventObjectKeys = IcsEventObjectKey[];
@@ -31,7 +31,7 @@ export const VEVENT_TO_KEYS = {
   priority: "PRIORITY",
   sequence: "SEQUENCE",
   status: "STATUS",
-  attach: "ATTACH",
+  attachments: "ATTACH",
   recurrenceId: "RECURRENCE-ID",
   attendees: "ATTENDEE",
   comments: "COMMENT",

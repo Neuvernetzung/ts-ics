@@ -1,5 +1,6 @@
 import type { IcsProperty } from "../values/property";
 import type { IcsText } from "../values/text";
+import type { IcsAttachment } from "../values/attachment";
 import type { IcsUnknownComponentValues } from "../unknown";
 import type { IcsAlarm } from "./alarm";
 import type { IcsAttendee } from "../values/attendee";
@@ -49,6 +50,12 @@ export type IcsEventBase<
   priority?: IcsProperty<string>;
   sequence?: IcsProperty<number>;
   status?: IcsProperty<IcsEventStatusType>;
+  /** Every ATTACH property, with its parameters (RFC 5545 §3.8.1.1). */
+  attachments?: IcsAttachment[];
+  /**
+   * @deprecated Use `attachments`. A value given here is still generated,
+   * as a URI attachment ahead of `attachments`. Parsing never sets it.
+   */
   attach?: string;
   recurrenceId?: IcsRecurrenceId;
   attendees?: IcsAttendee[];

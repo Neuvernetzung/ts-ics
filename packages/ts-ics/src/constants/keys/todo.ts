@@ -1,7 +1,7 @@
 import type { IcsTodo } from "@/types";
 import { invertKeys, keysFromObject } from "./utils";
 
-export type IcsTodoObjectKey = Exclude<keyof IcsTodo, "nonStandard" | "iana" | "unknownComponents">;
+export type IcsTodoObjectKey = Exclude<keyof IcsTodo, "nonStandard" | "iana" | "unknownComponents" | "attach">;
 
 export type IcsTodoObjectKeys = IcsTodoObjectKey[];
 
@@ -26,7 +26,7 @@ export const VTODO_TO_KEYS = {
   priority: "PRIORITY",
   sequence: "SEQUENCE",
   status: "STATUS",
-  attach: "ATTACH",
+  attachments: "ATTACH",
   recurrenceId: "RECURRENCE-ID",
   attendees: "ATTENDEE",
   comments: "COMMENT",

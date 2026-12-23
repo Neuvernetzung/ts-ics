@@ -23,6 +23,7 @@ export const convertIcsAttachment: ConvertAttachment = (schema, line) => {
             ) as IcsAttachment["encoding"]) || "BASE64",
           binary: line.value,
           value: valueType,
+          formatType: getLineOptionValue(line.options, "FMTTYPE"),
         }
       : {
           type: "uri",

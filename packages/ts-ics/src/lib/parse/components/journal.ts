@@ -12,6 +12,7 @@ import { convertIcsClass } from "../values/class";
 import { convertIcsJournalStatus } from "../values/status";
 import type { NonStandardValuesGeneric } from "@/types/nonStandard/nonStandardValues";
 import { _convertIcsComponent } from "./_component";
+import { convertIcsAttachment } from "../values/attachment";
 import { convertIcsProperty } from "../values/property";
 import { convertIcsCategories } from "../values/categories";
 import { convertIcsInteger, convertIcsText } from "../values";
@@ -63,13 +64,13 @@ export const convertIcsJournal = <T extends NonStandardValuesGeneric>(
         }),
       status: ({ line }) =>
         convertIcsProperty(line, convertIcsJournalStatus(undefined, line)),
-      // ATTACH stays a string until #205.
-      attach: ({ line }) => line.value,
     },
     convertArrayValues: {
       // DESCRIPTION may occur more than once only in VJOURNAL (RFC 5545 §3.8.1.5).
       descriptions: ({ line }) => convertIcsText(undefined, line),
       comments: ({ line }) => convertIcsText(undefined, line),
+      // ATTACH may appear more than once (RFC 5545 §3.8.1.1).
+      attachments: ({ line }) => convertIcsAttachment(undefined, line),
       // CATEGORIES may appear more than once; all lines are merged (RFC 5545 §3.8.1.2)
       categories: ({ line }) => convertIcsCategories(line),
       attendees: ({ line }) => convertIcsAttendee(undefined, line),
