@@ -242,6 +242,12 @@ const todo: IcsTodo = {
 
 A calendar has `calendarScale` (`CALSCALE`, RFC 5545 §3.7.1) and `method` (`METHOD`, RFC 5545 §3.7.2). `calendarMethods` lists the methods of RFC 5546 §1.4 (`PUBLISH`, `REQUEST`, `REPLY`, `ADD`, `CANCEL`, `REFRESH`, `COUNTER`, `DECLINECOUNTER`); other IANA and X- methods are kept as they are.
 
+### required and optional dates
+
+An event needs `uid`, `stamp` and `start`. `summary` is optional. `end` (`DTEND`) and `duration` (`DURATION`) are optional too, but not both at once (RFC 5545 §3.6.1). `start` is always required, although RFC 5545 allows an event without `DTSTART` in a calendar with a `METHOD` (§3.8.2.4).
+
+A todo needs `uid` and `stamp`. `start` and `due` are optional, `due` and `duration` are not allowed together, and `duration` needs `start` (RFC 5545 §3.6.2).
+
 ### RFC 7986 properties
 
 Calendars, events, todos and journals support the properties of RFC 7986 §5:
@@ -306,6 +312,16 @@ const icsString = generateIcsCalendar(calendar, { onUnknownTimezone: "throw" });
 ```
 
 ## utils
+
+### getEventEnd
+
+Returns `end`, or `start` plus `duration`. Without either, an event with a `DATE` start lasts one day and an event with a `DATE-TIME` start ends at its start (RFC 5545 §3.6.1).
+
+```ts
+import { getEventEnd } from "ts-ics";
+
+getEventEnd(event); // Date
+```
 
 ### extendByRecurrenceRule
 

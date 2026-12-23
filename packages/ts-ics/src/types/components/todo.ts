@@ -29,10 +29,13 @@ import type { IcsAttendee } from "../values/attendee";
 import type { IcsExceptionDates } from "../values/exceptionDate";
 import type { IcsRecurrenceDates } from "../values/recurrenceDate";
 
+/**
+ * DUE and DURATION must not occur together, and DURATION needs DTSTART (RFC 5545 §3.6.2).
+ * Otherwise DTSTART and DUE are each optional.
+ */
 export type IcsTodoDurationOrDue =
   | { start: IcsDateObject; duration: IcsDurationProperty; due?: never | null }
-  | { start?: never | null; duration?: never | null; due: IcsDateObject }
-  | { start?: never | null; duration?: never | null; due?: never | null };
+  | { start?: IcsDateObject; duration?: never | null; due?: IcsDateObject };
 
 export type IcsTodoBase<
   TNonStandardValues extends NonStandardValuesGeneric = NonStandardValuesGeneric,

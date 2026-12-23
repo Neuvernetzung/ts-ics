@@ -30,18 +30,27 @@ import type {
   ParseNonStandardValues,
 } from "../nonStandard/nonStandardValues";
 
+/**
+ * DTEND and DURATION must not occur together, but both are optional (RFC 5545 §3.6.1).
+ * Without either, a DATE start lasts one day and a DATE-TIME start ends at the start (see `getEventEnd`).
+ */
 export type IcsEventDurationOrEnd =
   | { duration: IcsDurationProperty; end?: never | null }
-  | { duration?: never | null; end: IcsDateObject };
+  | { duration?: never | null; end: IcsDateObject }
+  | { duration?: never | null; end?: never | null };
 
 export type IcsEventBase<
   TNonStandardValues extends NonStandardValuesGeneric = NonStandardValuesGeneric,
 > = {
-  summary: IcsText;
+  summary?: IcsText;
   uid: IcsProperty<string>;
   created?: IcsDateObject;
   lastModified?: IcsDateObject;
   stamp: IcsDateObject;
+  /**
+   * DTSTART. RFC 5545 §3.6.1 only requires it in a calendar without a METHOD property (§3.8.2.4),
+   * e.g. not in an iTIP CANCEL. ts-ics still requires it, as nearly every event has a start.
+   */
   start: IcsDateObject;
   location?: IcsText;
   description?: IcsText;

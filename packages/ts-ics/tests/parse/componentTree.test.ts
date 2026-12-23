@@ -167,7 +167,7 @@ describe("Converters on the component tree", () => {
   it("Accepts an already parsed component node", () => {
     const root = parseIcsComponentTree(icsTestData(event()));
 
-    expect(convertIcsEvent(undefined, root.components[0]).summary.value).toBe(
+    expect(convertIcsEvent(undefined, root.components[0]).summary?.value).toBe(
       "Event"
     );
   });
