@@ -6,10 +6,7 @@ import {
   VTIMEZONE_DAYLIGHT_OBJECT_KEY,
   VTIMEZONE_STANDARD_OBJECT_KEY,
 } from "@/constants";
-import type {
-  IcsDateObject,
-  UnknownTimezoneBehavior,
-} from "../values/date";
+import type { UnknownTimezoneBehavior } from "../values/date";
 import type {
   NonStandardValuesGeneric,
   ParseNonStandardValues,
@@ -39,7 +36,12 @@ export type IcsTimezoneProp<
   offsetFrom: IcsProperty<string>;
   recurrenceRule?: IcsRecurrenceRule;
   comments?: IcsText[];
-  recurrenceDate?: IcsDateObject;
+  /**
+   * RDATE: every onset besides DTSTART and RRULE, from all RDATE lines and their value lists. Like
+   * DTSTART, each is a local DATE-TIME resolved with TZOFFSETFROM (RFC 5545 §3.6.5, §3.8.5.2), so
+   * `TZID` and `VALUE` have no field; only the other parameters of its line are kept.
+   */
+  recurrenceDates?: IcsProperty<Date>[];
   /** TZNAME: may occur several times, e.g. once per language (RFC 5545 §3.8.3.2). */
   names?: IcsTimezoneName[];
   nonStandard?: TNonStandardValues;

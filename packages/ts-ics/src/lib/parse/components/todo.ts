@@ -9,6 +9,7 @@ import { convertIcsOrganizer } from "../values/organizer";
 import { convertIcsRecurrenceRule } from "../values/recurrenceRule";
 import { convertIcsTimeStamp } from "../values/timeStamp";
 import { convertIcsExceptionDates } from "../values/exceptionDate";
+import { convertIcsRecurrenceDates } from "../values/recurrenceDate";
 import { convertIcsRecurrenceId } from "../values/recurrenceId";
 import { convertIcsClass } from "../values/class";
 import { convertIcsTodoStatus } from "../values/status";
@@ -95,6 +96,12 @@ export const convertIcsTodo = <T extends NonStandardValuesGeneric>(
       attendees: ({ line }) => convertIcsAttendee(undefined, line),
       exceptionDates: ({ line }) =>
         convertIcsExceptionDates(undefined, line, {
+          timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
+        }),
+      // RDATE may occur several times, each line with a list of values (RFC 5545 §3.8.5.2).
+      recurrenceDates: ({ line }) =>
+        convertIcsRecurrenceDates(undefined, line, {
           timezones: options?.timezones,
           onUnknownTimezone: options?.onUnknownTimezone,
         }),

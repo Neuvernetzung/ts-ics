@@ -4,6 +4,7 @@ import type { IcsJournal } from "@/types";
 
 import { generateIcsAttendee } from "../values/attendee";
 import { generateIcsExceptionDate } from "../values/exceptionDate";
+import { generateIcsRecurrenceDate } from "../values/recurrenceDate";
 import { generateIcsOrganizer } from "../values/organizer";
 import { generateIcsRecurrenceRule } from "../values/recurrenceRule";
 import { generateIcsTimeStamp } from "../values/timeStamp";
@@ -72,6 +73,11 @@ export const generateIcsJournal = <T extends NonStandardValuesGeneric>(
       attendees: ({ value }) => generateIcsAttendee(value, "ATTENDEE"),
       exceptionDates: ({ value }) =>
         generateIcsExceptionDate(value, "EXDATE", {
+          timezones: options?.timezones,
+          onUnknownTimezone: options?.onUnknownTimezone,
+        }),
+      recurrenceDates: ({ icsKey, value }) =>
+        generateIcsRecurrenceDate(value, icsKey, {
           timezones: options?.timezones,
           onUnknownTimezone: options?.onUnknownTimezone,
         }),

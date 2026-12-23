@@ -11,6 +11,7 @@ export const VJOURNAL_TO_KEYS = {
   descriptions: "DESCRIPTION",
   lastModified: "LAST-MODIFIED",
   exceptionDates: "EXDATE",
+  recurrenceDates: "RDATE",
   recurrenceRule: "RRULE",
   stamp: "DTSTAMP",
   start: "DTSTART",

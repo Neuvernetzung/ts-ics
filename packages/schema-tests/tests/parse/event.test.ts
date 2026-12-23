@@ -13,6 +13,8 @@ describe("Tests if all values from IcsEvent are parsed from schema package", () 
       "LAST-MODIFIED;VALUE=DATE:19971102",
       "URL:https://test.de",
       "EXDATE:20070402T010000Z",
+      "RDATE:20070403T010000Z",
+      "RDATE;VALUE=PERIOD:20070404T010000Z/PT1H",
       "DURATION:P1D",
       "SUMMARY:Our Blissful Anniversary",
       "DESCRIPTION:Some description.",

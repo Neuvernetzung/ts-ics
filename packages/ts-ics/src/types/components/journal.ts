@@ -20,6 +20,7 @@ import type { IcsJournalStatusType } from "../values/status";
 import type { IcsRecurrenceRule } from "../values/recurrenceRule";
 import type { IcsAttendee } from "../values/attendee";
 import type { IcsExceptionDates } from "../values/exceptionDate";
+import type { IcsRecurrenceDates } from "../values/recurrenceDate";
 
 export type IcsJournal<
   TNonStandardValues extends NonStandardValuesGeneric = NonStandardValuesGeneric
@@ -45,6 +46,8 @@ export type IcsJournal<
   descriptions?: IcsText[];
   geo?: IcsProperty<string>;
   exceptionDates?: IcsExceptionDates;
+  /** Every RDATE value: DATE, DATE-TIME or PERIOD, each with the parameters of its line (RFC 5545 §3.8.5.2). */
+  recurrenceDates?: IcsRecurrenceDates;
   nonStandard?: Partial<TNonStandardValues>;
   iana?: IcsUnknownComponentValues["iana"];
   unknownComponents?: IcsUnknownComponentValues["unknownComponents"];

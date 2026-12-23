@@ -12,6 +12,7 @@ import { zIcsAttendee } from "../values/attendee";
 import { zIcsClassType } from "../values/class";
 import { zIcsDateObject } from "../values/date";
 import { zIcsExceptionDates } from "../values/exceptionDate";
+import { zIcsRecurrenceDates } from "../values/recurrenceDate";
 import { zIcsOrganizer } from "../values/organizer";
 import { zIcsRecurrenceId } from "../values/recurrenceId";
 import { zIcsRecurrenceRule } from "../values/recurrenceRule";
@@ -34,6 +35,7 @@ export const zIcsJournal: z.ZodType<
 	descriptions: z.array(zIcsText).optional(),
 	categories: z.array(zIcsCategories).optional(),
 	exceptionDates: zIcsExceptionDates.optional(),
+	recurrenceDates: zIcsRecurrenceDates.optional(),
 	recurrenceRule: zIcsRecurrenceRule.optional(),
 	url: zIcsProperty(z.url()).optional(),
 	geo: zIcsProperty(z.string()).optional(),

@@ -7,7 +7,6 @@ import {
 
 import { convertIcsLocalOnlyDateTime } from "../values/date";
 import { convertIcsRecurrenceRule } from "../values/recurrenceRule";
-import { convertIcsTimeStamp } from "../values/timeStamp";
 import type { NonStandardValuesGeneric } from "@/types/nonStandard/nonStandardValues";
 import { _convertIcsComponent } from "./_component";
 import { convertIcsText } from "../values/text";
@@ -79,16 +78,24 @@ export const convertIcsTimezoneProp = <T extends NonStandardValuesGeneric>(
           timezones: options?.timezones,
           onUnknownTimezone: options?.onUnknownTimezone,
         }),
-      recurrenceDate: ({ line }) =>
-        convertIcsTimeStamp(undefined, line, {
-          timezones: options?.timezones,
-          onUnknownTimezone: options?.onUnknownTimezone,
-        }),
     },
     convertArrayValues: {
       // COMMENT and TZNAME may occur several times, each with its own LANGUAGE (RFC 5545 §3.6.5).
       comments: ({ line }) => convertIcsText(undefined, line),
       names: ({ line }) => convertIcsTimezoneName(line),
+      // RDATE may occur several times, each with a list of local DATE-TIMEs read like DTSTART (RFC 5545 §3.6.5).
+      recurrenceDates: ({ line }) =>
+        line.value.split(",").map((value) =>
+          convertIcsProperty(
+            line,
+            convertIcsLocalOnlyDateTime(
+              undefined,
+              { value },
+              getIcsTimezonePropOffsetFrom(component, type)
+            ),
+            ["TZID", "VALUE"]
+          )
+        ),
     },
     nonStandard: options?.nonStandard,
     timezones: options?.timezones,

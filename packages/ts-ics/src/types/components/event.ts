@@ -15,6 +15,7 @@ import type { IcsRecurrenceRule } from "../values/recurrenceRule";
 import type { IcsRecurrenceId } from "../values/recurrenceId";
 import type { IcsEventStatusType } from "../values/status";
 import type { IcsExceptionDates } from "../values/exceptionDate";
+import type { IcsRecurrenceDates } from "../values/recurrenceDate";
 import type { IcsClassType } from "../values/class";
 import type { IcsTimeTransparentType } from "../values/timeTransparent";
 import type { IcsTimezone } from "./timezone";
@@ -41,6 +42,8 @@ export type IcsEventBase<
   description?: IcsText;
   categories?: IcsCategories[];
   exceptionDates?: IcsExceptionDates;
+  /** Every RDATE value: DATE, DATE-TIME or PERIOD, each with the parameters of its line (RFC 5545 §3.8.5.2). */
+  recurrenceDates?: IcsRecurrenceDates;
   recurrenceRule?: IcsRecurrenceRule;
   alarms?: IcsAlarm<TNonStandardValues>[];
   timeTransparent?: IcsProperty<IcsTimeTransparentType>;

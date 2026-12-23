@@ -22,6 +22,7 @@ import type { IcsTodoStatusType } from "../values/status";
 import type { IcsRecurrenceRule } from "../values/recurrenceRule";
 import type { IcsAttendee } from "../values/attendee";
 import type { IcsExceptionDates } from "../values/exceptionDate";
+import type { IcsRecurrenceDates } from "../values/recurrenceDate";
 
 export type IcsTodoDurationOrDue =
   | { start: IcsDateObject; duration: IcsDurationProperty; due?: never | null }
@@ -55,6 +56,8 @@ export type IcsTodoBase<
   categories?: IcsCategories[];
   comments?: IcsText[];
   exceptionDates?: IcsExceptionDates;
+  /** Every RDATE value: DATE, DATE-TIME or PERIOD, each with the parameters of its line (RFC 5545 §3.8.5.2). */
+  recurrenceDates?: IcsRecurrenceDates;
   alarms?: IcsAlarm<TNonStandardValues>[];
   nonStandard?: Partial<TNonStandardValues>;
   iana?: IcsUnknownComponentValues["iana"];
