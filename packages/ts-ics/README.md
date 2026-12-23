@@ -38,7 +38,11 @@ const icsEventString = generateIcsEvent(event);
 
 ### generate non standard values
 
-Non-standard values must be prefixed with `X-`. Unhandled non-standard values are automatically prefixed and converted to upper case, and the value is converted to a string.
+Non-standard values must be prefixed with `X-`. Unhandled non-standard values are written as follows:
+
+- an `IcsUnknownProperty` (as returned by parsing) keeps its `name` and parameters,
+- an array writes one line per entry,
+- any other value is converted to a string and written under the key, prefixed and converted to upper case (`isCustomer` → `X-IS-CUSTOMER`).
 
 ```ts
 type NonStandard = { isCustomer: string }
@@ -122,7 +126,15 @@ const calendar: IcsEvent = convertIcsEvent(zIcsEvent, icsEventString);
 
 ### parse non standard values
 
-Non-standard values must be prefixed with `X-`. Unhandled non-standard values are automatically un-prefixed and converted to camel case, and the value is converted to a string.
+Non-standard values must be prefixed with `X-`. Every X- property is kept, also without a `nonStandard` option. Unhandled ones are stored under their un-prefixed, camel-cased name as `IcsUnknownProperty[]` with every occurrence, its exact name and its parameters, so they are generated again unchanged:
+
+```ts
+// X-WR-TIMEZONE;X-FOO=bar:Europe/Berlin
+calendar.nonStandard?.wrTimezone;
+// [{ name: "X-WR-TIMEZONE", value: "Europe/Berlin", options: { "X-FOO": "bar" } }]
+```
+
+With a `nonStandard` option the value is converted and validated instead (the last occurrence wins):
 
 ```ts
 const calendarString = `...
@@ -138,6 +150,20 @@ const calendar = convertIcsCalendar(undefined, calendarString, {
     },
   },
 });
+```
+
+### unknown properties, components and parameters
+
+Content without a typed field is kept, so a parsed calendar is generated again without losing anything (RFC 5545 §3.6, §3.8.8):
+
+- `iana`: IANA properties without a typed field, keyed by name, e.g. `CALSCALE` or `CONFERENCE` (`Record<string, Line[]>`).
+- `unknownComponents`: IANA and X- components without a converter, e.g. `VAVAILABILITY` or `X-FOO`, with all their properties and sub-components (`IcsUnknownComponent[]`).
+- Values that carry parameters (attendee, organizer, attachment, trigger, date objects, recurrence ID, free/busy time) keep parameters without a typed field in `nonStandard` (X- parameters) and `iana` (all others), keyed by their upper-case name.
+
+```ts
+// ATTENDEE;CN=Jane;X-NUM-GUESTS=0;LANGUAGE=de:mailto:jane@example.com
+event.attendees?.[0];
+// { email: "jane@example.com", name: "Jane", nonStandard: { "X-NUM-GUESTS": "0" }, iana: { LANGUAGE: "de" } }
 ```
 
 ## unknown timezones

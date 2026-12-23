@@ -5,6 +5,7 @@ import {
 	type ParseAttendee,
 } from "ts-ics";
 import * as z from "zod";
+import { zIcsOtherParametersShape } from "./unknown";
 
 export const zIcsAttendee: z.ZodType<IcsAttendee, IcsAttendee> = z.object({
 	email: z.email(),
@@ -18,6 +19,7 @@ export const zIcsAttendee: z.ZodType<IcsAttendee, IcsAttendee> = z.object({
 	sentBy: z.email().optional(),
 	rsvp: z.boolean().optional(),
 	cutype: z.string().optional(),
+	...zIcsOtherParametersShape,
 });
 
 export const parseIcsAttendee: ParseAttendee = (...props) =>

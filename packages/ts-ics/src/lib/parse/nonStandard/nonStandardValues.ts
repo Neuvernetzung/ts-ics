@@ -1,4 +1,4 @@
-import type { Line } from "@/types";
+import type { IcsUnknownProperty } from "@/types";
 import type {
   NonStandardValuesGeneric,
   ParseNonStandardValue,
@@ -7,43 +7,77 @@ import type {
 import { createRecord } from "../utils/createRecord";
 import { standardValidate } from "../utils/standardValidate";
 
+const findNonStandardOption = (
+  name: string,
+  nonStandardOptions?: ParseNonStandardValues<NonStandardValuesGeneric>
+): [string, ParseNonStandardValue] | undefined => {
+  if (!nonStandardOptions) return undefined;
+
+  const upperCaseName = name.toUpperCase();
+
+  for (const key of Object.keys(nonStandardOptions)) {
+    const option = nonStandardOptions[key];
+    if (option.name.toUpperCase() === upperCaseName) return [key, option];
+  }
+
+  return undefined;
+};
+
+/**
+ * Converts the X- properties of a component (RFC 5545 §3.8.8.2) into `nonStandard`.
+ *
+ * - A property with a `nonStandard` option is converted by it and stored under the option's key;
+ *   if it occurs more than once, the last occurrence wins.
+ * - Every other X- property is kept as `IcsUnknownProperty[]` under its camel-cased name without
+ *   the `X-` prefix (`X-WR-CALNAME` → `wrCalname`), with all occurrences, parameters and its exact name,
+ *   so it is generated again unchanged.
+ *
+ * `nonStandard` is only set if there is at least one X- property.
+ */
 export const convertNonStandardValues = <
   T extends { nonStandard?: NonStandardValuesGeneric },
   TNonStandardValues extends NonStandardValuesGeneric
 >(
   base: T,
-  nonStandardValues: Record<string, Line>,
+  properties: IcsUnknownProperty[],
   nonStandardOptions?: ParseNonStandardValues<TNonStandardValues>
 ) => {
-  if (!nonStandardValues) return base;
+  if (properties.length === 0) return base as T & {
+    nonStandard?: TNonStandardValues;
+  };
 
   const finalNonStandardValues: NonStandardValuesGeneric = createRecord();
 
-  Object.entries(nonStandardValues).forEach(([property, line]) => {
-    const nonStandardOption: [string, ParseNonStandardValue] | undefined =
-      Object.entries(nonStandardOptions || {}).find(
-        ([_, option]) => option.name.toUpperCase() === property.toUpperCase()
-      );
-
-    if (!nonStandardOption) {
-      finalNonStandardValues[toCamelCase(property)] = line.value;
-      return;
-    }
-
-    const value = nonStandardOption[1].convert(line);
-
-    const schema = nonStandardOption[1].schema;
-
-    if (!schema) {
-      finalNonStandardValues[nonStandardOption[0]] = value;
-      return;
-    }
-
-    finalNonStandardValues[nonStandardOption[0]] = standardValidate(
-      schema,
-      value
+  for (const property of properties) {
+    const nonStandardOption = findNonStandardOption(
+      property.name,
+      nonStandardOptions
     );
-  });
+
+    if (nonStandardOption) {
+      const [key, option] = nonStandardOption;
+      const value = option.convert(property);
+
+      finalNonStandardValues[key] = option.schema
+        ? standardValidate(option.schema, value)
+        : value;
+      continue;
+    }
+
+    const key = toCamelCase(property.name);
+
+    // A configured option with the same key takes precedence.
+    if (nonStandardOptions && Object.hasOwn(nonStandardOptions, key)) continue;
+
+    const existing = finalNonStandardValues[key];
+
+    if (Array.isArray(existing)) {
+      existing.push(property);
+      continue;
+    }
+
+    finalNonStandardValues[key] = [property];
+  }
 
   base.nonStandard = finalNonStandardValues;
 

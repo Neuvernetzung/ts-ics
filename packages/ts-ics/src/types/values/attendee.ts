@@ -1,3 +1,4 @@
+import type { IcsOtherParameters } from "../unknown";
 import type { ConvertLineType, ParseLineType } from "../parse";
 
 export const attendeePartStatusTypes = [
@@ -11,7 +12,7 @@ export const attendeePartStatusTypes = [
 export type IcsAttendeePartStatusTypes = typeof attendeePartStatusTypes;
 export type IcsAttendeePartStatusType = IcsAttendeePartStatusTypes[number];
 
-export type IcsAttendee = {
+export type IcsAttendee = IcsOtherParameters & {
   email: string;
   name?: string;
   /** MEMBER: the groups the attendee belongs to (RFC 5545 3.2.11). */

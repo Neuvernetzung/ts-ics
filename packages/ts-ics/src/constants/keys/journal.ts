@@ -1,7 +1,7 @@
 import type { IcsJournal } from "@/types";
 import { invertKeys, keysFromObject } from "./utils";
 
-export type IcsJournalObjectKey = Exclude<keyof IcsJournal, "nonStandard">;
+export type IcsJournalObjectKey = Exclude<keyof IcsJournal, "nonStandard" | "iana" | "unknownComponents">;
 
 export type IcsJournalObjectKeys = IcsJournalObjectKey[];
 

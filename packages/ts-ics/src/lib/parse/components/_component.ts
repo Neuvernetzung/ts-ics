@@ -1,8 +1,19 @@
 import type { IcsComponent } from "@/constants";
-import type { IcsTimezone, Line, UnknownTimezoneBehavior } from "@/types";
+import type {
+  IcsTimezone,
+  IcsUnknownComponent,
+  IcsUnknownComponentValues,
+  IcsUnknownProperty,
+  Line,
+  UnknownTimezoneBehavior,
+} from "@/types";
 import type { IcsComponentInput, IcsComponentNode } from "@/types/parse";
 
 import { createRecord } from "../utils/createRecord";
+import {
+  convertIcsUnknownComponent,
+  convertIcsUnknownProperty,
+} from "../utils/unknown";
 import { resolveIcsComponent } from "../utils/componentTree";
 import { standardValidate } from "../utils/standardValidate";
 import type {
@@ -65,16 +76,29 @@ export const _convertIcsComponent = <
 
   const data: Partial<TData> = options.defaultValues || {};
 
-  const nonStandardValues = createRecord<Line>();
+  const nonStandardProperties: IcsUnknownProperty[] = [];
+  let ianaProperties: Record<string, Line[]> | undefined;
 
-  for (const { property, line } of component.properties) {
-    if (valueIsNonStandard(property)) {
-      nonStandardValues[property] = line;
+  for (const contentLine of component.properties) {
+    const { property, line } = contentLine;
+
+    const objectKey = Object.hasOwn(options.objectKeyMap, property)
+      ? options.objectKeyMap[property]
+      : undefined;
+
+    // X- properties without a typed field are kept generically or converted by a `nonStandard` option (RFC 5545 §3.8.8.2).
+    if (!objectKey && valueIsNonStandard(property)) {
+      nonStandardProperties.push(convertIcsUnknownProperty(contentLine));
+      continue;
     }
 
-    const objectKey = options.objectKeyMap[property];
-
-    if (!objectKey) continue; // unknown Object key
+    // IANA properties without a typed field are kept as they are (RFC 5545 §3.8.8.1).
+    if (!objectKey) {
+      ianaProperties ??= createRecord<Line[]>();
+      ianaProperties[property] ??= [];
+      ianaProperties[property].push(line);
+      continue;
+    }
 
     const convertArrayFunction = options.convertArrayValues?.[objectKey];
 
@@ -114,6 +138,18 @@ export const _convertIcsComponent = <
 
   const childComponents = options.childComponents;
 
+  const knownChildComponents = new Set<string>();
+
+  if (childComponents) {
+    for (const childComponent of Object.values(childComponents) as {
+      icsComponent: string | string[];
+    }[]) {
+      if (!childComponent) continue;
+      for (const name of [childComponent.icsComponent].flat())
+        knownChildComponents.add(name);
+    }
+  }
+
   if (childComponents && component.components.length > 0) {
     // Keys are converted in declaration order, e.g. timezones before the events that use them.
     for (const childComponentKey of Object.keys(
@@ -149,13 +185,27 @@ export const _convertIcsComponent = <
     }
   }
 
-  const validatedData = standardValidate(schema, data as TData);
+  // Components without a converter are kept generically (RFC 5545 §3.6: iana-comp, x-comp).
+  let unknownComponents: IcsUnknownComponent[] | undefined;
 
-  if (!options?.nonStandard) return validatedData;
+  for (const childComponent of component.components) {
+    if (knownChildComponents.has(childComponent.name)) continue;
+
+    unknownComponents ??= [];
+    unknownComponents.push(convertIcsUnknownComponent(childComponent));
+  }
+
+  const validatedData: TData & IcsUnknownComponentValues = standardValidate(
+    schema,
+    data as TData
+  );
+
+  if (ianaProperties) validatedData.iana = ianaProperties;
+  if (unknownComponents) validatedData.unknownComponents = unknownComponents;
 
   return convertNonStandardValues(
     validatedData,
-    nonStandardValues,
+    nonStandardProperties,
     options?.nonStandard
   );
 };

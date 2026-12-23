@@ -7,6 +7,7 @@ import {
 	type ParseTodo,
 } from "ts-ics";
 import * as z from "zod";
+import { zIcsUnknownComponentValuesShape } from "../values/unknown";
 import { zIcsAttendee } from "../values/attendee";
 import { zIcsClassType } from "../values/class";
 import { zIcsDateObject } from "../values/date";
@@ -56,6 +57,7 @@ export const zIcsTodoBase: z.ZodType<IcsTodoBase, IcsTodoBase> = z.object({
 	attendees: z.array(zIcsAttendee).optional(),
 	comment: z.string().optional(),
 	nonStandard: z.record(z.string(), z.any()).optional(),
+	...zIcsUnknownComponentValuesShape,
 	percentComplete: z.number().int().optional(),
 });
 

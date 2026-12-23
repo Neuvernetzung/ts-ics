@@ -98,5 +98,5 @@ it("Keeps digit names from corrupting the previous value", () => {
 	);
 
 	expect(event.start.date.toISOString()).toBe("2025-01-01T10:00:00.000Z");
-	expect(event.nonStandard).toEqual({ abc2: "foo" });
+	expect(event.nonStandard).toEqual({ abc2: [{ name: "X-ABC2", value: "foo" }] });
 });

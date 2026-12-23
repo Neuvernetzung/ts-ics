@@ -1,3 +1,4 @@
+import type { IcsUnknownComponentValues } from "../unknown";
 import type { UnknownTimezoneBehavior } from "../values/date";
 import type { IcsAttachment } from "../values/attachment";
 import type { IcsAttendee } from "../values/attendee";
@@ -22,6 +23,8 @@ export type IcsAlarm<
   summary?: string;
   attachments?: IcsAttachment[];
   nonStandard?: Partial<TNonStandardValues>;
+  iana?: IcsUnknownComponentValues["iana"];
+  unknownComponents?: IcsUnknownComponentValues["unknownComponents"];
 };
 
 export type ParseAlarmOptions<

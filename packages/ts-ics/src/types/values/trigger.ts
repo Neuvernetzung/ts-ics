@@ -1,3 +1,4 @@
+import type { IcsOtherParameters } from "../unknown";
 import type { IcsDateObject, TimezoneOptions } from "./date";
 import type { IcsDuration } from "./duration";
 import type { ConvertLineType, ParseLineType } from "../parse";
@@ -13,7 +14,7 @@ export type IcsTriggerUnion =
 
 export type IcsTriggerOptions = { related?: IcsTriggerRelation };
 
-export type IcsTriggerBase = { options?: IcsTriggerOptions };
+export type IcsTriggerBase = IcsOtherParameters & { options?: IcsTriggerOptions };
 
 export type IcsTrigger = IcsTriggerBase & IcsTriggerUnion;
 

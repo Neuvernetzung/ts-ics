@@ -4,6 +4,7 @@ import type {
   IcsTimezone,
   UnknownTimezoneBehavior,
   NonStandardValuesGeneric,
+  IcsUnknownComponentValues,
 } from "@/types";
 import { getKeys } from "../utils/getKeys";
 import {
@@ -12,6 +13,7 @@ import {
   getIcsStartLine,
 } from "../utils/addLine";
 import { generateNonStandardValues } from "../nonStandard";
+import { generateIcsUnknownComponentValues } from "../utils/unknown";
 
 type PickArrays<T> = {
   [K in keyof T as Exclude<T[K], undefined> extends unknown[]
@@ -60,7 +62,7 @@ export type GenerateIcsComponentProps<
 };
 
 export const _generateIcsComponent = <
-  TData extends object & { nonStandard?: object },
+  TData extends object & { nonStandard?: object } & IcsUnknownComponentValues,
   TNonStandard extends NonStandardValuesGeneric,
   TArrayData extends PickArrays<TData> = PickArrays<TData>,
   TChildComponentData extends PickArrays<TData> = PickArrays<TData>
@@ -96,9 +98,8 @@ export const _generateIcsComponent = <
     )
       return;
 
-    if (key === "nonStandard") {
+    if (key === "nonStandard" || key === "iana" || key === "unknownComponents")
       return;
-    }
 
     if (omitGenerateKeys.includes(key)) return;
 
@@ -172,6 +173,8 @@ export const _generateIcsComponent = <
       options?.nonStandard
     );
   }
+
+  icsString += generateIcsUnknownComponentValues(data);
 
   icsString += getIcsEndLine(options.icsComponent);
 

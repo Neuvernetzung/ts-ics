@@ -5,6 +5,7 @@ import {
   type NonStandardValuesGeneric,
 } from "ts-ics";
 import * as z from "zod";
+import { zIcsUnknownComponentValuesShape } from "../values/unknown";
 import { zIcsTrigger } from "../values/trigger";
 import { zIcsAttendee } from "../values/attendee";
 import { zIcsDuration } from "../values/duration";
@@ -21,6 +22,7 @@ export const zIcsAlarm: z.ZodType<IcsAlarm<any>, IcsAlarm<any>> = z.object({
   summary: z.string().optional(),
   attachments: z.array(zIcsAttachment).optional(),
   nonStandard: z.record(z.string(), z.any()).optional(),
+  ...zIcsUnknownComponentValuesShape,
 });
 
 export const parseIcsAlarm = <T extends NonStandardValuesGeneric>(

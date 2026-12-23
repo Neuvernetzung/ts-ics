@@ -28,13 +28,13 @@ it("Keeps X-__PROTO__ as an own key without changing the prototype", () => {
 	// splitter never emits this name; the converter must still handle it.
 	const result = convertNonStandardValues(
 		{} as { nonStandard?: NonStandardValuesGeneric },
-		{ "X-__PROTO__": { value: "pwn" } },
+		[{ name: "X-__PROTO__", value: "pwn" }],
 	);
 	const nonStandard = result.nonStandard as Record<string, unknown>;
 
 	expect(Object.getPrototypeOf(nonStandard)).toBeNull();
 	expect(Object.keys(nonStandard)).toEqual(["__proto__"]);
-	expect(nonStandard.__proto__).toBe("pwn");
+	expect(nonStandard.__proto__).toEqual([{ name: "X-__PROTO__", value: "pwn" }]);
 	expect(({} as Record<string, unknown>).pwn).toBeUndefined();
 });
 
@@ -48,9 +48,9 @@ it("Stores X- names of Object.prototype members as plain own values", () => {
 
 	expect(Object.getPrototypeOf(nonStandard)).toBeNull();
 	expect({ ...nonStandard }).toEqual({
-		constructor: "c",
-		hasOwnProperty: "h",
-		toString: "t",
+		constructor: [{ name: "X-CONSTRUCTOR", value: "c" }],
+		hasOwnProperty: [{ name: "X-HAS-OWN-PROPERTY", value: "h" }],
+		toString: [{ name: "X-TO-STRING", value: "t" }],
 	});
 	expect(Object.hasOwn(nonStandard, "constructor")).toBe(true);
 	expect(typeof Object.prototype.hasOwnProperty).toBe("function");

@@ -1,3 +1,4 @@
+import type { IcsUnknownComponentValues } from "../unknown";
 import type { IcsEvent } from "./event";
 import type { IcsFreeBusy } from "./freebusy";
 import type { IcsJournal } from "./journal";
@@ -33,6 +34,8 @@ export type IcsCalendar<
   freeBusy?: IcsFreeBusy<TNonStandardValues>[];
   name?: string;
   nonStandard?: Partial<TNonStandardValues>;
+  iana?: IcsUnknownComponentValues["iana"];
+  unknownComponents?: IcsUnknownComponentValues["unknownComponents"];
 };
 
 export type ParseCalendarOptions<

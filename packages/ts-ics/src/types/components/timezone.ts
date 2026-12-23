@@ -1,3 +1,4 @@
+import type { IcsUnknownComponentValues } from "../unknown";
 import type { UnknownTimezoneBehavior } from "../values/date";
 import type {
   NonStandardValuesGeneric,
@@ -14,6 +15,8 @@ export type IcsTimezone<
   url?: string;
   props: IcsTimezoneProp<TNonStandardValues>[];
   nonStandard?: Partial<TNonStandardValues>;
+  iana?: IcsUnknownComponentValues["iana"];
+  unknownComponents?: IcsUnknownComponentValues["unknownComponents"];
 };
 
 export type ParseTimezoneOptions<

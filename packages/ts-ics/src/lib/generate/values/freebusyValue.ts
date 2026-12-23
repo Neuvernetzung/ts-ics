@@ -1,5 +1,6 @@
 import type { IcsFreeBusyTime } from "@/types/components/freebusy";
 import { generateIcsLine } from "../utils/addLine";
+import { getIcsOtherParameterOptions } from "../utils/otherParameters";
 import { generateIcsOptions } from "../utils/generateOptions";
 import { generateIcsUtcDateTime } from "./date";
 import { generateIcsDuration } from "./duration";
@@ -20,9 +21,10 @@ export const generateIcsFreeBusyTime = (
     .join(",");
 
   const icsOptions = generateIcsOptions(
-    [freeBusy.type && { key: "FBTYPE", value: freeBusy.type }].filter(
-      (v) => !!v
-    )
+    [
+      freeBusy.type && { key: "FBTYPE", value: freeBusy.type },
+      ...getIcsOtherParameterOptions(freeBusy),
+    ].filter((v) => !!v)
   );
 
   return generateIcsLine(key, value, icsOptions);
