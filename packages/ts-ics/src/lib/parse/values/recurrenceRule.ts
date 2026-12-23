@@ -15,6 +15,7 @@ import { convertIcsTimeStamp } from "../values/timeStamp";
 import { convertIcsWeekDayNumber } from "../values/weekDayNumber";
 import { convertIcsWeekDay } from "../values/weekDay";
 import { standardValidate } from "../utils/standardValidate";
+import { getIcsOtherParameters } from "../utils/otherParameters";
 
 // RRULE parts are "NAME=VALUE" pairs separated by ";" (RFC 5545 3.3.10); they are not parameters.
 const splitRecurrenceRuleParts = (value: string) =>
@@ -152,5 +153,8 @@ export const convertIcsRecurrenceRule: ConvertRecurrenceRule = (
     }
   });
 
-  return standardValidate(schema, rule as IcsRecurrenceRule);
+  return standardValidate(schema, {
+    ...rule,
+    ...getIcsOtherParameters(line.options, []),
+  } as IcsRecurrenceRule);
 };

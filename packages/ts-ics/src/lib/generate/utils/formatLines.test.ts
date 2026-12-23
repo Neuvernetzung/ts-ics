@@ -178,15 +178,15 @@ describe("formatIcsLine gh#281", () => {
   it("Folds child components of a calendar", () => {
     const summary = "Lorem ipsum ".repeat(20);
     const calendar = generateIcsCalendar({
-      version: "2.0",
-      prodId: "test",
+      version: { value: "2.0" },
+      prodId: { value: "test" },
       events: [
         {
-          uid: "1",
+          uid: { value: "1" },
           stamp: { date: new Date("2025-01-01T00:00:00Z") },
           start: { date: new Date("2025-01-01T00:00:00Z") },
           end: { date: new Date("2025-01-01T01:00:00Z") },
-          summary,
+          summary: { value: summary },
         },
       ],
     });

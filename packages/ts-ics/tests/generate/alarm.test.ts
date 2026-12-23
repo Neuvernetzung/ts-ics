@@ -19,9 +19,9 @@ it("Generate non standard value", () => {
 it("Escapes TEXT in DESCRIPTION and SUMMARY", () => {
   const alarm: IcsAlarm = {
     trigger: { type: "relative", value: { minutes: 15 } },
-    action: "DISPLAY",
-    description: "a,b;c\\d\nnext",
-    summary: "x,y;z",
+    action: { value: "DISPLAY" },
+    description: { value: "a,b;c\\d\nnext" },
+    summary: { value: "x,y;z" },
   };
 
   const alarmString = generateIcsAlarm(alarm);

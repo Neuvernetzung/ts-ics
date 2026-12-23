@@ -6,6 +6,7 @@ import {
 } from "ts-ics";
 import * as z from "zod";
 import { zIcsDateObject } from "./date";
+import { zIcsOtherParametersShape } from "./unknown";
 import { zIcsWeekDay, zIcsWeekdayNumber } from "./weekDay";
 
 export const zIcsRecurrenceRule: z.ZodType<
@@ -26,6 +27,7 @@ export const zIcsRecurrenceRule: z.ZodType<
 	byMonth: z.array(z.number().min(0).max(11)).optional(),
 	bySetPos: z.array(z.number().min(-366).max(366)).optional(),
 	workweekStart: zIcsWeekDay.optional(),
+	...zIcsOtherParametersShape,
 });
 
 export const parseIcsRecurrenceRule: ParseRecurrenceRule = (...props) =>

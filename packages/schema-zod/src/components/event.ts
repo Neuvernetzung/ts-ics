@@ -1,3 +1,4 @@
+import { zIcsProperty, zIcsText } from "../values/property";
 import {
   convertIcsEvent,
   type NonStandardValuesGeneric,
@@ -11,7 +12,7 @@ import { zIcsUnknownComponentValuesShape } from "../values/unknown";
 import { zIcsDateObject } from "../values/date";
 import { zIcsExceptionDates } from "../values/exceptionDate";
 import { zIcsAttendee } from "../values/attendee";
-import { zIcsDuration } from "../values/duration";
+import { zIcsDurationProperty } from "../values/duration";
 import { zIcsRecurrenceRule } from "../values/recurrenceRule";
 import { zIcsAlarm } from "./alarm";
 import { zIcsTimeTransparentType } from "../values/timeTransparent";
@@ -24,36 +25,35 @@ export const zIcsDurationOrEnd: z.ZodType<
   IcsEventDurationOrEnd,
   IcsEventDurationOrEnd
 > = z.union([
-  z.object({ duration: zIcsDuration, end: z.never().nullish() }),
+  z.object({ duration: zIcsDurationProperty, end: z.never().nullish() }),
   z.object({ duration: z.never().nullish(), end: zIcsDateObject }),
 ]);
 
 export const zIcsEventBase: z.ZodType<IcsEventBase, IcsEventBase> = z.object({
-  summary: z.string(),
-  uid: z.string(),
+  summary: zIcsText,
+  uid: zIcsProperty(z.string()),
   created: zIcsDateObject.optional(),
   lastModified: zIcsDateObject.optional(),
   stamp: zIcsDateObject,
   start: zIcsDateObject,
-  location: z.string().optional(),
-  description: z.string().optional(),
-  descriptionAltRep: z.string().optional(),
+  location: zIcsText.optional(),
+  description: zIcsText.optional(),
   categories: z.array(z.string()).optional(),
   exceptionDates: zIcsExceptionDates.optional(),
   recurrenceRule: zIcsRecurrenceRule.optional(),
   alarms: z.array(zIcsAlarm).optional(),
-  timeTransparent: zIcsTimeTransparentType.optional(),
-  url: z.url().optional(),
-  geo: z.string().optional(),
-  class: zIcsClassType.optional(),
+  timeTransparent: zIcsProperty(zIcsTimeTransparentType).optional(),
+  url: zIcsProperty(z.url()).optional(),
+  geo: zIcsProperty(z.string()).optional(),
+  class: zIcsProperty(zIcsClassType).optional(),
   organizer: zIcsOrganizer.optional(),
-  priority: z.string().optional(),
-  sequence: z.number().int().optional(),
-  status: zIcsEventStatusType.optional(),
+  priority: zIcsProperty(z.string()).optional(),
+  sequence: zIcsProperty(z.number().int()).optional(),
+  status: zIcsProperty(zIcsEventStatusType).optional(),
   attach: z.string().optional(),
   recurrenceId: zIcsRecurrenceId.optional(),
   attendees: z.array(zIcsAttendee).optional(),
-  comment: z.string().optional(),
+  comment: zIcsText.optional(),
   nonStandard: z.record(z.string(), z.any()).optional(),
   ...zIcsUnknownComponentValuesShape,
 });

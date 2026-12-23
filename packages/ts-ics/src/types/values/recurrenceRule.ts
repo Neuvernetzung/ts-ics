@@ -1,3 +1,4 @@
+import type { IcsOtherParameters } from "../unknown";
 import type { IcsDateObject, TimezoneOptions } from "./date";
 import type { ConvertLineType, ParseLineType } from "../parse";
 import type { IcsWeekDay, IcsWeekdayNumber } from "./weekday";
@@ -15,7 +16,7 @@ export const recurrenceRuleFrequencies = [
 export type IcsRecurrenceRuleFrequencies = typeof recurrenceRuleFrequencies;
 export type IcsRecurrenceRuleFrequency = IcsRecurrenceRuleFrequencies[number];
 
-export type IcsRecurrenceRule = {
+export type IcsRecurrenceRule = IcsOtherParameters & {
   frequency: IcsRecurrenceRuleFrequency;
   until?: IcsDateObject;
   count?: number;

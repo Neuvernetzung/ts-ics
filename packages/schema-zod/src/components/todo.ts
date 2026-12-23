@@ -1,3 +1,4 @@
+import { zIcsProperty, zIcsText } from "../values/property";
 import {
 	convertIcsTodo,
 	type NonStandardValuesGeneric,
@@ -11,7 +12,7 @@ import { zIcsUnknownComponentValuesShape } from "../values/unknown";
 import { zIcsAttendee } from "../values/attendee";
 import { zIcsClassType } from "../values/class";
 import { zIcsDateObject } from "../values/date";
-import { zIcsDuration } from "../values/duration";
+import { zIcsDurationProperty } from "../values/duration";
 import { zIcsExceptionDates } from "../values/exceptionDate";
 import { zIcsOrganizer } from "../values/organizer";
 import { zIcsRecurrenceId } from "../values/recurrenceId";
@@ -24,7 +25,7 @@ export const zIcsDurationOrDue: z.ZodType<
 	IcsTodoDurationOrDue
 > = z.union([
 	z.object({
-		duration: zIcsDuration,
+		duration: zIcsDurationProperty,
 		start: zIcsDateObject,
 		due: z.never().nullish(),
 	}),
@@ -33,32 +34,32 @@ export const zIcsDurationOrDue: z.ZodType<
 ]);
 
 export const zIcsTodoBase: z.ZodType<IcsTodoBase, IcsTodoBase> = z.object({
-	summary: z.string().optional(),
-	uid: z.string(),
+	summary: zIcsText.optional(),
+	uid: zIcsProperty(z.string()),
 	created: zIcsDateObject.optional(),
 	lastModified: zIcsDateObject.optional(),
 	completed: zIcsDateObject.optional(),
 	stamp: zIcsDateObject,
-	location: z.string().optional(),
-	description: z.string().optional(),
+	location: zIcsText.optional(),
+	description: zIcsText.optional(),
 	categories: z.array(z.string()).optional(),
 	exceptionDates: zIcsExceptionDates.optional(),
 	recurrenceRule: zIcsRecurrenceRule.optional(),
 	alarms: z.array(zIcsAlarm).optional(),
-	url: z.url().optional(),
-	geo: z.string().optional(),
-	class: zIcsClassType.optional(),
+	url: zIcsProperty(z.url()).optional(),
+	geo: zIcsProperty(z.string()).optional(),
+	class: zIcsProperty(zIcsClassType).optional(),
 	organizer: zIcsOrganizer.optional(),
-	priority: z.string().optional(),
-	sequence: z.number().int().optional(),
-	status: zIcsTodoStatusType.optional(),
+	priority: zIcsProperty(z.string()).optional(),
+	sequence: zIcsProperty(z.number().int()).optional(),
+	status: zIcsProperty(zIcsTodoStatusType).optional(),
 	attach: z.string().optional(),
 	recurrenceId: zIcsRecurrenceId.optional(),
 	attendees: z.array(zIcsAttendee).optional(),
-	comment: z.string().optional(),
+	comment: zIcsText.optional(),
 	nonStandard: z.record(z.string(), z.any()).optional(),
 	...zIcsUnknownComponentValuesShape,
-	percentComplete: z.number().int().optional(),
+	percentComplete: zIcsProperty(z.number().int()).optional(),
 });
 
 // biome-ignore lint/suspicious/noExplicitAny: <explanation>

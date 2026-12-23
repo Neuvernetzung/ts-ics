@@ -15,19 +15,18 @@ import { convertIcsEventStatus } from "../values/status";
 import { convertIcsTimeTransparent } from "../values/timeTransparent";
 import type { NonStandardValuesGeneric } from "@/types/nonStandard/nonStandardValues";
 import { _convertIcsComponent } from "./_component";
+import { convertIcsProperty } from "../values/property";
+import { getIcsOtherParameters } from "../utils/otherParameters";
 import { convertIcsCategories } from "../values/categories";
 import { convertIcsInteger } from "../values/integer";
 import { convertIcsText } from "../values";
-import { getLineOptionValue } from "../utils/options";
 
 export const convertIcsEvent = <T extends NonStandardValuesGeneric>(
   ...args: Parameters<ConvertEvent<T>>
 ): ReturnType<ConvertEvent<T>> => {
   const [schema, input, options] = args;
 
-  let altRep: string | undefined;
-
-  const event = _convertIcsComponent(schema, input, {
+  return _convertIcsComponent(schema, input, {
     icsComponent: VEVENT_OBJECT_KEY,
     objectKeyMap: VEVENT_TO_OBJECT_KEYS,
     convertValues: {
@@ -56,13 +55,7 @@ export const convertIcsEvent = <T extends NonStandardValuesGeneric>(
           timezones: options?.timezones,
           onUnknownTimezone: options?.onUnknownTimezone,
         }),
-      description: ({ line }) => {
-        const altRepOption = getLineOptionValue(line.options, "ALTREP");
-
-        if (altRepOption) altRep = altRepOption;
-
-        return convertIcsText(undefined, line);
-      },
+      description: ({ line }) => convertIcsText(undefined, line),
       location: ({ line }) => convertIcsText(undefined, line),
       comment: ({ line }) => convertIcsText(undefined, line),
       summary: ({ line }) => convertIcsText(undefined, line),
@@ -71,17 +64,26 @@ export const convertIcsEvent = <T extends NonStandardValuesGeneric>(
           timezones: options?.timezones,
           onUnknownTimezone: options?.onUnknownTimezone,
         }),
-      duration: ({ line }) => convertIcsDuration(undefined, line),
+      duration: ({ line }) => ({
+        ...convertIcsDuration(undefined, line),
+        ...getIcsOtherParameters(line.options, []),
+      }),
       organizer: ({ line }) => convertIcsOrganizer(undefined, line),
-      sequence: ({ line }) => convertIcsInteger(undefined, line),
-      class: ({ line }) => convertIcsClass(undefined, line),
+      sequence: ({ line }) =>
+        convertIcsProperty(line, convertIcsInteger(undefined, line)),
+      class: ({ line }) =>
+        convertIcsProperty(line, convertIcsClass(undefined, line)),
       recurrenceId: ({ line }) =>
         convertIcsRecurrenceId(undefined, line, {
           timezones: options?.timezones,
           onUnknownTimezone: options?.onUnknownTimezone,
         }),
-      status: ({ line }) => convertIcsEventStatus(undefined, line),
-      timeTransparent: ({ line }) => convertIcsTimeTransparent(undefined, line),
+      status: ({ line }) =>
+        convertIcsProperty(line, convertIcsEventStatus(undefined, line)),
+      // ATTACH stays a string until #205.
+      attach: ({ line }) => line.value,
+      timeTransparent: ({ line }) =>
+        convertIcsProperty(line, convertIcsTimeTransparent(undefined, line)),
     },
     convertArrayValues: {
       // CATEGORIES may appear more than once; all lines are merged (RFC 5545 §3.8.1.2)
@@ -108,10 +110,4 @@ export const convertIcsEvent = <T extends NonStandardValuesGeneric>(
     onUnknownTimezone: options?.onUnknownTimezone,
     nonStandard: options?.nonStandard,
   });
-
-  if (altRep) {
-    event.descriptionAltRep = altRep;
-  }
-
-  return event;
 };

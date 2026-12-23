@@ -1,8 +1,10 @@
+import type { IcsProperty } from "../values/property";
+import type { IcsText } from "../values/text";
 import type { IcsUnknownComponentValues } from "../unknown";
 import type { UnknownTimezoneBehavior } from "../values/date";
 import type { IcsAttachment } from "../values/attachment";
 import type { IcsAttendee } from "../values/attendee";
-import type { IcsDuration } from "../values/duration";
+import type { IcsDurationProperty } from "../values/duration";
 import type {
   NonStandardValuesGeneric,
   ParseNonStandardValues,
@@ -14,13 +16,13 @@ import type { IcsTrigger } from "../values/trigger";
 export type IcsAlarm<
   TNonStandardValues extends NonStandardValuesGeneric = NonStandardValuesGeneric
 > = {
-  action?: string;
-  description?: string;
+  action?: IcsProperty<string>;
+  description?: IcsText;
   trigger: IcsTrigger;
   attendees?: IcsAttendee[];
-  duration?: IcsDuration;
-  repeat?: number;
-  summary?: string;
+  duration?: IcsDurationProperty;
+  repeat?: IcsProperty<number>;
+  summary?: IcsText;
   attachments?: IcsAttachment[];
   nonStandard?: Partial<TNonStandardValues>;
   iana?: IcsUnknownComponentValues["iana"];

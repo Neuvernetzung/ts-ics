@@ -16,6 +16,7 @@ import { convertIcsTodo } from "../components/todo";
 import { convertIcsJournal } from "../components/journal";
 import { convertIcsFreeBusy } from "../components/freebusy";
 import { _convertIcsComponent } from "./_component";
+import { convertIcsProperty } from "../values/property";
 
 export const convertIcsCalendar = <T extends NonStandardValuesGeneric>(
   ...args: Parameters<ConvertCalendar<T>>
@@ -26,7 +27,8 @@ export const convertIcsCalendar = <T extends NonStandardValuesGeneric>(
     icsComponent: VCALENDAR_OBJECT_KEY,
     objectKeyMap: VCALENDAR_TO_OBJECT_KEYS,
     convertValues: {
-      version: ({ line }) => line.value as IcsCalendarVersion,
+      version: ({ line }) =>
+        convertIcsProperty(line, line.value as IcsCalendarVersion),
     },
     childComponents: {
       timezones: {

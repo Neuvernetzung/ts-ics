@@ -43,7 +43,7 @@ describe("Test in IcsEvent", () => {
 
     const icsEvent = convertIcsEvent(undefined, calendar);
 
-    expect(icsEvent.description).toBe(`Start,-;-\n-\\N-\\-
+    expect(icsEvent.description?.value).toBe(`Start,-;-\n-\\N-\\-
 -\\n-\\\\End`);
   });
 });

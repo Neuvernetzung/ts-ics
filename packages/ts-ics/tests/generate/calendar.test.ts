@@ -9,15 +9,17 @@ it("Long descriptions are correctly folded - gh#141", async () => {
     start: { date },
     stamp: { date },
     end: { date },
-    summary: "Title",
-    uid: "1",
-    description:
-      "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+    summary: { value: "Title" },
+    uid: { value: "1" },
+    description: {
+      value:
+        "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+    },
   };
 
   const calendar: IcsCalendar = {
-    prodId: "1",
-    version: "2.0",
+    prodId: { value: "1" },
+    version: { value: "2.0" },
     events: [event],
   };
 
@@ -38,8 +40,8 @@ describe("Generate non standard value", () => {
 
   it("in calendar", () => {
     const calendar: IcsCalendar = {
-      prodId: "abc",
-      version: "2.0",
+      prodId: { value: "abc" },
+      version: { value: "2.0" },
       nonStandard: { wtf: "yeah" },
     };
 
@@ -54,16 +56,16 @@ describe("Generate non standard value", () => {
     const date = new Date(2025, 3, 13);
 
     const calendar: IcsCalendar = {
-      prodId: "abc",
-      version: "2.0",
+      prodId: { value: "abc" },
+      version: { value: "2.0" },
       events: [
         {
           start: { date },
           stamp: { date },
           end: { date },
-          summary: "Title",
-          uid: "1",
-          description: "1",
+          summary: { value: "Title" },
+          uid: { value: "1" },
+          description: { value: "1" },
           nonStandard: { wtf: "yeah" },
         },
       ],
@@ -80,15 +82,15 @@ describe("Generate non standard value", () => {
     const date = new Date(2025, 3, 13);
 
     const calendar: IcsCalendar = {
-      prodId: "abc",
-      version: "2.0",
+      prodId: { value: "abc" },
+      version: { value: "2.0" },
       todos: [
         {
           stamp: { date },
           due: { date },
-          summary: "Title",
-          uid: "1",
-          description: "1",
+          summary: { value: "Title" },
+          uid: { value: "1" },
+          description: { value: "1" },
           nonStandard: { wtf: "yeah" },
         },
       ],
@@ -105,14 +107,14 @@ describe("Generate non standard value", () => {
     const date = new Date(2025, 3, 13);
 
     const calendar: IcsCalendar = {
-      prodId: "abc",
-      version: "2.0",
+      prodId: { value: "abc" },
+      version: { value: "2.0" },
       journals: [
         {
           stamp: { date },
-          summary: "Title",
-          uid: "1",
-          description: "1",
+          summary: { value: "Title" },
+          uid: { value: "1" },
+          description: { value: "1" },
           nonStandard: { wtf: "yeah" },
         },
       ],
@@ -129,12 +131,12 @@ describe("Generate non standard value", () => {
     const date = new Date(2025, 3, 13);
 
     const calendar: IcsCalendar = {
-      prodId: "abc",
-      version: "2.0",
+      prodId: { value: "abc" },
+      version: { value: "2.0" },
       freeBusy: [
         {
           stamp: { date },
-          uid: "1",
+          uid: { value: "1" },
           nonStandard: { wtf: "yeah" },
         },
       ],
@@ -151,16 +153,16 @@ describe("Generate non standard value", () => {
     const date = new Date(2025, 3, 13);
 
     const calendar: IcsCalendar = {
-      prodId: "abc",
-      version: "2.0",
+      prodId: { value: "abc" },
+      version: { value: "2.0" },
       events: [
         {
           start: { date },
           stamp: { date },
           end: { date },
-          summary: "Title",
-          uid: "1",
-          description: "1",
+          summary: { value: "Title" },
+          uid: { value: "1" },
+          description: { value: "1" },
           alarms: [
             {
               trigger: { type: "relative", value: { days: 1 } },
@@ -180,9 +182,9 @@ describe("Generate non standard value", () => {
 
   it("in nested timezone", () => {
     const calendar: IcsCalendar = {
-      prodId: "abc",
-      version: "2.0",
-      timezones: [{ id: "1", props: [], nonStandard: { wtf: "yeah" } }],
+      prodId: { value: "abc" },
+      version: { value: "2.0" },
+      timezones: [{ id: { value: "1" }, props: [], nonStandard: { wtf: "yeah" } }],
     };
 
     const calendarString = generateIcsCalendar<{ wtf: string }>(calendar, {
@@ -196,15 +198,15 @@ describe("Generate non standard value", () => {
     const date = new Date(2025, 3, 13);
 
     const calendar: IcsCalendar = {
-      prodId: "abc",
-      version: "2.0",
+      prodId: { value: "abc" },
+      version: { value: "2.0" },
       timezones: [
         {
-          id: "1",
+          id: { value: "1" },
           props: [
             {
-              offsetFrom: "+0200",
-              offsetTo: "+0300",
+              offsetFrom: { value: "+0200" },
+              offsetTo: { value: "+0300" },
               start: date,
               type: "DAYLIGHT",
               nonStandard: { wtf: "yeah" },
@@ -226,11 +228,11 @@ it("Generates Todo inside calendar", () => {
   const date = new Date(2025, 4, 1);
 
   const calendar: IcsCalendar = {
-    prodId: "abc",
-    version: "2.0",
+    prodId: { value: "abc" },
+    version: { value: "2.0" },
     todos: [
       {
-        uid: "123",
+        uid: { value: "123" },
         stamp: { date },
         due: { date },
       },
@@ -247,11 +249,11 @@ it("Generates Journal inside calendar", () => {
   const date = new Date(2025, 4, 1);
 
   const calendar: IcsCalendar = {
-    prodId: "abc",
-    version: "2.0",
+    prodId: { value: "abc" },
+    version: { value: "2.0" },
     journals: [
       {
-        uid: "123",
+        uid: { value: "123" },
         stamp: { date },
       },
     ],
@@ -267,11 +269,11 @@ it("Generates FreeBusy inside calendar", () => {
   const date = new Date(2025, 4, 1);
 
   const calendar: IcsCalendar = {
-    prodId: "abc",
-    version: "2.0",
+    prodId: { value: "abc" },
+    version: { value: "2.0" },
     freeBusy: [
       {
-        uid: "123",
+        uid: { value: "123" },
         stamp: { date },
       },
     ],

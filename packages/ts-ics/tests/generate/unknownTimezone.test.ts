@@ -46,12 +46,12 @@ it("Known IANA TZID is still written with onUnknownTimezone: throw", () => {
 });
 
 const calendar: IcsCalendar = {
-	version: "2.0",
-	prodId: "test",
+	version: { value: "2.0" },
+	prodId: { value: "test" },
 	events: [
 		{
-			uid: "test",
-			summary: "Test",
+			uid: { value: "test" },
+			summary: { value: "Test" },
 			stamp: { date: new Date(Date.UTC(2026, 0, 1)) },
 			start: unknownTzDate,
 			duration: { hours: 1 },

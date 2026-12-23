@@ -1,3 +1,4 @@
+import { zIcsProperty } from "../values/property";
 import * as z from "zod";
 import { zIcsUnknownComponentValuesShape } from "../values/unknown";
 import {
@@ -27,15 +28,15 @@ export const zIcsCalendar: z.ZodType<
   // biome-ignore lint/suspicious/noExplicitAny: <explanation>
   IcsCalendar<any>
 > = z.object({
-  version: zIcsCalenderVersion,
-  prodId: z.string(),
-  method: zIcsCalendarMethod.optional(),
+  version: zIcsProperty(zIcsCalenderVersion),
+  prodId: zIcsProperty(z.string()),
+  method: zIcsProperty(zIcsCalendarMethod).optional(),
   timezones: z.array(zIcsTimezone).optional(),
   events: z.array(zIcsEvent).optional(),
   todos: z.array(zIcsTodo).optional(),
   journals: z.array(zIcsJournal).optional(),
   freeBusy: z.array(zIcsFreeBusy).optional(),
-  name: z.string().optional(),
+  name: zIcsProperty(z.string()).optional(),
   nonStandard: z.record(z.string(), z.any()).optional(),
   ...zIcsUnknownComponentValuesShape,
 });

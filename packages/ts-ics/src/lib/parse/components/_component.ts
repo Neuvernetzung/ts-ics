@@ -16,6 +16,7 @@ import {
 } from "../utils/unknown";
 import { resolveIcsComponent } from "../utils/componentTree";
 import { standardValidate } from "../utils/standardValidate";
+import { convertIcsProperty } from "../values/property";
 import type {
   NonStandardValuesGeneric,
   ParseNonStandardValues,
@@ -133,7 +134,8 @@ export const _convertIcsComponent = <
       continue;
     }
 
-    data[objectKey] = line.value as TData[keyof TData]; // Set fallback string value
+    // Fallback: the raw value with all its parameters (RFC 5545 §3.2).
+    data[objectKey] = convertIcsProperty(line, line.value) as TData[keyof TData];
   }
 
   const childComponents = options.childComponents;

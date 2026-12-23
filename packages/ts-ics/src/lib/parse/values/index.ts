@@ -15,3 +15,4 @@ export * from "./weekDay";
 export * from "./status";
 export * from "./integer";
 export * from "./text";
+export * from "./property";

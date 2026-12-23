@@ -1,3 +1,4 @@
+import { zIcsProperty } from "../values/property";
 import {
 	convertIcsTimezone,
 	type IcsTimezone,
@@ -14,9 +15,9 @@ export const zIcsTimezone: z.ZodType<
 	// biome-ignore lint/suspicious/noExplicitAny: <explanation>
 	IcsTimezone<any>
 > = z.object({
-	id: z.string(),
+	id: zIcsProperty(z.string()),
 	lastModified: z.date().optional(),
-	url: z.url().optional(),
+	url: zIcsProperty(z.url()).optional(),
 	props: z.array(zIcsTimezoneProp),
 	nonStandard: z.record(z.string(), z.any()).optional(),
 	...zIcsUnknownComponentValuesShape,

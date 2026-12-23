@@ -79,10 +79,12 @@ it("Test Ics Todo Parse - recurrenceId gh#140", async () => {
 it("Expect 'formatLines' to handle multiple line breaks correctly", async () => {
 	const todo: IcsTodo = {
 		stamp: { date: new Date("2024-08-23T22:00:00Z") },
-		summary: "Holiday",
-		uid: "123",
-		description:
-			"Dear Mr. Admin,\n\nWe would like to use the appointment to discuss the information regarding the administration of travel documents for the trip to Norway for [Travel Company].\n\n\n\nBest regards,\n\nTest User",
+		summary: { value: "Holiday" },
+		uid: { value: "123" },
+		description: {
+			value:
+				"Dear Mr. Admin,\n\nWe would like to use the appointment to discuss the information regarding the administration of travel documents for the trip to Norway for [Travel Company].\n\n\n\nBest regards,\n\nTest User",
+		},
 		due: { date: new Date("2024-09-06T21:00:00Z") },
 	};
 
@@ -136,7 +138,7 @@ it("Test Ics Todo Parse - date-less todo gh#257", async () => {
 
 	const parsed = convertIcsTodo(undefined, todo);
 
-	expect(parsed.summary).toBe("Todo without any dates");
+	expect(parsed.summary?.value).toBe("Todo without any dates");
 	expect(parsed.start).toBeUndefined();
 	expect(parsed.due).toBeUndefined();
 	expect(parsed.duration).toBeUndefined();
@@ -154,9 +156,9 @@ it("Keeps SEQUENCE:0, PRIORITY:0 and PERCENT-COMPLETE:0 (#267)", () => {
 	]);
 
 	const parsed = convertIcsTodo(undefined, todo);
-	expect(parsed.sequence).toBe(0);
-	expect(parsed.priority).toBe("0");
-	expect(parsed.percentComplete).toBe(0);
+	expect(parsed.sequence?.value).toBe(0);
+	expect(parsed.priority?.value).toBe("0");
+	expect(parsed.percentComplete?.value).toBe(0);
 
 	const generated = generateIcsTodo(parsed);
 	expect(generated).toContain("SEQUENCE:0\r\n");
@@ -164,9 +166,9 @@ it("Keeps SEQUENCE:0, PRIORITY:0 and PERCENT-COMPLETE:0 (#267)", () => {
 	expect(generated).toContain("PERCENT-COMPLETE:0\r\n");
 
 	const reparsed = convertIcsTodo(undefined, generated);
-	expect(reparsed.sequence).toBe(0);
-	expect(reparsed.priority).toBe("0");
-	expect(reparsed.percentComplete).toBe(0);
+	expect(reparsed.sequence?.value).toBe(0);
+	expect(reparsed.priority?.value).toBe("0");
+	expect(reparsed.percentComplete?.value).toBe(0);
 });
 
 it("Test Ics Todo Parse - parse nested Alarm gh#276", async () => {
@@ -193,7 +195,7 @@ it("Test Ics Todo Parse - parse nested Alarm gh#276", async () => {
 
 	const parsed = convertIcsTodo(undefined, todo);
 	expect(parsed.alarms?.length).toEqual(2);
-	expect(parsed.alarms?.[0].action).toEqual("AUDIO");
-	expect(parsed.alarms?.[1].description).toEqual("Taxes due soon");
-	expect(parsed.summary).toEqual("Submit Income Taxes");
+	expect(parsed.alarms?.[0].action?.value).toEqual("AUDIO");
+	expect(parsed.alarms?.[1].description?.value).toEqual("Taxes due soon");
+	expect(parsed.summary?.value).toEqual("Submit Income Taxes");
 });

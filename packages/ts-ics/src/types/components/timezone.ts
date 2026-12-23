@@ -1,3 +1,4 @@
+import type { IcsProperty } from "../values/property";
 import type { IcsUnknownComponentValues } from "../unknown";
 import type { UnknownTimezoneBehavior } from "../values/date";
 import type {
@@ -10,9 +11,11 @@ import type { IcsTimezoneProp } from "./timezoneProp";
 export type IcsTimezone<
   TNonStandardValues extends NonStandardValuesGeneric = NonStandardValuesGeneric
 > = {
-  id: string;
+  /** TZID */
+  id: IcsProperty<string>;
   lastModified?: Date;
-  url?: string;
+  /** TZURL */
+  url?: IcsProperty<string>;
   props: IcsTimezoneProp<TNonStandardValues>[];
   nonStandard?: Partial<TNonStandardValues>;
   iana?: IcsUnknownComponentValues["iana"];

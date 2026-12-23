@@ -1,4 +1,8 @@
-import { generateIcsLine } from "../utils/addLine";
+import type { IcsProperty } from "@/types";
 
-export const generateIcsInteger = (icsKey: string, value: number) =>
-  generateIcsLine(icsKey, Math.trunc(value).toString());
+import { generateIcsProperty } from "./property";
+
+export const generateIcsInteger = (
+  icsKey: string,
+  integer: IcsProperty<number>
+) => generateIcsProperty(icsKey, integer, Math.trunc(integer.value).toString());

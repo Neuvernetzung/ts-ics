@@ -10,6 +10,7 @@ import { convertIcsRecurrenceRule } from "../values/recurrenceRule";
 import { convertIcsTimeStamp } from "../values/timeStamp";
 import type { NonStandardValuesGeneric } from "@/types/nonStandard/nonStandardValues";
 import { _convertIcsComponent } from "./_component";
+import { convertIcsText } from "../values/text";
 import type { IcsComponentNode } from "@/types/parse";
 import { resolveIcsComponent } from "../utils/componentTree";
 
@@ -59,6 +60,9 @@ export const convertIcsTimezoneProp = <T extends NonStandardValuesGeneric>(
     objectKeyMap: VTIMEZONE_PROP_TO_OBJECT_KEYS,
     defaultValues: { type },
     convertValues: {
+      comment: ({ line }) => convertIcsText(undefined, line),
+      // TZNAME stays a string until #286.
+      name: ({ line }) => line.value,
       // The onset is DTSTART read in the offset in use before it, TZOFFSETFROM (RFC 5545 §3.6.5).
       start: ({ line }) =>
         convertIcsLocalOnlyDateTime(

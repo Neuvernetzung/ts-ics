@@ -27,14 +27,14 @@ export const findTimezone = (
 		const timezone = lookup.byId.get(tzid);
 
 		if (!timezone) return;
-		if (timezone.id === tzid && timezones.includes(timezone)) return timezone;
+		if (timezone.id.value === tzid && timezones.includes(timezone)) return timezone;
 	}
 
 	const byId = new Map<string, IcsTimezone>();
 
 	// First match wins, like `Array.prototype.find`.
 	for (const timezone of timezones)
-		if (!byId.has(timezone.id)) byId.set(timezone.id, timezone);
+		if (!byId.has(timezone.id.value)) byId.set(timezone.id.value, timezone);
 
 	lookup = { length: timezones.length, byId };
 	lookupCache.set(timezones, lookup);

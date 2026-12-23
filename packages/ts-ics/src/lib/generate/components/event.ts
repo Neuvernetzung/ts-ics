@@ -6,10 +6,10 @@ import { generateIcsAlarm } from "./alarm";
 import { generateIcsAttendee } from "../values/attendee";
 import { generateIcsExceptionDate } from "../values/exceptionDate";
 import { generateIcsDuration } from "../values/duration";
+import { generateIcsProperty } from "../values/property";
 import { generateIcsOrganizer } from "../values/organizer";
 import { generateIcsRecurrenceRule } from "../values/recurrenceRule";
 import { generateIcsTimeStamp } from "../values/timeStamp";
-import { generateIcsLine } from "../utils/addLine";
 import { generateIcsCategories } from "../values/categories";
 import type { NonStandardValuesGeneric } from "@/types/nonStandard/nonStandardValues";
 import { generateIcsRecurrenceId } from "../values/recurrenceId";
@@ -31,7 +31,6 @@ export const generateIcsEvent = <T extends NonStandardValuesGeneric>(
   _generateIcsComponent(event, {
     icsComponent: VEVENT_OBJECT_KEY,
     icsKeyMap: VEVENT_TO_KEYS,
-    omitGenerateKeys: ["descriptionAltRep"],
     generateValues: {
       stamp: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value, undefined, {
@@ -62,20 +61,13 @@ export const generateIcsEvent = <T extends NonStandardValuesGeneric>(
           forceUtc: true,
         }),
       categories: ({ icsKey, value }) => generateIcsCategories(icsKey, value),
-      description: ({ icsKey, value }) =>
-        generateIcsText(
-          icsKey,
-          value,
-          event.descriptionAltRep
-            ? [{ key: "ALTREP", value: event.descriptionAltRep, quoted: true }]
-            : undefined
-        ),
+      description: ({ icsKey, value }) => generateIcsText(icsKey, value),
       location: ({ icsKey, value }) => generateIcsText(icsKey, value),
       comment: ({ icsKey, value }) => generateIcsText(icsKey, value),
       summary: ({ icsKey, value }) => generateIcsText(icsKey, value),
       recurrenceRule: ({ value }) => generateIcsRecurrenceRule(value),
       duration: ({ icsKey, value }) =>
-        generateIcsLine(icsKey, generateIcsDuration(value)),
+        generateIcsProperty(icsKey, value, generateIcsDuration(value)),
       organizer: ({ value }) => generateIcsOrganizer(value),
       sequence: ({ icsKey, value }) => generateIcsInteger(icsKey, value),
       recurrenceId: ({ value }) =>

@@ -119,8 +119,8 @@ it("Reads TZOFFSETFROM with parameters and in lower case - gh#278", async () => 
 	const timeZoneProp = convertIcsTimezoneProp(undefined, timeZonePropString);
 
 	expect(timeZoneProp.start).toStrictEqual(new Date("1970-03-29T01:00:00Z"));
-	expect(timeZoneProp.offsetFrom).toBe("+0100");
-	expect(timeZoneProp.offsetTo).toBe("+0200");
+	expect(timeZoneProp.offsetFrom?.value).toBe("+0100");
+	expect(timeZoneProp.offsetTo?.value).toBe("+0200");
 });
 
 it("Does not throw without TZOFFSETTO - gh#278", async () => {

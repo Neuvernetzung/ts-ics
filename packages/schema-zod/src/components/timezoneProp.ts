@@ -1,3 +1,4 @@
+import { zIcsProperty, zIcsText } from "../values/property";
 import {
 	convertIcsTimezoneProp,
 	type IcsTimezoneProp,
@@ -18,10 +19,10 @@ export const zIcsTimezoneProp: z.ZodType<
 > = z.object({
 	type: z.enum(TIMEZONE_PROP_COMPONENTS),
 	start: z.date(),
-	offsetTo: z.string(),
-	offsetFrom: z.string(),
+	offsetTo: zIcsProperty(z.string()),
+	offsetFrom: zIcsProperty(z.string()),
 	recurrenceRule: zIcsRecurrenceRule.optional(),
-	comment: z.string().optional(),
+	comment: zIcsText.optional(),
 	recurrenceDate: zIcsDateObject.optional(),
 	name: z.string().optional(),
 	nonStandard: z.record(z.string(), z.any()).optional(),

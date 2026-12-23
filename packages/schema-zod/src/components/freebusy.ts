@@ -1,3 +1,4 @@
+import { zIcsProperty, zIcsText } from "../values/property";
 import {
 	convertIcsFreeBusy,
 	type NonStandardValuesGeneric,
@@ -51,15 +52,15 @@ export const zIcsFreeBusy: z.ZodType<
 	// biome-ignore lint/suspicious/noExplicitAny: <explanation>
 	IcsFreeBusy<any>
 > = z.object({
-	uid: z.string(),
+	uid: zIcsProperty(z.string()),
 	start: zIcsDateObject.optional(),
 	end: zIcsDateObject.optional(),
 	stamp: zIcsDateObject,
-	url: z.url().optional(),
-	class: zIcsClassType.optional(),
+	url: zIcsProperty(z.url()).optional(),
+	class: zIcsProperty(zIcsClassType).optional(),
 	organizer: zIcsOrganizer.optional(),
 	attendees: z.array(zIcsAttendee).optional(),
-	comment: z.string().optional(),
+	comment: zIcsText.optional(),
 	freeBusy: z.array(zIcsFreeBusyTime).optional(),
 	nonStandard: z.record(z.string(), z.any()).optional(),
 	...zIcsUnknownComponentValuesShape,

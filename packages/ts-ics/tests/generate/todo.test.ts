@@ -8,8 +8,8 @@ it("Generate non standard value", () => {
     nonStandard: { wtf: "yeah" },
     stamp: { date },
     start: { date },
-    summary: "123",
-    uid: "123",
+    summary: { value: "123" },
+    uid: { value: "123" },
     duration: { days: 2 },
   };
 
@@ -28,8 +28,8 @@ it("Generate todo - handle RECURRENCE-ID correctly gh#159", () => {
   const todo: IcsTodo = {
     stamp: { date },
     start: { date },
-    summary: "123",
-    uid: "123",
+    summary: { value: "123" },
+    uid: { value: "123" },
     recurrenceId: { value: { date }, range: "THISANDFUTURE" },
     duration: { days: 2 },
   };
@@ -51,8 +51,8 @@ describe("Ensure Stamp is always generated in UTC Format", () => {
     const todo: IcsTodo = {
       stamp: { date: utcDate },
       start: { date: utcDate },
-      summary: "123",
-      uid: "123",
+      summary: { value: "123" },
+      uid: { value: "123" },
       duration: { days: 2 },
     };
 
@@ -65,8 +65,8 @@ describe("Ensure Stamp is always generated in UTC Format", () => {
     const todo: IcsTodo = {
       stamp: { date: localDate },
       start: { date: utcDate },
-      summary: "123",
-      uid: "123",
+      summary: { value: "123" },
+      uid: { value: "123" },
       duration: { days: 2 },
     };
 
@@ -86,8 +86,8 @@ describe("Ensure Stamp is always generated in UTC Format", () => {
         },
       },
       start: { date: utcDate },
-      summary: "123",
-      uid: "123",
+      summary: { value: "123" },
+      uid: { value: "123" },
       duration: { days: 2 },
     };
 
@@ -103,10 +103,10 @@ it("SEQUENCE is generated correctly gh#174", () => {
   const todo: IcsTodo = {
     stamp: { date },
     start: { date },
-    summary: "123",
-    uid: "123",
+    summary: { value: "123" },
+    uid: { value: "123" },
     duration: { days: 2 },
-    sequence: 0,
+    sequence: { value: 0 },
   };
 
   const todoString = generateIcsTodo(todo);
@@ -120,10 +120,10 @@ it("PERCENT-COMPLETE is generated correctly", () => {
   const todo: IcsTodo = {
     stamp: { date },
     start: { date },
-    summary: "123",
-    uid: "123",
+    summary: { value: "123" },
+    uid: { value: "123" },
     duration: { days: 2 },
-    percentComplete: 25,
+    percentComplete: { value: 25 },
   };
 
   const todoString = generateIcsTodo(todo);
@@ -134,8 +134,8 @@ it("PERCENT-COMPLETE is generated correctly", () => {
 it("Generate date-less todo gh#257", () => {
   const todo: IcsTodo = {
     stamp: { date: new Date("2025-02-20T00:00:00Z") },
-    summary: "123",
-    uid: "123",
+    summary: { value: "123" },
+    uid: { value: "123" },
   };
 
   const todoString = generateIcsTodo(todo);
@@ -161,7 +161,7 @@ it("Generate todo - CREATED, LAST-MODIFIED and COMPLETED in UTC - gh#274", () =>
 
   const todo: IcsTodo = {
     stamp: local,
-    uid: "123",
+    uid: { value: "123" },
     created: local,
     lastModified: local,
     completed: local,
@@ -184,12 +184,12 @@ it("Generate todo with nested alarm gh#276", () => {
   const todo: IcsTodo = {
     stamp: { date },
     due: { date },
-    summary: "123",
-    uid: "123",
+    summary: { value: "123" },
+    uid: { value: "123" },
     alarms: [
       {
-        action: "DISPLAY",
-        description: "Reminder",
+        action: { value: "DISPLAY" },
+        description: { value: "Reminder" },
         trigger: { type: "relative", value: { before: true, minutes: 15 } },
       },
     ],

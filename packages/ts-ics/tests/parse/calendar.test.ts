@@ -465,7 +465,7 @@ it("Parses whitespace correctly when next line starts with whitespace", () => {
 	]);
 
 	const parsedLongDescription = convertIcsCalendar(undefined, calendarString)
-		.events?.[0].description;
+		.events?.[0].description?.value;
 
 	expect(parsedLongDescription).toEqual(longdescription);
 });
