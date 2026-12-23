@@ -12,10 +12,26 @@ import type { IcsTimezone } from "./timezone";
 import type { IcsTodo } from "./todo";
 import type { UnknownTimezoneBehavior } from "../values/date";
 
-export const calendarMethods = ["PUBLISH"] as const;
+/** The iTIP methods of RFC 5546 §1.4 (METHOD, RFC 5545 §3.7.2). */
+export const calendarMethods = [
+  "PUBLISH",
+  "REQUEST",
+  "REPLY",
+  "ADD",
+  "CANCEL",
+  "REFRESH",
+  "COUNTER",
+  "DECLINECOUNTER",
+] as const;
 
 export type IcsCalendarMethods = typeof calendarMethods;
-export type IcsCalenderMethod = IcsCalendarMethods[number];
+export type IcsCalendarMethod = IcsCalendarMethods[number];
+
+/** The calendar scales of RFC 5545 §3.7.1. */
+export const calendarScales = ["GREGORIAN"] as const;
+
+export type IcsCalendarScales = typeof calendarScales;
+export type IcsCalendarScale = IcsCalendarScales[number];
 
 export const calendarVersions = ["2.0"] as const;
 
@@ -27,7 +43,10 @@ export type IcsCalendar<
 > = {
   version: IcsProperty<IcsCalendarVersion>;
   prodId: IcsProperty<string>;
-  method?: IcsProperty<IcsCalenderMethod | string>;
+  /** CALSCALE: the calendar scale; missing means `GREGORIAN` (RFC 5545 §3.7.1). */
+  calendarScale?: IcsProperty<IcsCalendarScale | (string & {})>;
+  /** METHOD: the iTIP method (RFC 5545 §3.7.2, RFC 5546 §1.4). IANA and X- methods are kept as they are. */
+  method?: IcsProperty<IcsCalendarMethod | (string & {})>;
   timezones?: IcsTimezone<TNonStandardValues>[];
   events?: IcsEvent<TNonStandardValues>[];
   todos?: IcsTodo<TNonStandardValues>[];

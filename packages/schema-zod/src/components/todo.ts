@@ -1,4 +1,11 @@
-import { zIcsProperty, zIcsCategories, zIcsText } from "../values/property";
+import {
+	zIcsProperty,
+	zIcsCategories,
+	zIcsText,
+	zIcsRelatedTo,
+	zIcsRequestStatus,
+	zIcsResources,
+} from "../values/property";
 import {
 	convertIcsTodo,
 	type NonStandardValuesGeneric,
@@ -60,6 +67,10 @@ export const zIcsTodoBase: z.ZodType<IcsTodoBase, IcsTodoBase> = z.object({
 	recurrenceId: zIcsRecurrenceId.optional(),
 	attendees: z.array(zIcsAttendee).optional(),
 	comments: z.array(zIcsText).optional(),
+	contacts: z.array(zIcsText).optional(),
+	relatedTo: z.array(zIcsRelatedTo).optional(),
+	requestStatuses: z.array(zIcsRequestStatus).optional(),
+	resources: z.array(zIcsResources).optional(),
 	nonStandard: z.record(z.string(), z.any()).optional(),
 	...zIcsUnknownComponentValuesShape,
 	percentComplete: zIcsProperty(z.number().int()).optional(),

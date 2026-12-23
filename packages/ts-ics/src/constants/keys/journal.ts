@@ -27,6 +27,9 @@ export const VJOURNAL_TO_KEYS = {
   recurrenceId: "RECURRENCE-ID",
   attendees: "ATTENDEE",
   comments: "COMMENT",
+  contacts: "CONTACT",
+  relatedTo: "RELATED-TO",
+  requestStatuses: "REQUEST-STATUS",
 } as const satisfies Record<IcsJournalObjectKey, string>;
 
 export const VJOURNAL_TO_OBJECT_KEYS = invertKeys(VJOURNAL_TO_KEYS);

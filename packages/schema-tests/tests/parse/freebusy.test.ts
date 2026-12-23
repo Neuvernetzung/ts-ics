@@ -16,6 +16,8 @@ describe("Tests if all values from IcsFreeBusy are parsed from schema package", 
       " 19971015T160000Z/PT5H30M,19971015T223000Z/PT6H30M",
       "URL:http://example.com/pub/busy/jpublic-01.ifb",
       "COMMENT:This iCalendar file contains busy time information for",
+      "CONTACT:Jim Dolittle",
+      "REQUEST-STATUS:2.0;Success",
       "  the next three months.",
       "END:VFREEBUSY",
     ]);

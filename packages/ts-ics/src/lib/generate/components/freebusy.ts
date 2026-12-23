@@ -1,3 +1,4 @@
+import { generateIcsRequestStatus } from "../values/requestStatus";
 import { VFREEBUSY_TO_KEYS } from "@/constants/keys/freebusy";
 
 import type { IcsFreeBusy } from "@/types";
@@ -42,9 +43,12 @@ export const generateIcsFreeBusy = <T extends NonStandardValuesGeneric>(
           onUnknownTimezone: options?.onUnknownTimezone,
         }),
       organizer: ({ value }) => generateIcsOrganizer(value),
+      contact: ({ icsKey, value }) => generateIcsText(icsKey, value),
     },
     generateArrayValues: {
       comments: ({ icsKey, value }) => generateIcsText(icsKey, value),
+      requestStatuses: ({ icsKey, value }) =>
+        generateIcsRequestStatus(icsKey, value),
       attendees: ({ value }) => generateIcsAttendee(value, "ATTENDEE"),
       freeBusy: ({ value }) => generateIcsFreeBusyTime(value, "FREEBUSY"),
     },

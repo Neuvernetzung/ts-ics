@@ -1,3 +1,5 @@
+import { generateIcsRelatedTo } from "../values/relatedTo";
+import { generateIcsRequestStatus } from "../values/requestStatus";
 import { VJOURNAL_TO_KEYS } from "@/constants/keys/journal";
 
 import type { IcsJournal } from "@/types";
@@ -69,6 +71,10 @@ export const generateIcsJournal = <T extends NonStandardValuesGeneric>(
       categories: ({ icsKey, value }) => generateIcsCategories(icsKey, value),
       descriptions: ({ icsKey, value }) => generateIcsText(icsKey, value),
       comments: ({ icsKey, value }) => generateIcsText(icsKey, value),
+      contacts: ({ icsKey, value }) => generateIcsText(icsKey, value),
+      relatedTo: ({ icsKey, value }) => generateIcsRelatedTo(icsKey, value),
+      requestStatuses: ({ icsKey, value }) =>
+        generateIcsRequestStatus(icsKey, value),
       attachments: ({ value }) => generateIcsAttachment(value),
       attendees: ({ value }) => generateIcsAttendee(value, "ATTENDEE"),
       exceptionDates: ({ value }) =>

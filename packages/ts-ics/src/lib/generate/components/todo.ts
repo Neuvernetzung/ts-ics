@@ -1,3 +1,6 @@
+import { generateIcsRelatedTo } from "../values/relatedTo";
+import { generateIcsRequestStatus } from "../values/requestStatus";
+import { generateIcsResources } from "../values/resources";
 import { VTODO_TO_KEYS } from "@/constants/keys/todo";
 
 import type { IcsTodo } from "@/types";
@@ -87,6 +90,11 @@ export const generateIcsTodo = <T extends NonStandardValuesGeneric>(
       // One line per entry, each with its own LANGUAGE (RFC 5545 §3.8.1.2).
       categories: ({ icsKey, value }) => generateIcsCategories(icsKey, value),
       comments: ({ icsKey, value }) => generateIcsText(icsKey, value),
+      contacts: ({ icsKey, value }) => generateIcsText(icsKey, value),
+      relatedTo: ({ icsKey, value }) => generateIcsRelatedTo(icsKey, value),
+      requestStatuses: ({ icsKey, value }) =>
+        generateIcsRequestStatus(icsKey, value),
+      resources: ({ icsKey, value }) => generateIcsResources(icsKey, value),
       attachments: ({ value }) => generateIcsAttachment(value),
       attendees: ({ value }) => generateIcsAttendee(value, "ATTENDEE"),
       exceptionDates: ({ value }) =>

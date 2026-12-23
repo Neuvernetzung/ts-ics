@@ -1,4 +1,10 @@
-import { zIcsProperty, zIcsCategories, zIcsText } from "../values/property";
+import {
+	zIcsProperty,
+	zIcsCategories,
+	zIcsText,
+	zIcsRelatedTo,
+	zIcsRequestStatus,
+} from "../values/property";
 import {
 	convertIcsJournal,
 	type NonStandardValuesGeneric,
@@ -48,6 +54,9 @@ export const zIcsJournal: z.ZodType<
 	recurrenceId: zIcsRecurrenceId.optional(),
 	attendees: z.array(zIcsAttendee).optional(),
 	comments: z.array(zIcsText).optional(),
+	contacts: z.array(zIcsText).optional(),
+	relatedTo: z.array(zIcsRelatedTo).optional(),
+	requestStatuses: z.array(zIcsRequestStatus).optional(),
 	nonStandard: z.record(z.string(), z.any()).optional(),
 	...zIcsUnknownComponentValuesShape,
 	percentComplete: zIcsProperty(z.number().int()).optional(),

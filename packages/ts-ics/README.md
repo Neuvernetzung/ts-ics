@@ -220,11 +220,33 @@ const event: IcsEvent = {
 // CATEGORIES;LANGUAGE=de:BESPRECHUNG
 ```
 
+Further properties that may occur several times are arrays too (RFC 5545 §3.8.1.10, §3.8.4.2, §3.8.4.5, §3.8.8.3):
+
+- `contacts` (event, todo, journal): `IcsText[]`, one `CONTACT` each, with `altRep` and `language`. A free/busy has at most one: `contact?: IcsText`.
+- `resources` (event, todo): `IcsResources[]`, one `RESOURCES` line each: `{ value: string[], altRep?, language? }`.
+- `relatedTo` (event, todo, journal): `IcsRelatedTo[]`, one `RELATED-TO` each: `{ value, relationType? }`. `relationType` is `RELTYPE` (`PARENT`, `CHILD`, `SIBLING` or any other type, upper-cased); missing means `PARENT`.
+- `requestStatuses` (event, todo, journal, free/busy): `IcsRequestStatus[]`, one `REQUEST-STATUS` each: `{ value: { code, description, data? }, language? }`.
+
+```ts
+const todo: IcsTodo = {
+  // ...
+  relatedTo: [{ value: "parent@example.com" }, { value: "sibling@example.com", relationType: "SIBLING" }],
+  requestStatuses: [{ value: { code: "3.1", description: "Invalid property value", data: "DTSTART:96-Apr-01" } }],
+  resources: [{ value: ["EASEL", "PROJECTOR"] }],
+};
+// RELATED-TO:parent@example.com
+// RELATED-TO;RELTYPE=SIBLING:sibling@example.com
+// REQUEST-STATUS:3.1;Invalid property value;DTSTART:96-Apr-01
+// RESOURCES:EASEL,PROJECTOR
+```
+
+A calendar has `calendarScale` (`CALSCALE`, RFC 5545 §3.7.1) and `method` (`METHOD`, RFC 5545 §3.7.2). `calendarMethods` lists the methods of RFC 5546 §1.4 (`PUBLISH`, `REQUEST`, `REPLY`, `ADD`, `CANCEL`, `REFRESH`, `COUNTER`, `DECLINECOUNTER`); other IANA and X- methods are kept as they are.
+
 ### unknown properties, components and parameters
 
 Content without a typed field is kept, so a parsed calendar is generated again without losing anything (RFC 5545 §3.6, §3.8.8):
 
-- `iana`: IANA properties without a typed field, keyed by name, e.g. `CALSCALE` or `CONFERENCE` (`Record<string, Line[]>`).
+- `iana`: IANA properties without a typed field, keyed by name, e.g. `COLOR` or `CONFERENCE` (`Record<string, Line[]>`).
 - `unknownComponents`: IANA and X- components without a converter, e.g. `VAVAILABILITY` or `X-FOO`, with all their properties and sub-components (`IcsUnknownComponent[]`).
 - Every property value keeps parameters without a typed field in `nonStandard` (X- parameters) and `iana` (all others), keyed by their upper-case name.
 

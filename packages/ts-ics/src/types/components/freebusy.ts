@@ -1,3 +1,4 @@
+import type { IcsRequestStatus } from "../values/requestStatus";
 import type { IcsProperty } from "../values/property";
 import type { IcsText } from "../values/text";
 import type { IcsOtherParameters } from "../unknown";
@@ -63,6 +64,10 @@ export type IcsFreeBusy<
   attendees?: IcsAttendee[];
   freeBusy?: IcsFreeBusyTime[];
   comments?: IcsText[];
+  /** CONTACT, with ALTREP and LANGUAGE; at most once in VFREEBUSY (RFC 5545 §3.8.4.2). */
+  contact?: IcsText;
+  /** Every REQUEST-STATUS, with LANGUAGE (RFC 5545 §3.8.8.3). */
+  requestStatuses?: IcsRequestStatus[];
   nonStandard?: Partial<TNonStandardValues>;
   iana?: IcsUnknownComponentValues["iana"];
   unknownComponents?: IcsUnknownComponentValues["unknownComponents"];

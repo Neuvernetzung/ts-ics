@@ -1,3 +1,4 @@
+import { convertIcsRequestStatus } from "../values/requestStatus";
 import { VFREEBUSY_OBJECT_KEY } from "@/constants";
 import { VFREEBUSY_TO_OBJECT_KEYS } from "@/constants/keys/freebusy";
 import type { ConvertFreeBusy } from "@/types";
@@ -35,9 +36,11 @@ export const convertIcsFreeBusy = <T extends NonStandardValuesGeneric>(
           onUnknownTimezone: options?.onUnknownTimezone,
         }),
       organizer: ({ line }) => convertIcsOrganizer(undefined, line),
+      contact: ({ line }) => convertIcsText(undefined, line),
     },
     convertArrayValues: {
       comments: ({ line }) => convertIcsText(undefined, line),
+      requestStatuses: ({ line }) => convertIcsRequestStatus(line),
       attendees: ({ line }) => convertIcsAttendee(undefined, line),
       freeBusy: ({ line }) => convertIcsFreeBusyTime(undefined, line),
     },

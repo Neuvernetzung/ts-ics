@@ -9,6 +9,7 @@ export type IcsCalendarObjectKeys = IcsCalendarObjectKey[];
 
 export const VCALENDAR_TO_KEYS = {
   method: "METHOD",
+  calendarScale: "CALSCALE",
   prodId: "PRODID",
   version: "VERSION",
   name: "X-WR-CALNAME",
