@@ -242,11 +242,45 @@ const todo: IcsTodo = {
 
 A calendar has `calendarScale` (`CALSCALE`, RFC 5545 §3.7.1) and `method` (`METHOD`, RFC 5545 §3.7.2). `calendarMethods` lists the methods of RFC 5546 §1.4 (`PUBLISH`, `REQUEST`, `REPLY`, `ADD`, `CANCEL`, `REFRESH`, `COUNTER`, `DECLINECOUNTER`); other IANA and X- methods are kept as they are.
 
+### RFC 7986 properties
+
+Calendars, events, todos and journals support the properties of RFC 7986 §5:
+
+- Calendar: `names` (`NAME`) and `descriptions` (`DESCRIPTION`), `IcsText[]` with one entry per language; `uid`, `lastModified` (always written in UTC), `url`, `categories`, `refreshInterval` (`REFRESH-INTERVAL`, an `IcsDuration`), `source`, `color` and `images`.
+- Event, todo, journal: `color`, `images` and `conferences`.
+- `images`: `IcsImage[]`, one `IMAGE` each: `{ type: "uri", url }` or `{ type: "binary", binary }` (BASE64), with `formatType`, `altRep` and `display` (`BADGE`, `GRAPHIC`, `FULLSIZE`, `THUMBNAIL` or any other type, upper-cased).
+- `conferences`: `IcsConference[]`, one `CONFERENCE` each: `{ value, features?, label?, language? }`. `features` are upper-cased (`AUDIO`, `CHAT`, `FEED`, `MODERATOR`, `PHONE`, `SCREEN`, `VIDEO` or any other feature).
+
+A calendar without `NAME` takes its name from `X-WR-CALNAME`. The generator writes the first name as `X-WR-CALNAME` too, for clients that do not know `NAME`.
+
+```ts
+const calendar: IcsCalendar = {
+  // ...
+  names: [{ value: "Holidays", language: "en" }],
+  refreshInterval: { weeks: 1 },
+  color: { value: "turquoise" },
+  events: [
+    {
+      // ...
+      conferences: [
+        { value: "https://chat.example.com/audio?id=123456", features: ["AUDIO", "VIDEO"], label: "Join" },
+      ],
+    },
+  ],
+};
+// NAME;LANGUAGE=en:Holidays
+// X-WR-CALNAME:Holidays
+// REFRESH-INTERVAL;VALUE=DURATION:P1W
+// COLOR:turquoise
+// ...
+// CONFERENCE;VALUE=URI;FEATURE=AUDIO,VIDEO;LABEL=Join:https://chat.example.com/audio?id=123456
+```
+
 ### unknown properties, components and parameters
 
 Content without a typed field is kept, so a parsed calendar is generated again without losing anything (RFC 5545 §3.6, §3.8.8):
 
-- `iana`: IANA properties without a typed field, keyed by name, e.g. `COLOR` or `CONFERENCE` (`Record<string, Line[]>`).
+- `iana`: IANA properties without a typed field, keyed by name, e.g. `BUSYTYPE` or `STRUCTURED-DATA` (`Record<string, Line[]>`).
 - `unknownComponents`: IANA and X- components without a converter, e.g. `VAVAILABILITY` or `X-FOO`, with all their properties and sub-components (`IcsUnknownComponent[]`).
 - Every property value keeps parameters without a typed field in `nonStandard` (X- parameters) and `iana` (all others), keyed by their upper-case name.
 

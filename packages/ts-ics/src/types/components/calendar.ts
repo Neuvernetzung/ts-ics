@@ -10,7 +10,11 @@ import type {
 import type { ConvertComponentType, ParseComponentType } from "../parse";
 import type { IcsTimezone } from "./timezone";
 import type { IcsTodo } from "./todo";
-import type { UnknownTimezoneBehavior } from "../values/date";
+import type { IcsDateObject, UnknownTimezoneBehavior } from "../values/date";
+import type { IcsText } from "../values/text";
+import type { IcsCategories } from "../values/categories";
+import type { IcsDurationProperty } from "../values/duration";
+import type { IcsImage } from "../values/image";
 
 /** The iTIP methods of RFC 5546 §1.4 (METHOD, RFC 5545 §3.7.2). */
 export const calendarMethods = [
@@ -52,8 +56,29 @@ export type IcsCalendar<
   todos?: IcsTodo<TNonStandardValues>[];
   journals?: IcsJournal<TNonStandardValues>[];
   freeBusy?: IcsFreeBusy<TNonStandardValues>[];
-  /** X-WR-CALNAME */
-  name?: IcsProperty<string>;
+  /**
+   * Every NAME, one per language, with ALTREP and LANGUAGE (RFC 7986 §5.1). Without a NAME,
+   * `X-WR-CALNAME` is read instead. The generator also writes the first name as `X-WR-CALNAME`.
+   */
+  names?: IcsText[];
+  /** Every DESCRIPTION, one per language, with ALTREP and LANGUAGE (RFC 7986 §5.2). */
+  descriptions?: IcsText[];
+  /** UID: a unique identifier of the calendar (RFC 7986 §5.3). */
+  uid?: IcsProperty<string>;
+  /** LAST-MODIFIED: when the calendar data last changed, always written in UTC (RFC 7986 §5.4). */
+  lastModified?: IcsDateObject;
+  /** URL: where the calendar can be found, e.g. a web page about it (RFC 7986 §5.5). */
+  url?: IcsProperty<string>;
+  /** Every CATEGORIES line, with LANGUAGE (RFC 7986 §5.6). */
+  categories?: IcsCategories[];
+  /** REFRESH-INTERVAL: how often a subscriber should poll for updates, written with `VALUE=DURATION` (RFC 7986 §5.7). */
+  refreshInterval?: IcsDurationProperty;
+  /** SOURCE: the URI to load fresh calendar data from (RFC 7986 §5.8). */
+  source?: IcsProperty<string>;
+  /** COLOR: a CSS3 color name, e.g. `turquoise` (RFC 7986 §5.9). */
+  color?: IcsProperty<string>;
+  /** Every IMAGE, with FMTTYPE, ALTREP and DISPLAY (RFC 7986 §5.10). */
+  images?: IcsImage[];
   nonStandard?: Partial<TNonStandardValues>;
   iana?: IcsUnknownComponentValues["iana"];
   unknownComponents?: IcsUnknownComponentValues["unknownComponents"];

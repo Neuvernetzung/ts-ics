@@ -39,6 +39,9 @@ export const VEVENT_TO_KEYS = {
   contacts: "CONTACT",
   relatedTo: "RELATED-TO",
   requestStatuses: "REQUEST-STATUS",
+  color: "COLOR",
+  images: "IMAGE",
+  conferences: "CONFERENCE",
   resources: "RESOURCES",
 } as const satisfies Record<IcsEventObjectKey, string>;
 

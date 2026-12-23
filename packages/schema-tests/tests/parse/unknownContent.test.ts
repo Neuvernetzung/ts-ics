@@ -9,7 +9,7 @@ describe("Tests if unknown content is preserved through schema parsing", () => {
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
       "PRODID:test",
-      "COLOR:turquoise",
+      "BUSYTYPE:BUSY",
       "X-WR-TIMEZONE:Europe/Berlin",
       "BEGIN:VEVENT",
       "UID:19970901T130000Z-123403@example.com",
@@ -20,7 +20,7 @@ describe("Tests if unknown content is preserved through schema parsing", () => {
       "ORGANIZER;LANGUAGE=de:mailto:jane@example.com",
       "ATTENDEE;CN=Room A;X-NUM-GUESTS=0:mailto:room-a@example.com",
       "RECURRENCE-ID;X-A=1:19971102T100000Z",
-      "CONFERENCE;VALUE=URI:https://example.com/a",
+      "STRUCTURED-DATA;VALUE=URI:https://example.com/a",
       "BEGIN:X-FOO",
       "X-BAR:baz",
       "END:X-FOO",
@@ -39,7 +39,7 @@ describe("Tests if unknown content is preserved through schema parsing", () => {
       const calendar = schemaPackage.parseIcsCalendar(calendarString);
       const event = calendar.events[0];
 
-      expect(calendar.iana).toEqual({ COLOR: [{ value: "turquoise" }] });
+      expect(calendar.iana).toEqual({ BUSYTYPE: [{ value: "BUSY" }] });
       expect(calendar.nonStandard).toEqual({
         wrTimezone: [{ name: "X-WR-TIMEZONE", value: "Europe/Berlin" }],
       });
@@ -48,7 +48,7 @@ describe("Tests if unknown content is preserved through schema parsing", () => {
       expect(event.attendees[0].nonStandard).toEqual({ "X-NUM-GUESTS": "0" });
       expect(event.recurrenceId.nonStandard).toEqual({ "X-A": "1" });
       expect(event.iana).toEqual({
-        CONFERENCE: [{ value: "https://example.com/a", options: { VALUE: "URI" } }],
+        "STRUCTURED-DATA": [{ value: "https://example.com/a", options: { VALUE: "URI" } }],
       });
       expect(event.unknownComponents).toEqual([
         {

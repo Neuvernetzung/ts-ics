@@ -1,3 +1,5 @@
+import type { IcsImage } from "../values/image";
+import type { IcsConference } from "../values/conference";
 import type { IcsRelatedTo } from "../values/relatedTo";
 import type { IcsRequestStatus } from "../values/requestStatus";
 import type { IcsCategories } from "../values/categories";
@@ -51,6 +53,12 @@ export type IcsJournal<
   relatedTo?: IcsRelatedTo[];
   /** Every REQUEST-STATUS, with LANGUAGE (RFC 5545 §3.8.8.3). */
   requestStatuses?: IcsRequestStatus[];
+  /** COLOR: a CSS3 color name to show the component with (RFC 7986 §5.9). */
+  color?: IcsProperty<string>;
+  /** Every IMAGE, with FMTTYPE, ALTREP and DISPLAY (RFC 7986 §5.10). */
+  images?: IcsImage[];
+  /** Every CONFERENCE, with FEATURE, LABEL and LANGUAGE (RFC 7986 §5.11). */
+  conferences?: IcsConference[];
   descriptions?: IcsText[];
   geo?: IcsProperty<string>;
   exceptionDates?: IcsExceptionDates;

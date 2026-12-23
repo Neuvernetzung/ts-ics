@@ -74,7 +74,7 @@ describe("X- properties", () => {
 			]),
 		);
 
-		expect(calendar.name?.value).toBe("Name");
+		expect(calendar.names).toEqual([{ value: "Name" }]);
 		expect(calendar.nonStandard).toBeUndefined();
 	});
 });
@@ -84,21 +84,21 @@ describe("IANA properties", () => {
 		const event = convertIcsEvent(
 			undefined,
 			eventLines([
-				"CONFERENCE;VALUE=URI;FEATURE=VIDEO:https://example.com/a",
-				"CONFERENCE;VALUE=URI:https://example.com/b",
-				"COLOR:turquoise",
+				"STRUCTURED-DATA;VALUE=URI;FMTTYPE=application/ld+json:https://example.com/a",
+				"STRUCTURED-DATA;VALUE=URI:https://example.com/b",
+				"BUSYTYPE:BUSY",
 			]),
 		);
 
 		expect(event.iana).toEqual({
-			CONFERENCE: [
+			"STRUCTURED-DATA": [
 				{
 					value: "https://example.com/a",
-					options: { VALUE: "URI", FEATURE: "VIDEO" },
+					options: { VALUE: "URI", FMTTYPE: "application/ld+json" },
 				},
 				{ value: "https://example.com/b", options: { VALUE: "URI" } },
 			],
-			COLOR: [{ value: "turquoise" }],
+			BUSYTYPE: [{ value: "BUSY" }],
 		});
 	});
 
@@ -109,12 +109,12 @@ describe("IANA properties", () => {
 				"BEGIN:VCALENDAR",
 				"VERSION:2.0",
 				"PRODID:test",
-				"COLOR:turquoise",
+				"BUSYTYPE:BUSY",
 				"END:VCALENDAR",
 			]),
 		);
 
-		expect(calendar.iana).toEqual({ COLOR: [{ value: "turquoise" }] });
+		expect(calendar.iana).toEqual({ BUSYTYPE: [{ value: "BUSY" }] });
 	});
 });
 

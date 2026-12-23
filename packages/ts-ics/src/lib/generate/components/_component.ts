@@ -136,28 +136,7 @@ export const _generateIcsComponent = <
     icsString += generateIcsLine(icsKey, String(value));
   });
 
-  if (childComponents && childComponentKeys && childComponentKeys.length > 0) {
-    childComponentKeys.forEach((childComponentKey) => {
-      const childrenData = data[childComponentKey as keyof TData];
-
-      if (
-        !childrenData ||
-        !Array.isArray(childrenData) ||
-        childrenData.length === 0
-      )
-        return;
-
-      childrenData.forEach((childData) => {
-        const childComponentGenerateFunction =
-          childComponents[childComponentKey];
-
-        if (!childComponentGenerateFunction) return;
-
-        icsString += childComponentGenerateFunction(childData);
-      });
-    });
-  }
-
+  // Every property comes before the sub-components (RFC 5545 §3.4, §3.6).
   if (generateArrayValues && arrayValueKeys && arrayValueKeys.length > 0) {
     arrayValueKeys.forEach((arrayValueKey) => {
       const generateArrayValue = generateArrayValues[arrayValueKey];
@@ -189,7 +168,33 @@ export const _generateIcsComponent = <
     );
   }
 
-  icsString += generateIcsUnknownComponentValues(data);
+  icsString += generateIcsUnknownComponentValues({ iana: data.iana });
+
+  if (childComponents && childComponentKeys && childComponentKeys.length > 0) {
+    childComponentKeys.forEach((childComponentKey) => {
+      const childrenData = data[childComponentKey as keyof TData];
+
+      if (
+        !childrenData ||
+        !Array.isArray(childrenData) ||
+        childrenData.length === 0
+      )
+        return;
+
+      childrenData.forEach((childData) => {
+        const childComponentGenerateFunction =
+          childComponents[childComponentKey];
+
+        if (!childComponentGenerateFunction) return;
+
+        icsString += childComponentGenerateFunction(childData);
+      });
+    });
+  }
+
+  icsString += generateIcsUnknownComponentValues({
+    unknownComponents: data.unknownComponents,
+  });
 
   icsString += getIcsEndLine(options.icsComponent);
 

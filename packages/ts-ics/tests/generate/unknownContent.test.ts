@@ -38,8 +38,8 @@ it("Generates IANA properties and unknown components", () => {
 	const ics = generateIcsEvent({
 		...baseEvent,
 		iana: {
-			CONFERENCE: [
-				{ value: "https://example.com/a", options: { VALUE: "URI", FEATURE: "VIDEO" } },
+			"STRUCTURED-DATA": [
+				{ value: "https://example.com/a", options: { VALUE: "URI", FMTTYPE: "application/ld+json" } },
 			],
 		},
 		unknownComponents: [
@@ -52,7 +52,7 @@ it("Generates IANA properties and unknown components", () => {
 	});
 
 	expect(ics).toContain(
-		"CONFERENCE;VALUE=URI;FEATURE=VIDEO:https://example.com/a\r\n",
+		"STRUCTURED-DATA;VALUE=URI;FMTTYPE=application/ld+json:https://example.com/a\r\n",
 	);
 	expect(ics).toContain(
 		"BEGIN:X-FOO\r\nX-BAR;X-P=1:baz\r\nBEGIN:X-INNER\r\nEND:X-INNER\r\nEND:X-FOO\r\nEND:VEVENT\r\n",

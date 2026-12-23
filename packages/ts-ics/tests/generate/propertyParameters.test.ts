@@ -81,7 +81,7 @@ describe("Other parameters on single values", () => {
 			version: { value: "2.0", nonStandard: { "X-V": "1" } },
 			prodId: { value: "-//Test//EN" },
 			method: { value: "PUBLISH", nonStandard: { "X-M": "1" } },
-			name: { value: "Kalender", iana: { LANGUAGE: "de" } },
+			names: [{ value: "Kalender", language: "de", nonStandard: { "X-N": "1" } }],
 			timezones: [
 				{
 					id: { value: "Custom/Zone", nonStandard: { "X-T": "1" } },
@@ -111,7 +111,8 @@ describe("Other parameters on single values", () => {
 		expect(generated).toContain("VERSION;X-V=1:2.0\r\n");
 		expect(generated).toContain("PRODID:-//Test//EN\r\n");
 		expect(generated).toContain("METHOD;X-M=1:PUBLISH\r\n");
-		expect(generated).toContain("X-WR-CALNAME;LANGUAGE=de:Kalender\r\n");
+		expect(generated).toContain("NAME;LANGUAGE=de;X-N=1:Kalender\r\n");
+		expect(generated).toContain("X-WR-CALNAME:Kalender\r\n");
 		expect(generated).toContain("TZID;X-T=1:Custom/Zone\r\n");
 		expect(generated).toContain(
 			"LAST-MODIFIED;X-L=1:20240101T120000Z\r\n",

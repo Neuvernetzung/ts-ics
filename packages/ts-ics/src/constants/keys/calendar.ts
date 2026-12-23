@@ -12,10 +12,22 @@ export const VCALENDAR_TO_KEYS = {
   calendarScale: "CALSCALE",
   prodId: "PRODID",
   version: "VERSION",
-  name: "X-WR-CALNAME",
+  names: "NAME",
+  descriptions: "DESCRIPTION",
+  uid: "UID",
+  lastModified: "LAST-MODIFIED",
+  url: "URL",
+  categories: "CATEGORIES",
+  refreshInterval: "REFRESH-INTERVAL",
+  source: "SOURCE",
+  color: "COLOR",
+  images: "IMAGE",
 } as const satisfies Record<IcsCalendarObjectKey, string>;
 
 export const VCALENDAR_TO_OBJECT_KEYS = invertKeys(VCALENDAR_TO_KEYS);
+
+/** Read into `names` when a calendar has no NAME, and written next to NAME for clients without RFC 7986 support. */
+export const VCALENDAR_NAME_FALLBACK_KEY = "X-WR-CALNAME";
 
 export type IcsCalendarKey = keyof typeof VCALENDAR_TO_OBJECT_KEYS;
 export type IcsCalendarKeys = IcsCalendarKey[];

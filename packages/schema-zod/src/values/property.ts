@@ -1,10 +1,14 @@
-import type {
-	IcsCategories,
-	IcsRelatedTo,
-	IcsRequestStatus,
-	IcsResources,
-	IcsText,
-	IcsTimezoneName,
+import {
+	conferenceFeatures,
+	imageDisplayTypes,
+	type IcsConference,
+	type IcsImage,
+	type IcsCategories,
+	type IcsRelatedTo,
+	type IcsRequestStatus,
+	type IcsResources,
+	type IcsText,
+	type IcsTimezoneName,
 } from "ts-ics";
 import * as z from "zod";
 import { zIcsOtherParametersShape } from "./unknown";
@@ -61,3 +65,36 @@ export const zIcsRequestStatus: z.ZodType<IcsRequestStatus, IcsRequestStatus> =
 		language: z.string().optional(),
 		...zIcsOtherParametersShape,
 	});
+
+/** One IMAGE line with FMTTYPE, ALTREP and DISPLAY (RFC 7986 §5.10). */
+export const zIcsImage: z.ZodType<IcsImage, IcsImage> = z.union([
+	z.object({
+		type: z.literal("uri"),
+		url: z.url(),
+		binary: z.never().optional(),
+		formatType: z.string().optional(),
+		altRep: z.string().optional(),
+		display: z.array(z.union([z.enum(imageDisplayTypes), z.string()])).optional(),
+		...zIcsOtherParametersShape,
+	}),
+	z.object({
+		type: z.literal("binary"),
+		url: z.never().optional(),
+		binary: z.string(),
+		formatType: z.string().optional(),
+		altRep: z.string().optional(),
+		display: z.array(z.union([z.enum(imageDisplayTypes), z.string()])).optional(),
+		...zIcsOtherParametersShape,
+	}),
+]);
+
+/** One CONFERENCE line with FEATURE, LABEL and LANGUAGE (RFC 7986 §5.11). */
+export const zIcsConference: z.ZodType<IcsConference, IcsConference> = z.object({
+	value: z.url(),
+	features: z
+		.array(z.union([z.enum(conferenceFeatures), z.string()]))
+		.optional(),
+	label: z.string().optional(),
+	language: z.string().optional(),
+	...zIcsOtherParametersShape,
+});

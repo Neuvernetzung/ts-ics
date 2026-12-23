@@ -1,3 +1,5 @@
+import { convertIcsImage } from "../values/image";
+import { convertIcsConference } from "../values/conference";
 import { convertIcsRelatedTo } from "../values/relatedTo";
 import { convertIcsRequestStatus } from "../values/requestStatus";
 import { VJOURNAL_OBJECT_KEY } from "@/constants";
@@ -76,6 +78,9 @@ export const convertIcsJournal = <T extends NonStandardValuesGeneric>(
       contacts: ({ line }) => convertIcsText(undefined, line),
       relatedTo: ({ line }) => convertIcsRelatedTo(line),
       requestStatuses: ({ line }) => convertIcsRequestStatus(line),
+      // IMAGE and CONFERENCE may occur more than once (RFC 7986 §5.10, §5.11).
+      images: ({ line }) => convertIcsImage(line),
+      conferences: ({ line }) => convertIcsConference(line),
       // ATTACH may appear more than once (RFC 5545 §3.8.1.1).
       attachments: ({ line }) => convertIcsAttachment(undefined, line),
       // CATEGORIES may appear more than once; every line is kept with its own LANGUAGE (RFC 5545 §3.8.1.2)
