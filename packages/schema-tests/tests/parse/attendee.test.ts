@@ -22,7 +22,7 @@ describe("Tests if attendee CUTYPE is preserved through schema parsing", () => {
 
       expect(attendee.cutype).toEqual("ROOM");
       expect(attendee.name).toEqual("Room A");
-      expect(attendee.email).toEqual("room-a@example.com");
+      expect(attendee.uri).toEqual("MAILTO:room-a@example.com");
     });
   });
 });
@@ -46,9 +46,47 @@ describe("Tests if multi-valued attendee parameters are preserved through schema
       const event = schemaPackage.parseIcsEvent(eventString);
       const attendee = event.attendees[0];
 
-      expect(attendee.member).toEqual(["a@example.com", "b@example.com"]);
-      expect(attendee.delegatedFrom).toEqual(["c@example.com"]);
-      expect(attendee.delegatedTo).toEqual(["d@example.com"]);
+      expect(attendee.member).toEqual(["mailto:a@example.com", "mailto:b@example.com"]);
+      expect(attendee.delegatedFrom).toEqual(["mailto:c@example.com"]);
+      expect(attendee.delegatedTo).toEqual(["mailto:d@example.com"]);
+    });
+  });
+});
+
+describe("Tests if CAL-ADDRESS URIs of any scheme are accepted - #292", () => {
+  schemaPackageNames.forEach((name) => {
+    const eventString = (attendee: string) =>
+      icsTestData([
+        "BEGIN:VEVENT",
+        "UID:19970901T130000Z-123403@example.com",
+        "DTSTAMP:19970901T130000Z",
+        "DTSTART;VALUE=DATE:19971102",
+        "SUMMARY:Meeting",
+        "DURATION:P1D",
+        "ORGANIZER;SENT-BY=\"tel:+1-555-0100\":urn:uuid:123",
+        attendee,
+        "END:VEVENT",
+      ]);
+
+    it(`${name}: keeps non-mailto URIs`, async () => {
+      const schemaPackage = await import(name);
+
+      const event = schemaPackage.parseIcsEvent(
+        eventString('ATTENDEE;MEMBER="http://example.com/group":urn:uuid:456')
+      );
+
+      expect(event.organizer.uri).toEqual("urn:uuid:123");
+      expect(event.organizer.sentBy).toEqual("tel:+1-555-0100");
+      expect(event.attendees[0].uri).toEqual("urn:uuid:456");
+      expect(event.attendees[0].member).toEqual(["http://example.com/group"]);
+    });
+
+    it(`${name}: rejects a CAL-ADDRESS without a scheme`, async () => {
+      const schemaPackage = await import(name);
+
+      expect(() =>
+        schemaPackage.parseIcsEvent(eventString("ATTENDEE:jane@example.com"))
+      ).toThrow();
     });
   });
 });

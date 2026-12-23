@@ -115,10 +115,10 @@ describe("Attendee with multi-valued parameters", () => {
 	it("parses MEMBER, DELEGATED-FROM and DELEGATED-TO as arrays", () => {
 		const attendee = convertIcsAttendee(undefined, getLine(input).line);
 
-		expect(attendee.member).toEqual(["a@x.de", "b@x.de"]);
-		expect(attendee.delegatedFrom).toEqual(["c@x.de"]);
-		expect(attendee.delegatedTo).toEqual(["d@x.de", "e@x.de"]);
-		expect(attendee.email).toBe("f@x.de");
+		expect(attendee.member).toEqual(["mailto:a@x.de", "mailto:b@x.de"]);
+		expect(attendee.delegatedFrom).toEqual(["mailto:c@x.de"]);
+		expect(attendee.delegatedTo).toEqual(["mailto:d@x.de", "mailto:e@x.de"]);
+		expect(attendee.uri).toBe("mailto:f@x.de");
 	});
 
 	it("generates every value quoted on its own and round-trips", () => {
@@ -130,9 +130,9 @@ describe("Attendee with multi-valued parameters", () => {
 		);
 
 		expect(generated).toContain(
-			'MEMBER="MAILTO:a@x.de","MAILTO:b@x.de"',
+			'MEMBER="mailto:a@x.de","mailto:b@x.de"',
 		);
-		expect(generated).toContain('DELEGATED-TO="MAILTO:d@x.de","MAILTO:e@x.de"');
+		expect(generated).toContain('DELEGATED-TO="mailto:d@x.de","mailto:e@x.de"');
 
 		const reparsed = convertIcsAttendee(
 			undefined,

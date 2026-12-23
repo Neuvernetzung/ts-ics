@@ -19,3 +19,4 @@ export * from "./unknown";
 export * from "./property";
 export * from "./geo";
 export * from "./priority";
+export * from "./calAddress";

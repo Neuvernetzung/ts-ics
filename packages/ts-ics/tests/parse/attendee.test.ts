@@ -21,10 +21,10 @@ it("Test Ics IcsAttendee Parse", async () => {
 
   expect(parsed).toEqual({
     role: "REQ-PARTICIPANT",
-    delegatedFrom: ["bob@example.com"],
+    delegatedFrom: ["mailto:bob@example.com"],
     partstat: "ACCEPTED",
     name: "Jane Doe",
-    email: "jdoe@example.com",
+    uri: "mailto:jdoe@example.com",
   });
 });
 
@@ -38,7 +38,7 @@ it("Parse CUTYPE param", () => {
 
   expect(attendee.cutype).toEqual("ROOM");
   expect(attendee.name).toEqual("Room A");
-  expect(attendee.email).toEqual("room-a@example.com");
+  expect(attendee.uri).toEqual("MAILTO:room-a@example.com");
 });
 
 describe("Parse RSPV Param - #194", () => {

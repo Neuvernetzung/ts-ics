@@ -98,12 +98,12 @@ it("Generates other parameters of values", () => {
 			...baseEvent,
 			start: { date, nonStandard: { "X-SRC": "a" } },
 			organizer: {
-				email: "jane@example.com",
+				uri: "mailto:jane@example.com",
 				iana: { "SCHEDULE-AGENT": "CLIENT" },
 			},
 			attendees: [
 				{
-					email: "john@example.com",
+					uri: "mailto:john@example.com",
 					nonStandard: { "X-NUM-GUESTS": "0" },
 					iana: { EMAIL: "john@example.com" },
 				},
@@ -117,9 +117,9 @@ it("Generates other parameters of values", () => {
 	);
 
 	expect(ics).toContain("DTSTART;X-SRC=a:20250101T100000Z");
-	expect(ics).toContain("ORGANIZER;SCHEDULE-AGENT=CLIENT:MAILTO:jane@example.com");
+	expect(ics).toContain("ORGANIZER;SCHEDULE-AGENT=CLIENT:mailto:jane@example.com");
 	expect(ics).toContain(
-		"ATTENDEE;EMAIL=john@example.com;X-NUM-GUESTS=0:MAILTO:john@example.com",
+		"ATTENDEE;EMAIL=john@example.com;X-NUM-GUESTS=0:mailto:john@example.com",
 	);
 	expect(ics).toContain(
 		"RECURRENCE-ID;RANGE=THISANDFUTURE;X-A=1:20250101T100000Z",
