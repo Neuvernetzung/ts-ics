@@ -34,6 +34,7 @@ it("Keeps X-__PROTO__ as an own key without changing the prototype", () => {
 
 	expect(Object.getPrototypeOf(nonStandard)).toBeNull();
 	expect(Object.keys(nonStandard)).toEqual(["__proto__"]);
+	// biome-ignore lint/suspicious/noProto: reads the own "__proto__" key the parser must create
 	expect(nonStandard.__proto__).toEqual([{ name: "X-__PROTO__", value: "pwn" }]);
 	expect(({} as Record<string, unknown>).pwn).toBeUndefined();
 });

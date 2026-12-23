@@ -8,7 +8,9 @@ it("Test Ics Weekday Number Parse", async () => {
   expect(() =>
     weekdayNumber
       .split(COMMA)
-      .forEach((w) => convertIcsWeekDayNumber(undefined, { value: w }))
+      .forEach((w) => {
+        convertIcsWeekDayNumber(undefined, { value: w });
+      })
   ).not.toThrow();
 });
 

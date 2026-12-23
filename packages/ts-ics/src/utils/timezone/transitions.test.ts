@@ -102,7 +102,9 @@ it("matches the uncached lookup across transitions, gaps and the range before th
 	expect(
 		getTimezonePropAt(timezone, new Date(Date.UTC(1949, 0))),
 	).toBeUndefined();
-});
+	// Compares a few thousand dates against the uncached lookup, which takes seconds when the
+	// other test files run in parallel.
+}, 30_000);
 
 it("returns the same prop as the uncached lookup", () => {
 	const timezone = parseTimezone();

@@ -16,9 +16,9 @@ import { zIcsRecurrenceRule } from "../values/recurrenceRule";
 import { zIcsJournalStatusType } from "../values/status";
 
 export const zIcsJournal: z.ZodType<
-	// biome-ignore lint/suspicious/noExplicitAny: <explanation>
+	// biome-ignore lint/suspicious/noExplicitAny: the schema accepts any non-standard values
 	IcsJournal<any>,
-	// biome-ignore lint/suspicious/noExplicitAny: <explanation>
+	// biome-ignore lint/suspicious/noExplicitAny: the schema accepts any non-standard values
 	IcsJournal<any>
 > = z.object({
 	summary: z.string().optional(),

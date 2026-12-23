@@ -1,5 +1,5 @@
 import { generateIcsAttendee, generateIcsOrganizer } from "@/lib";
-import { IcsAttendee } from "@/types";
+import type { IcsAttendee } from "@/types";
 
 it("Dont generate attendee role twice - #194", () => {
   const attendee: IcsAttendee = {

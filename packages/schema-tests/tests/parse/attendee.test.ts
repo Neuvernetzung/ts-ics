@@ -1,5 +1,5 @@
 import { schemaPackageNames } from "../../src/schemas";
-import { icsTestData } from "ts-ics/tests/utils";
+import { icsTestData } from "../../../ts-ics/tests/utils";
 
 describe("Tests if attendee CUTYPE is preserved through schema parsing", () => {
   schemaPackageNames.forEach((name) => {

@@ -2,7 +2,7 @@ import { compareDesc } from "date-fns";
 
 import { generateIcsTimeStamp, convertIcsTimeStamp } from "@/lib";
 import { getLine } from "@/lib/parse/utils/line";
-import { IcsDateObject } from "@/types";
+import type { IcsDateObject } from "@/types";
 
 import { fictiveTimezone } from "./fixtures/timezones";
 import { CRLF_BREAK } from "@/constants";
@@ -27,7 +27,7 @@ it("Test Ics Timestamp Generate - IcsTimezone", async () => {
   )[0]?.offsetTo;
 
   const dateObject: IcsDateObject = {
-    date: new Date("2025-04-10T08:30:00" + offset),
+    date: new Date(`2025-04-10T08:30:00${offset}`),
     type: "DATE-TIME",
     local: {
       date: new Date("2025-04-10T08:30:00Z"),

@@ -11,9 +11,9 @@ import { zIcsDateObject } from "../values/date";
 import { zIcsRecurrenceRule } from "../values/recurrenceRule";
 
 export const zIcsTimezoneProp: z.ZodType<
-	// biome-ignore lint/suspicious/noExplicitAny: <explanation>
+	// biome-ignore lint/suspicious/noExplicitAny: the schema accepts any non-standard values
 	IcsTimezoneProp<any>,
-	// biome-ignore lint/suspicious/noExplicitAny: <explanation>
+	// biome-ignore lint/suspicious/noExplicitAny: the schema accepts any non-standard values
 	IcsTimezoneProp<any>
 > = z.object({
 	type: z.enum(TIMEZONE_PROP_COMPONENTS),

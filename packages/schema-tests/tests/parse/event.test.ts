@@ -1,5 +1,5 @@
 import { schemaPackageNames } from "../../src/schemas";
-import { icsTestData } from "ts-ics/tests/utils";
+import { icsTestData } from "../../../ts-ics/tests/utils";
 import { VEVENT_OBJECT_KEYS } from "ts-ics";
 
 describe("Tests if all values from IcsEvent are parsed from schema package", () => {

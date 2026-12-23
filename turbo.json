@@ -1,17 +1,20 @@
 {
-  "$schema": "https://turbo.build/schema.json",
+  "$schema": "https://turborepo.com/schema.json",
   "tasks": {
     "dev": {
       "cache": false,
       "persistent": true
     },
     "build": {
-      "cache": false,
+      "dependsOn": ["^build"],
+      "inputs": ["src/**", "package.json", "rslib.config.ts", "tsconfig*.json"],
+      "outputs": ["dist/**"]
+    },
+    "type-check": {
       "dependsOn": ["^build"]
     },
-    "type-check": {},
-    "lint": {},
-    "test": {},
-    "start": {}
+    "test": {
+      "dependsOn": ["^build"]
+    }
   }
 }

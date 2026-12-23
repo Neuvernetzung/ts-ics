@@ -1,5 +1,5 @@
 import { generateIcsTimezone } from "@/lib";
-import { IcsTimezone } from "@/types";
+import type { IcsTimezone } from "@/types";
 
 it("Generate non standard value", () => {
   const timezone: IcsTimezone = {

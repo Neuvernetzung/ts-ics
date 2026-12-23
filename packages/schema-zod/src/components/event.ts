@@ -59,9 +59,9 @@ export const zIcsEventBase: z.ZodType<IcsEventBase, IcsEventBase> = z.object({
 });
 
 export const zIcsEvent: z.ZodType<
-  // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+  // biome-ignore lint/suspicious/noExplicitAny: the schema accepts any non-standard values
   IcsEvent<any>,
-  // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+  // biome-ignore lint/suspicious/noExplicitAny: the schema accepts any non-standard values
   IcsEvent<any>
 > = z.intersection(zIcsEventBase, zIcsDurationOrEnd);
 
