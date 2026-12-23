@@ -12,7 +12,6 @@ import {
 } from "ts-ics";
 import * as z from "zod";
 import { zIcsUnknownComponentValuesShape } from "../values/unknown";
-import { zIcsDateObject } from "../values/date";
 import { zIcsRecurrenceRule } from "../values/recurrenceRule";
 
 export const zIcsTimezoneProp: z.ZodType<
@@ -27,7 +26,7 @@ export const zIcsTimezoneProp: z.ZodType<
 	offsetFrom: zIcsProperty(z.string()),
 	recurrenceRule: zIcsRecurrenceRule.optional(),
 	comments: z.array(zIcsText).optional(),
-	recurrenceDate: zIcsDateObject.optional(),
+	recurrenceDates: z.array(zIcsProperty(z.date())).optional(),
 	names: z.array(zIcsTimezoneName).optional(),
 	nonStandard: z.record(z.string(), z.any()).optional(),
 	...zIcsUnknownComponentValuesShape,

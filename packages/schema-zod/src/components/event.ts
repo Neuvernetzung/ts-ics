@@ -12,6 +12,7 @@ import { zIcsAttachment } from "../values/attachment";
 import { zIcsUnknownComponentValuesShape } from "../values/unknown";
 import { zIcsDateObject } from "../values/date";
 import { zIcsExceptionDates } from "../values/exceptionDate";
+import { zIcsRecurrenceDates } from "../values/recurrenceDate";
 import { zIcsAttendee } from "../values/attendee";
 import { zIcsDurationProperty } from "../values/duration";
 import { zIcsRecurrenceRule } from "../values/recurrenceRule";
@@ -41,6 +42,7 @@ export const zIcsEventBase: z.ZodType<IcsEventBase, IcsEventBase> = z.object({
   description: zIcsText.optional(),
   categories: z.array(zIcsCategories).optional(),
   exceptionDates: zIcsExceptionDates.optional(),
+  recurrenceDates: zIcsRecurrenceDates.optional(),
   recurrenceRule: zIcsRecurrenceRule.optional(),
   alarms: z.array(zIcsAlarm).optional(),
   timeTransparent: zIcsProperty(zIcsTimeTransparentType).optional(),

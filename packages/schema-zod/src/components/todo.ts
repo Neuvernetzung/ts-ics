@@ -15,6 +15,7 @@ import { zIcsClassType } from "../values/class";
 import { zIcsDateObject } from "../values/date";
 import { zIcsDurationProperty } from "../values/duration";
 import { zIcsExceptionDates } from "../values/exceptionDate";
+import { zIcsRecurrenceDates } from "../values/recurrenceDate";
 import { zIcsOrganizer } from "../values/organizer";
 import { zIcsRecurrenceId } from "../values/recurrenceId";
 import { zIcsRecurrenceRule } from "../values/recurrenceRule";
@@ -45,6 +46,7 @@ export const zIcsTodoBase: z.ZodType<IcsTodoBase, IcsTodoBase> = z.object({
 	description: zIcsText.optional(),
 	categories: z.array(zIcsCategories).optional(),
 	exceptionDates: zIcsExceptionDates.optional(),
+	recurrenceDates: zIcsRecurrenceDates.optional(),
 	recurrenceRule: zIcsRecurrenceRule.optional(),
 	alarms: z.array(zIcsAlarm).optional(),
 	url: zIcsProperty(z.url()).optional(),

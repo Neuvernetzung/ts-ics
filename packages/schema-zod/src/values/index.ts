@@ -1,5 +1,6 @@
 export * from "./date";
 export * from "./exceptionDate";
+export * from "./recurrenceDate";
 export * from "./trigger";
 export * from "./attendee";
 export * from "./attendee";

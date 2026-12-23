@@ -16,3 +16,4 @@ export * from "./text";
 export * from "./property";
 export * from "./categories";
 export * from "./timezoneName";
+export * from "./recurrenceDate";

@@ -13,6 +13,7 @@ export const VTODO_TO_KEYS = {
   lastModified: "LAST-MODIFIED",
   location: "LOCATION",
   exceptionDates: "EXDATE",
+  recurrenceDates: "RDATE",
   recurrenceRule: "RRULE",
   stamp: "DTSTAMP",
   start: "DTSTART",
