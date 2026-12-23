@@ -1,3 +1,4 @@
+import type { IcsCategories } from "../values/categories";
 import type { IcsProperty } from "../values/property";
 import type { IcsText } from "../values/text";
 import type { IcsAttachment } from "../values/attachment";
@@ -38,7 +39,7 @@ export type IcsEventBase<
   start: IcsDateObject;
   location?: IcsText;
   description?: IcsText;
-  categories?: string[];
+  categories?: IcsCategories[];
   exceptionDates?: IcsExceptionDates;
   recurrenceRule?: IcsRecurrenceRule;
   alarms?: IcsAlarm<TNonStandardValues>[];

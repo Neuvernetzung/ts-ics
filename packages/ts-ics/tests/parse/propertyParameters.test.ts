@@ -286,7 +286,7 @@ describe("Other parameters on single values", () => {
 			value: "+0100",
 			nonStandard: { "X-T": "1" },
 		});
-		expect(timezone.props[0].name).toBe("CET");
+		expect(timezone.props[0].names).toEqual([{ value: "CET" }]);
 		expect(timezone.props[0].comments?.[0]).toEqual({
 			value: "Winterzeit",
 			language: "de",

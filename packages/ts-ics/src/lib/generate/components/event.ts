@@ -61,7 +61,6 @@ export const generateIcsEvent = <T extends NonStandardValuesGeneric>(
           onUnknownTimezone: options?.onUnknownTimezone,
           forceUtc: true,
         }),
-      categories: ({ icsKey, value }) => generateIcsCategories(icsKey, value),
       description: ({ icsKey, value }) => generateIcsText(icsKey, value),
       location: ({ icsKey, value }) => generateIcsText(icsKey, value),
       summary: ({ icsKey, value }) => generateIcsText(icsKey, value),
@@ -77,6 +76,8 @@ export const generateIcsEvent = <T extends NonStandardValuesGeneric>(
         }),
     },
     generateArrayValues: {
+      // One line per entry, each with its own LANGUAGE (RFC 5545 §3.8.1.2).
+      categories: ({ icsKey, value }) => generateIcsCategories(icsKey, value),
       comments: ({ icsKey, value }) => generateIcsText(icsKey, value),
       attachments: ({ value }) => generateIcsAttachment(value),
       attendees: ({ value }) => generateIcsAttendee(value, "ATTENDEE"),

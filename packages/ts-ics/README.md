@@ -203,6 +203,23 @@ const event: IcsEvent = {
 
 `recurrenceRule` and `duration` stay objects and carry `nonStandard` and `iana` directly.
 
+`CATEGORIES` and `TZNAME` may occur several times too, so they are arrays with one entry per line, each with its own `LANGUAGE` (RFC 5545 §3.2.10):
+
+- `categories` (event, todo, journal): `IcsCategories[]`, one `CATEGORIES` line each: `{ value: string[], language? }` (RFC 5545 §3.8.1.2).
+- `names` (timezone `STANDARD`/`DAYLIGHT`): `IcsTimezoneName[]`, one `TZNAME` each: `{ value, language? }` (RFC 5545 §3.8.3.2).
+
+```ts
+const event: IcsEvent = {
+  // ...
+  categories: [
+    { value: ["MEETING", "WORK"], language: "en" },
+    { value: ["BESPRECHUNG"], language: "de" },
+  ],
+};
+// CATEGORIES;LANGUAGE=en:MEETING,WORK
+// CATEGORIES;LANGUAGE=de:BESPRECHUNG
+```
+
 ### unknown properties, components and parameters
 
 Content without a typed field is kept, so a parsed calendar is generated again without losing anything (RFC 5545 §3.6, §3.8.8):

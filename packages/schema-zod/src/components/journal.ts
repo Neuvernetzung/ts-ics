@@ -1,4 +1,4 @@
-import { zIcsProperty, zIcsText } from "../values/property";
+import { zIcsProperty, zIcsCategories, zIcsText } from "../values/property";
 import {
 	convertIcsJournal,
 	type NonStandardValuesGeneric,
@@ -32,7 +32,7 @@ export const zIcsJournal: z.ZodType<
 	stamp: zIcsDateObject,
 	location: zIcsText.optional(),
 	descriptions: z.array(zIcsText).optional(),
-	categories: z.array(z.string()).optional(),
+	categories: z.array(zIcsCategories).optional(),
 	exceptionDates: zIcsExceptionDates.optional(),
 	recurrenceRule: zIcsRecurrenceRule.optional(),
 	url: zIcsProperty(z.url()).optional(),

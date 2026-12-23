@@ -1,5 +1,6 @@
 import type { IcsProperty } from "../values/property";
 import type { IcsText } from "../values/text";
+import type { IcsTimezoneName } from "../values/timezoneName";
 import type { IcsUnknownComponentValues } from "../unknown";
 import {
   VTIMEZONE_DAYLIGHT_OBJECT_KEY,
@@ -39,7 +40,8 @@ export type IcsTimezoneProp<
   recurrenceRule?: IcsRecurrenceRule;
   comments?: IcsText[];
   recurrenceDate?: IcsDateObject;
-  name?: string;
+  /** TZNAME: may occur several times, e.g. once per language (RFC 5545 §3.8.3.2). */
+  names?: IcsTimezoneName[];
   nonStandard?: TNonStandardValues;
   iana?: IcsUnknownComponentValues["iana"];
   unknownComponents?: IcsUnknownComponentValues["unknownComponents"];

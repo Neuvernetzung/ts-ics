@@ -1,5 +1,18 @@
-import { generateIcsLine } from "../utils/addLine";
-import { escapeTextString } from "../utils/escapeText";
+import type { IcsCategories } from "@/types";
 
-export const generateIcsCategories = (icsKey: string, value: string[]) =>
-  generateIcsLine(icsKey, value.map(escapeTextString).join(","));
+import { escapeTextString } from "../utils/escapeText";
+import { generateIcsProperty } from "./property";
+
+/** Writes one CATEGORIES line with its `LANGUAGE` and other parameters (RFC 5545 §3.8.1.2). */
+export const generateIcsCategories = (
+  icsKey: string,
+  categories: IcsCategories
+) =>
+  generateIcsProperty(
+    icsKey,
+    categories,
+    categories.value.map(escapeTextString).join(","),
+    [
+      categories.language && { key: "LANGUAGE", value: categories.language },
+    ].filter((v) => !!v)
+  );

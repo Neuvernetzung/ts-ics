@@ -90,7 +90,7 @@ export const convertIcsTodo = <T extends NonStandardValuesGeneric>(
       comments: ({ line }) => convertIcsText(undefined, line),
       // ATTACH may appear more than once (RFC 5545 §3.8.1.1).
       attachments: ({ line }) => convertIcsAttachment(undefined, line),
-      // CATEGORIES may appear more than once; all lines are merged (RFC 5545 §3.8.1.2)
+      // CATEGORIES may appear more than once; every line is kept with its own LANGUAGE (RFC 5545 §3.8.1.2)
       categories: ({ line }) => convertIcsCategories(line),
       attendees: ({ line }) => convertIcsAttendee(undefined, line),
       exceptionDates: ({ line }) =>

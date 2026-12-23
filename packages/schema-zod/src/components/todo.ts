@@ -1,4 +1,4 @@
-import { zIcsProperty, zIcsText } from "../values/property";
+import { zIcsProperty, zIcsCategories, zIcsText } from "../values/property";
 import {
 	convertIcsTodo,
 	type NonStandardValuesGeneric,
@@ -43,7 +43,7 @@ export const zIcsTodoBase: z.ZodType<IcsTodoBase, IcsTodoBase> = z.object({
 	stamp: zIcsDateObject,
 	location: zIcsText.optional(),
 	description: zIcsText.optional(),
-	categories: z.array(z.string()).optional(),
+	categories: z.array(zIcsCategories).optional(),
 	exceptionDates: zIcsExceptionDates.optional(),
 	recurrenceRule: zIcsRecurrenceRule.optional(),
 	alarms: z.array(zIcsAlarm).optional(),
