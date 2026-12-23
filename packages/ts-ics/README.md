@@ -59,6 +59,16 @@ const calendarString = generateIcsCalendar<NonStandard>(calendar, {
 });
 ```
 
+`generate` may return an array to write one line per entry, e.g. for a property that occurs more than once:
+
+```ts
+generateIcsCalendar<{ tags: string[] }>(calendar, {
+  nonStandard: {
+    tags: { name: "X-TAG", generate: (tags) => tags.map((value) => ({ value })) },
+  },
+});
+```
+
 ## parse
 
 ### IcsCalendar
@@ -134,7 +144,7 @@ calendar.nonStandard?.wrTimezone;
 // [{ name: "X-WR-TIMEZONE", value: "Europe/Berlin", options: { "X-FOO": "bar" } }]
 ```
 
-With a `nonStandard` option the value is converted and validated instead (the last occurrence wins):
+With a `nonStandard` option the value is converted and validated instead. `convert` receives `{ line, lines }`: `line` is the last occurrence, `lines` every occurrence in input order. `schema` validates the value returned by `convert`:
 
 ```ts
 const calendarString = `...
@@ -145,11 +155,29 @@ const calendar = convertIcsCalendar(undefined, calendarString, {
   nonStandard: {
     isCustomer: {
       name: "X-IS-CUSTOMER",
-      convert: (line) => line.value,
+      convert: ({ line }) => line.value,
       schema: z.string(), // optionally provide any validator
     },
   },
 });
+```
+
+X- properties MAY occur more than once (RFC 5545 §3.6). Use `lines` to keep every occurrence:
+
+```ts
+// X-TAG:work
+// X-TAG:urgent
+const calendar = convertIcsCalendar(undefined, calendarString, {
+  nonStandard: {
+    tags: {
+      name: "X-TAG",
+      convert: ({ lines }) => lines.map((line) => line.value),
+      schema: z.array(z.string()),
+    },
+  },
+});
+
+calendar.nonStandard?.tags; // ["work", "urgent"]
 ```
 
 ### unknown properties, components and parameters

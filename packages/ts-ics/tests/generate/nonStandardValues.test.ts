@@ -81,3 +81,30 @@ it("Generate non standard values with options", () => {
     `${propertyName};age=${nonStandardValue.age}:${nonStandardValue.name}`
   );
 });
+
+it("Generates one line per entry if generate returns an array", () => {
+  const result = generateNonStandardValues(
+    { foo: [1, 2] },
+    {
+      foo: {
+        name: "X-FOO",
+        generate: (values) =>
+          values.map((value, index) => ({
+            value: value.toString(),
+            options: index === 1 ? { "X-BAR": "baz" } : undefined,
+          })),
+      },
+    }
+  );
+
+  expect(result).toBe("X-FOO:1\r\nX-FOO;X-BAR=baz:2\r\n");
+});
+
+it("Generates nothing if generate returns an empty array", () => {
+  const result = generateNonStandardValues(
+    { foo: [] as number[] },
+    { foo: { name: "X-FOO", generate: (values) => values.map((value) => ({ value: value.toString() })) } }
+  );
+
+  expect(result).toBe("");
+});

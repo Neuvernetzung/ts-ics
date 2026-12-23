@@ -215,7 +215,7 @@ describe("Parse non standard values", async () => {
 	const nonStandard = {
 		wtf: {
 			name: "X-WTF",
-			convert: (line) => line.value,
+			convert: ({ line }) => line.value,
 			schema: z.string(),
 		},
 	} satisfies ParseNonStandardValues<{ wtf: string }>;

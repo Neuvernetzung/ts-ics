@@ -2,6 +2,9 @@ import { readFileSync } from "node:fs";
 
 import { generateIcsCalendar } from "@/lib/generate/components/calendar";
 import { convertIcsCalendar } from "@/lib/parse/components/calendar";
+import { generateIcsEvent } from "@/lib/generate/components/event";
+import { convertIcsEvent } from "@/lib/parse/components/event";
+import type { Line } from "@/types";
 
 // Real-world calendars carry many X- and IANA properties and parameters (#285).
 // Everything must survive parse → generate → parse unchanged.
@@ -76,4 +79,37 @@ it("Round trips the X- content of an Apple calendar", () => {
 	expect(unfolded).toContain("X-APPLE-DEFAULT-ALARM:TRUE");
 	expect(unfolded).toContain("ACKNOWLEDGED:20241008T050000Z");
 	expect(unfolded).toContain("UID:32128BB8-0320-491F-A155-796740912369");
+});
+
+it("Round trips a repeated configured X- property (#322)", () => {
+	const event = [
+		"BEGIN:VEVENT",
+		"UID:19970901T130000Z-123401@example.com",
+		"DTSTAMP:19970901T130000Z",
+		"DTSTART:19970903T163000Z",
+		"DTEND:19970903T190000Z",
+		"X-FOO:a",
+		"X-FOO;X-BAR=baz:b",
+		"END:VEVENT",
+	].join("\r\n");
+
+	const parsed = convertIcsEvent(undefined, event, {
+		nonStandard: {
+			foo: {
+				name: "X-FOO",
+				convert: ({ lines }) => lines.map((line) => ({ value: line.value, options: line.options })),
+			},
+		},
+	});
+
+	expect(parsed.nonStandard?.foo).toEqual([
+		{ value: "a", options: undefined },
+		{ value: "b", options: { "X-BAR": "baz" } },
+	]);
+
+	const generated = generateIcsEvent(parsed, {
+		nonStandard: { foo: { name: "X-FOO", generate: (lines: Line[]) => lines } },
+	});
+
+	expect(generated).toContain("X-FOO:a\r\nX-FOO;X-BAR=baz:b\r\n");
 });
