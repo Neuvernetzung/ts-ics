@@ -161,7 +161,7 @@ it("Passes the last occurrence as line and every occurrence as lines to convert"
 		{ name: "X-FOO", value: "b" },
 	];
 
-	const convert = jest.fn(() => "converted");
+	const convert = vi.fn(() => "converted");
 
 	convertNonStandardValues(createBase(), properties, {
 		foo: { name: "X-FOO", convert },
