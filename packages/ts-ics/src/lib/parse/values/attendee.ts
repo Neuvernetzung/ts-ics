@@ -1,7 +1,4 @@
-import type {
-  ConvertAttendee,
-  IcsAttendeePartStatusType,
-} from "@/types/values/attendee";
+import type { ConvertAttendee } from "@/types/values/attendee";
 
 import { getLineOptionValue, getLineOptionValues } from "../utils/options";
 import { getIcsOtherParameters } from "../utils/otherParameters";
@@ -15,6 +12,7 @@ const ATTENDEE_PARAMETERS = [
   "DELEGATED-FROM",
   "DELEGATED-TO",
   "DIR",
+  "LANGUAGE",
   "MEMBER",
   "PARTSTAT",
   "ROLE",
@@ -25,6 +23,11 @@ const ATTENDEE_PARAMETERS = [
 export const convertIcsAttendee: ConvertAttendee = (schema, line) => {
   const sentBy = getLineOptionValue(line.options, "SENT-BY");
   const rsvp = getLineOptionValue(line.options, "RSVP")?.toUpperCase();
+
+  // ROLE, PARTSTAT and CUTYPE values are case-insensitive (RFC 5545 §3.2), so they are upper-cased.
+  const role = getLineOptionValue(line.options, "ROLE")?.toUpperCase();
+  const partstat = getLineOptionValue(line.options, "PARTSTAT")?.toUpperCase();
+  const cutype = getLineOptionValue(line.options, "CUTYPE")?.toUpperCase();
 
   return standardValidate(schema, {
     email: replaceMailTo(line.value),
@@ -38,13 +41,12 @@ export const convertIcsAttendee: ConvertAttendee = (schema, line) => {
     dir: getLineOptionValue(line.options, "DIR"),
     member: getLineOptionValues(line.options, "MEMBER")?.map(replaceMailTo),
     name: getLineOptionValue(line.options, "CN"),
-    partstat: getLineOptionValue(line.options, "PARTSTAT") as
-      | IcsAttendeePartStatusType
-      | undefined,
-    role: getLineOptionValue(line.options, "ROLE"),
+    partstat,
+    role,
     sentBy: sentBy ? replaceMailTo(sentBy) : undefined,
     rsvp: rsvp === "TRUE" ? true : rsvp === "FALSE" ? false : undefined,
-    cutype: getLineOptionValue(line.options, "CUTYPE"),
+    cutype,
+    language: getLineOptionValue(line.options, "LANGUAGE"),
     ...getIcsOtherParameters(line.options, ATTENDEE_PARAMETERS),
   });
 };

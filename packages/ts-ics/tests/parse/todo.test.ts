@@ -157,7 +157,7 @@ it("Keeps SEQUENCE:0, PRIORITY:0 and PERCENT-COMPLETE:0 (#267)", () => {
 
 	const parsed = convertIcsTodo(undefined, todo);
 	expect(parsed.sequence?.value).toBe(0);
-	expect(parsed.priority?.value).toBe("0");
+	expect(parsed.priority?.value).toBe(0);
 	expect(parsed.percentComplete?.value).toBe(0);
 
 	const generated = generateIcsTodo(parsed);
@@ -167,7 +167,7 @@ it("Keeps SEQUENCE:0, PRIORITY:0 and PERCENT-COMPLETE:0 (#267)", () => {
 
 	const reparsed = convertIcsTodo(undefined, generated);
 	expect(reparsed.sequence?.value).toBe(0);
-	expect(reparsed.priority?.value).toBe("0");
+	expect(reparsed.priority?.value).toBe(0);
 	expect(reparsed.percentComplete?.value).toBe(0);
 });
 

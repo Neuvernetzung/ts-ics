@@ -26,6 +26,7 @@ import {
 } from "./_component";
 import { VTODO_OBJECT_KEY } from "@/constants";
 import { generateIcsInteger } from "../values/integer";
+import { generateIcsGeo } from "../values/geo";
 import { generateIcsText } from "../values";
 
 export const generateIcsTodo = <T extends NonStandardValuesGeneric>(
@@ -81,6 +82,8 @@ export const generateIcsTodo = <T extends NonStandardValuesGeneric>(
         generateIcsProperty(icsKey, value, generateIcsDuration(value)),
       organizer: ({ value }) => generateIcsOrganizer(value),
       sequence: ({ icsKey, value }) => generateIcsInteger(icsKey, value),
+      priority: ({ icsKey, value }) => generateIcsInteger(icsKey, value),
+      geo: ({ icsKey, value }) => generateIcsGeo(icsKey, value),
       percentComplete: ({ icsKey, value }) => generateIcsInteger(icsKey, value),
       recurrenceId: ({ value }) =>
         generateIcsRecurrenceId(value, {

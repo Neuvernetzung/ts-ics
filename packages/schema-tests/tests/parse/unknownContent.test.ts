@@ -17,7 +17,7 @@ describe("Tests if unknown content is preserved through schema parsing", () => {
       "DTSTART;X-SRC=a:19971102T100000Z",
       "SUMMARY:Meeting",
       "DURATION:PT1H",
-      "ORGANIZER;LANGUAGE=de:mailto:jane@example.com",
+      "ORGANIZER;SCHEDULE-AGENT=CLIENT:mailto:jane@example.com",
       "ATTENDEE;CN=Room A;X-NUM-GUESTS=0:mailto:room-a@example.com",
       "RECURRENCE-ID;X-A=1:19971102T100000Z",
       "STRUCTURED-DATA;VALUE=URI:https://example.com/a",
@@ -44,7 +44,7 @@ describe("Tests if unknown content is preserved through schema parsing", () => {
         wrTimezone: [{ name: "X-WR-TIMEZONE", value: "Europe/Berlin" }],
       });
       expect(event.start.nonStandard).toEqual({ "X-SRC": "a" });
-      expect(event.organizer.iana).toEqual({ LANGUAGE: "de" });
+      expect(event.organizer.iana).toEqual({ "SCHEDULE-AGENT": "CLIENT" });
       expect(event.attendees[0].nonStandard).toEqual({ "X-NUM-GUESTS": "0" });
       expect(event.recurrenceId.nonStandard).toEqual({ "X-A": "1" });
       expect(event.iana).toEqual({

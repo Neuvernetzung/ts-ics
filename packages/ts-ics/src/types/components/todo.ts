@@ -21,6 +21,7 @@ import type {
   ParseNonStandardValues,
 } from "../nonStandard/nonStandardValues";
 import type { IcsClassType } from "../values/class";
+import type { IcsGeo } from "../values/geo";
 import type { IcsOrganizer } from "../values/organizer";
 import type { IcsRecurrenceId } from "../values/recurrenceId";
 import type { IcsTodoStatusType } from "../values/status";
@@ -46,12 +47,14 @@ export type IcsTodoBase<
   completed?: IcsDateObject;
   created?: IcsDateObject;
   description?: IcsText;
-  geo?: IcsProperty<string>;
+  /** GEO: latitude and longitude (RFC 5545 §3.8.1.6). */
+  geo?: IcsProperty<IcsGeo>;
   lastModified?: IcsDateObject;
   location?: IcsText;
   organizer?: IcsOrganizer;
   percentComplete?: IcsProperty<number>;
-  priority?: IcsProperty<string>;
+  /** PRIORITY: 1 (highest) to 9 (lowest), 0 for undefined (RFC 5545 §3.8.1.9). */
+  priority?: IcsProperty<number>;
   recurrenceId?: IcsRecurrenceId;
   sequence?: IcsProperty<number>;
   status?: IcsProperty<IcsTodoStatusType>;

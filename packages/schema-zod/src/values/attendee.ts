@@ -1,5 +1,7 @@
 import {
+	attendeeCalendarUserTypes,
 	attendeePartStatusTypes,
+	attendeeRoleTypes,
 	convertIcsAttendee,
 	type IcsAttendee,
 	type ParseAttendee,
@@ -13,12 +15,13 @@ export const zIcsAttendee: z.ZodType<IcsAttendee, IcsAttendee> = z.object({
 	member: z.array(z.email()).optional(),
 	delegatedFrom: z.array(z.email()).optional(),
 	delegatedTo: z.array(z.email()).optional(),
-	role: z.string().optional(),
-	partstat: z.enum(attendeePartStatusTypes).optional(),
+	role: z.union([z.enum(attendeeRoleTypes), z.string()]).optional(),
+	partstat: z.union([z.enum(attendeePartStatusTypes), z.string()]).optional(),
 	dir: z.url().optional(),
 	sentBy: z.email().optional(),
 	rsvp: z.boolean().optional(),
-	cutype: z.string().optional(),
+	cutype: z.union([z.enum(attendeeCalendarUserTypes), z.string()]).optional(),
+	language: z.string().optional(),
 	...zIcsOtherParametersShape,
 });
 

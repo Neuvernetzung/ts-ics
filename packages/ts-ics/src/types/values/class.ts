@@ -1,9 +1,11 @@
 import type { ConvertLineType, ParseLineType } from "../parse";
 
-export const classTypes = ["PRIVATE", "PUBLIC", "CONFIDENTIAL"] as const;
+/** The access classifications of RFC 5545 §3.8.1.3. */
+export const classTypes = ["PUBLIC", "PRIVATE", "CONFIDENTIAL"] as const;
 
 export type IcsClassTypes = typeof classTypes;
-export type IcsClassType = IcsClassTypes[number];
+/** CLASS: `PUBLIC`, `PRIVATE`, `CONFIDENTIAL` or an `iana-token` / `x-name` (RFC 5545 §3.8.1.3). */
+export type IcsClassType = IcsClassTypes[number] | (string & {});
 
 export type ConvertClass = ConvertLineType<IcsClassType>;
 

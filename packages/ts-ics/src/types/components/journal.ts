@@ -18,6 +18,7 @@ import type {
   ParseNonStandardValues,
 } from "../nonStandard/nonStandardValues";
 import type { IcsClassType } from "../values/class";
+import type { IcsGeo } from "../values/geo";
 import type { IcsOrganizer } from "../values/organizer";
 import type { IcsRecurrenceId } from "../values/recurrenceId";
 import type { IcsJournalStatusType } from "../values/status";
@@ -60,7 +61,8 @@ export type IcsJournal<
   /** Every CONFERENCE, with FEATURE, LABEL and LANGUAGE (RFC 7986 §5.11). */
   conferences?: IcsConference[];
   descriptions?: IcsText[];
-  geo?: IcsProperty<string>;
+  /** GEO: latitude and longitude (RFC 5545 §3.8.1.6). */
+  geo?: IcsProperty<IcsGeo>;
   exceptionDates?: IcsExceptionDates;
   /** Every RDATE value: DATE, DATE-TIME or PERIOD, each with the parameters of its line (RFC 5545 §3.8.5.2). */
   recurrenceDates?: IcsRecurrenceDates;

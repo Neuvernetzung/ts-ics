@@ -21,6 +21,8 @@ import { zIcsAttachment } from "../values/attachment";
 import { zIcsUnknownComponentValuesShape } from "../values/unknown";
 import { zIcsAttendee } from "../values/attendee";
 import { zIcsClassType } from "../values/class";
+import { zIcsGeo } from "../values/geo";
+import { zIcsPriority } from "../values/priority";
 import { zIcsDateObject } from "../values/date";
 import { zIcsDurationProperty } from "../values/duration";
 import { zIcsExceptionDates } from "../values/exceptionDate";
@@ -62,10 +64,10 @@ export const zIcsTodoBase: z.ZodType<IcsTodoBase, IcsTodoBase> = z.object({
 	recurrenceRule: zIcsRecurrenceRule.optional(),
 	alarms: z.array(zIcsAlarm).optional(),
 	url: zIcsProperty(z.url()).optional(),
-	geo: zIcsProperty(z.string()).optional(),
+	geo: zIcsProperty(zIcsGeo).optional(),
 	class: zIcsProperty(zIcsClassType).optional(),
 	organizer: zIcsOrganizer.optional(),
-	priority: zIcsProperty(z.string()).optional(),
+	priority: zIcsProperty(zIcsPriority).optional(),
 	sequence: zIcsProperty(z.number().int()).optional(),
 	status: zIcsProperty(zIcsTodoStatusType).optional(),
 	attachments: z.array(zIcsAttachment).optional(),

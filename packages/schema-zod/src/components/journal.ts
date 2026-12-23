@@ -18,6 +18,7 @@ import { zIcsAttachment } from "../values/attachment";
 import { zIcsUnknownComponentValuesShape } from "../values/unknown";
 import { zIcsAttendee } from "../values/attendee";
 import { zIcsClassType } from "../values/class";
+import { zIcsGeo } from "../values/geo";
 import { zIcsDateObject } from "../values/date";
 import { zIcsExceptionDates } from "../values/exceptionDate";
 import { zIcsRecurrenceDates } from "../values/recurrenceDate";
@@ -46,10 +47,9 @@ export const zIcsJournal: z.ZodType<
 	recurrenceDates: zIcsRecurrenceDates.optional(),
 	recurrenceRule: zIcsRecurrenceRule.optional(),
 	url: zIcsProperty(z.url()).optional(),
-	geo: zIcsProperty(z.string()).optional(),
+	geo: zIcsProperty(zIcsGeo).optional(),
 	class: zIcsProperty(zIcsClassType).optional(),
 	organizer: zIcsOrganizer.optional(),
-	priority: zIcsProperty(z.string()).optional(),
 	sequence: zIcsProperty(z.number().int()).optional(),
 	status: zIcsProperty(zIcsJournalStatusType).optional(),
 	attachments: z.array(zIcsAttachment).optional(),

@@ -1,4 +1,4 @@
-import type { ConvertFreeBusyTime, FreeBusyType } from "@/types";
+import type { ConvertFreeBusyTime } from "@/types";
 import { getLineOptionValue } from "../utils/options";
 import { getIcsOtherParameters } from "../utils/otherParameters";
 import { standardValidate } from "../utils/standardValidate";
@@ -7,7 +7,8 @@ import { convertIcsDuration } from "./duration";
 
 export const convertIcsFreeBusyTime: ConvertFreeBusyTime = (schema, line) =>
   standardValidate(schema, {
-    type: getLineOptionValue(line.options, "FBTYPE") as FreeBusyType | undefined,
+    // FBTYPE values are case-insensitive (RFC 5545 §3.2): FREE, BUSY, BUSY-UNAVAILABLE, BUSY-TENTATIVE, iana-token or x-name.
+    type: getLineOptionValue(line.options, "FBTYPE")?.toUpperCase(),
     values: line.value.split(",").map((v) => {
       const [startString, durationOrEndString] = v.split("/");
 

@@ -22,6 +22,7 @@ import type { IcsEventStatusType } from "../values/status";
 import type { IcsExceptionDates } from "../values/exceptionDate";
 import type { IcsRecurrenceDates } from "../values/recurrenceDate";
 import type { IcsClassType } from "../values/class";
+import type { IcsGeo } from "../values/geo";
 import type { IcsTimeTransparentType } from "../values/timeTransparent";
 import type { IcsTimezone } from "./timezone";
 import type { ConvertComponentType, ParseComponentType } from "../parse";
@@ -62,10 +63,12 @@ export type IcsEventBase<
   alarms?: IcsAlarm<TNonStandardValues>[];
   timeTransparent?: IcsProperty<IcsTimeTransparentType>;
   url?: IcsProperty<string>;
-  geo?: IcsProperty<string>;
+  /** GEO: latitude and longitude (RFC 5545 §3.8.1.6). */
+  geo?: IcsProperty<IcsGeo>;
   class?: IcsProperty<IcsClassType>;
   organizer?: IcsOrganizer;
-  priority?: IcsProperty<string>;
+  /** PRIORITY: 1 (highest) to 9 (lowest), 0 for undefined (RFC 5545 §3.8.1.9). */
+  priority?: IcsProperty<number>;
   sequence?: IcsProperty<number>;
   status?: IcsProperty<IcsEventStatusType>;
   /** Every ATTACH property, with its parameters (RFC 5545 §3.8.1.1). */

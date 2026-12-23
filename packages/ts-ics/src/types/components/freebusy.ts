@@ -22,6 +22,7 @@ import type { IcsOrganizer } from "../values/organizer";
 import type { IcsAttendee } from "../values/attendee";
 import type { IcsDuration } from "../values/duration";
 
+/** The free/busy time types of RFC 5545 §3.2.9. */
 export const freeBusyTypes = [
   "FREE",
   "BUSY",
@@ -30,7 +31,8 @@ export const freeBusyTypes = [
 ] as const;
 
 export type FreeBusyTypes = typeof freeBusyTypes;
-export type FreeBusyType = FreeBusyTypes[number];
+/** FBTYPE: a type of RFC 5545 §3.2.9 or an `iana-token` / `x-name`. Missing means `BUSY`. */
+export type FreeBusyType = FreeBusyTypes[number] | (string & {});
 
 export type IcsFreeBusyTimeValueDurationOrEnd =
   | { duration: IcsDuration; end?: never | null }
@@ -44,6 +46,7 @@ export type IcsFreeBusyTimeValue = IcsFreeBusyTimeValueBase &
   IcsFreeBusyTimeValueDurationOrEnd;
 
 export type IcsFreeBusyTime = IcsOtherParameters & {
+  /** FBTYPE (RFC 5545 §3.2.9), upper-cased when parsing. */
   type?: FreeBusyType;
   values: IcsFreeBusyTimeValue[];
 };

@@ -11,6 +11,7 @@ export const zIcsOrganizer: z.ZodType<IcsOrganizer, IcsOrganizer> = z.object({
 	email: z.email(),
 	dir: z.string().optional(),
 	sentBy: z.email().optional(),
+	language: z.string().optional(),
 	...zIcsOtherParametersShape,
 });
 
