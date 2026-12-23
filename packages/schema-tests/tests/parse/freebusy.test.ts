@@ -1,5 +1,5 @@
 import { schemaPackageNames } from "../../src/schemas";
-import { icsTestData } from "ts-ics/tests/utils";
+import { icsTestData } from "../../../ts-ics/tests/utils";
 import { VFREEBUSY_OBJECT_KEYS } from "ts-ics";
 
 describe("Tests if all values from IcsFreeBusy are parsed from schema package", () => {

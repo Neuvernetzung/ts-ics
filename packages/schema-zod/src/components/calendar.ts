@@ -22,9 +22,9 @@ export const zIcsCalendarMethod = z.union([
 ]);
 
 export const zIcsCalendar: z.ZodType<
-  // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+  // biome-ignore lint/suspicious/noExplicitAny: the schema accepts any non-standard values
   IcsCalendar<any>,
-  // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+  // biome-ignore lint/suspicious/noExplicitAny: the schema accepts any non-standard values
   IcsCalendar<any>
 > = z.object({
   version: zIcsCalenderVersion,

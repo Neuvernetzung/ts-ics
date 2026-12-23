@@ -1,5 +1,5 @@
 import { generateIcsAlarm } from "@/lib";
-import { IcsAlarm } from "@/types";
+import type { IcsAlarm } from "@/types";
 
 it("Generate non standard value", () => {
   const alarm: IcsAlarm = {

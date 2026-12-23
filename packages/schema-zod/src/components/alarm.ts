@@ -11,7 +11,7 @@ import { zIcsAttendee } from "../values/attendee";
 import { zIcsDuration } from "../values/duration";
 import { zIcsAttachment } from "../values/attachment";
 
-// biome-ignore lint/suspicious/noExplicitAny: <explanation>
+// biome-ignore lint/suspicious/noExplicitAny: the schema accepts any non-standard values
 export const zIcsAlarm: z.ZodType<IcsAlarm<any>, IcsAlarm<any>> = z.object({
   action: z.string().default("DISPLAY"),
   description: z.string().optional(),

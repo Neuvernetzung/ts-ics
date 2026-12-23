@@ -61,7 +61,7 @@ export const zIcsTodoBase: z.ZodType<IcsTodoBase, IcsTodoBase> = z.object({
 	percentComplete: z.number().int().optional(),
 });
 
-// biome-ignore lint/suspicious/noExplicitAny: <explanation>
+// biome-ignore lint/suspicious/noExplicitAny: the schema accepts any non-standard values
 export const zIcsTodo: z.ZodType<IcsTodo<any>, IcsTodo<any>> = z.intersection(
 	zIcsTodoBase,
 	zIcsDurationOrDue,

@@ -9,9 +9,9 @@ import { zIcsUnknownComponentValuesShape } from "../values/unknown";
 import { zIcsTimezoneProp } from "./timezoneProp";
 
 export const zIcsTimezone: z.ZodType<
-	// biome-ignore lint/suspicious/noExplicitAny: <explanation>
+	// biome-ignore lint/suspicious/noExplicitAny: the schema accepts any non-standard values
 	IcsTimezone<any>,
-	// biome-ignore lint/suspicious/noExplicitAny: <explanation>
+	// biome-ignore lint/suspicious/noExplicitAny: the schema accepts any non-standard values
 	IcsTimezone<any>
 > = z.object({
 	id: z.string(),

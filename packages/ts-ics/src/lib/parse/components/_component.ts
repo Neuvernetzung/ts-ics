@@ -35,8 +35,10 @@ type ConvertIcsComponentProps<
   icsComponent: IcsComponent | readonly IcsComponent[];
   objectKeyMap: Partial<Omit<Record<string, keyof TData>, "nonStandard">>;
   defaultValues?: Partial<TData>;
+  // `& string` keeps this mapped type from being applied to each member of a union such as
+  // `IcsEvent` (end or duration) on its own, which TypeScript 7 does for `keyof TData` alone.
   convertValues: {
-    [K in keyof NoInfer<TData>]?: (props: {
+    [K in keyof NoInfer<TData> & string]?: (props: {
       line: Line;
     }) => TData[K] | undefined;
   };
@@ -123,7 +125,8 @@ export const _convertIcsComponent = <
       continue;
     }
 
-    const convertValue = options.convertValues?.[objectKey];
+    const convertValue =
+      options.convertValues?.[objectKey as keyof TData & string];
 
     if (convertValue) {
       const value = convertValue({ line });

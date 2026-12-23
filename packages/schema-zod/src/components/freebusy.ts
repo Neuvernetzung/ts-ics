@@ -46,9 +46,9 @@ export const zIcsFreeBusyTime: z.ZodType<IcsFreeBusyTime, IcsFreeBusyTime> =
 	});
 
 export const zIcsFreeBusy: z.ZodType<
-	// biome-ignore lint/suspicious/noExplicitAny: <explanation>
+	// biome-ignore lint/suspicious/noExplicitAny: the schema accepts any non-standard values
 	IcsFreeBusy<any>,
-	// biome-ignore lint/suspicious/noExplicitAny: <explanation>
+	// biome-ignore lint/suspicious/noExplicitAny: the schema accepts any non-standard values
 	IcsFreeBusy<any>
 > = z.object({
 	uid: z.string(),

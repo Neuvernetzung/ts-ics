@@ -4,30 +4,15 @@
   "version": "1.6.7",
   "description": "Zod schema validators for ts-ics",
   "type": "module",
-  "main": "dist/index.cjs",
-  "module": "dist/index.js",
   "private": true,
   "scripts": {
-    "lint": "npx @biomejs/biome lint ./src --write",
-    "type-check": "tsc --noEmit",
-    "test": "jest"
+    "type-check": "tsc",
+    "test": "vitest run"
   },
   "license": "MIT",
   "dependencies": {
     "@ts-ics/schema-zod": "^2.4.10",
     "ts-ics": "^2.4.10"
-  },
-  "devDependencies": {
-    "@testing-library/jest-dom": "^6.8.0",
-    "@biomejs/biome": "^2.2.4",
-    "@types/jest": "^30.0.0",
-    "@types/node": "^24.5.1",
-    "jest": "^30.4.2",
-    "jest-environment-jsdom": "^30.4.1",
-    "jest-environment-node": "^30.4.1",
-    "ts-jest": "^29.4.11",
-    "ts-node": "^10.9.2",
-    "typescript": "^6.0.3"
   },
   "repository": {
     "type": "git",
