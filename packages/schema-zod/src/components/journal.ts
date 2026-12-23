@@ -6,6 +6,7 @@ import {
 	type ParseJournal,
 } from "ts-ics";
 import * as z from "zod";
+import { zIcsAttachment } from "../values/attachment";
 import { zIcsUnknownComponentValuesShape } from "../values/unknown";
 import { zIcsAttendee } from "../values/attendee";
 import { zIcsClassType } from "../values/class";
@@ -41,7 +42,7 @@ export const zIcsJournal: z.ZodType<
 	priority: zIcsProperty(z.string()).optional(),
 	sequence: zIcsProperty(z.number().int()).optional(),
 	status: zIcsProperty(zIcsJournalStatusType).optional(),
-	attach: z.string().optional(),
+	attachments: z.array(zIcsAttachment).optional(),
 	recurrenceId: zIcsRecurrenceId.optional(),
 	attendees: z.array(zIcsAttendee).optional(),
 	comments: z.array(zIcsText).optional(),

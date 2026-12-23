@@ -20,7 +20,7 @@ export const zIcsAttachment: z.ZodType<IcsAttachment, IcsAttachment> = z.union([
 	z.object({
 		type: z.literal("binary"),
 		url: z.never().optional(),
-		formatType: z.never().optional(),
+		formatType: z.string().optional(),
 		encoding: z.enum(attachmentEncodingTypes),
 		value: z.enum(["BINARY"]),
 		binary: z.string(),

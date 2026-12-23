@@ -8,6 +8,7 @@ import {
   type ParseEvent,
 } from "ts-ics";
 import * as z from "zod";
+import { zIcsAttachment } from "../values/attachment";
 import { zIcsUnknownComponentValuesShape } from "../values/unknown";
 import { zIcsDateObject } from "../values/date";
 import { zIcsExceptionDates } from "../values/exceptionDate";
@@ -50,7 +51,7 @@ export const zIcsEventBase: z.ZodType<IcsEventBase, IcsEventBase> = z.object({
   priority: zIcsProperty(z.string()).optional(),
   sequence: zIcsProperty(z.number().int()).optional(),
   status: zIcsProperty(zIcsEventStatusType).optional(),
-  attach: z.string().optional(),
+  attachments: z.array(zIcsAttachment).optional(),
   recurrenceId: zIcsRecurrenceId.optional(),
   attendees: z.array(zIcsAttendee).optional(),
   comments: z.array(zIcsText).optional(),

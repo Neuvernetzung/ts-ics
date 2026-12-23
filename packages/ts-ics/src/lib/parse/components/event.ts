@@ -15,6 +15,7 @@ import { convertIcsEventStatus } from "../values/status";
 import { convertIcsTimeTransparent } from "../values/timeTransparent";
 import type { NonStandardValuesGeneric } from "@/types/nonStandard/nonStandardValues";
 import { _convertIcsComponent } from "./_component";
+import { convertIcsAttachment } from "../values/attachment";
 import { convertIcsProperty } from "../values/property";
 import { getIcsOtherParameters } from "../utils/otherParameters";
 import { convertIcsCategories } from "../values/categories";
@@ -79,13 +80,13 @@ export const convertIcsEvent = <T extends NonStandardValuesGeneric>(
         }),
       status: ({ line }) =>
         convertIcsProperty(line, convertIcsEventStatus(undefined, line)),
-      // ATTACH stays a string until #205.
-      attach: ({ line }) => line.value,
       timeTransparent: ({ line }) =>
         convertIcsProperty(line, convertIcsTimeTransparent(undefined, line)),
     },
     convertArrayValues: {
       comments: ({ line }) => convertIcsText(undefined, line),
+      // ATTACH may appear more than once (RFC 5545 §3.8.1.1).
+      attachments: ({ line }) => convertIcsAttachment(undefined, line),
       // CATEGORIES may appear more than once; all lines are merged (RFC 5545 §3.8.1.2)
       categories: ({ line }) => convertIcsCategories(line),
       attendees: ({ line }) => convertIcsAttendee(undefined, line),

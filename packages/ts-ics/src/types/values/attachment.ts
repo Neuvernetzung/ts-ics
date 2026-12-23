@@ -24,7 +24,7 @@ export type IcsAttachment = IcsOtherParameters &
   | {
       type: "binary";
       url?: never;
-      formatType?: never;
+      formatType?: string;
       encoding?: IcsAttachmentEncodingType;
       value?: IcsAttachmentValueType;
       binary: string;

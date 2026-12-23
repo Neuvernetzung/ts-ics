@@ -1,5 +1,6 @@
 import type { IcsProperty } from "../values/property";
 import type { IcsText } from "../values/text";
+import type { IcsAttachment } from "../values/attachment";
 import type { IcsUnknownComponentValues } from "../unknown";
 import type { IcsAlarm } from "./alarm";
 import type { IcsAttendee } from "../values/attendee";
@@ -49,7 +50,8 @@ export type IcsEventBase<
   priority?: IcsProperty<string>;
   sequence?: IcsProperty<number>;
   status?: IcsProperty<IcsEventStatusType>;
-  attach?: string;
+  /** Every ATTACH property, with its parameters (RFC 5545 §3.8.1.1). */
+  attachments?: IcsAttachment[];
   recurrenceId?: IcsRecurrenceId;
   attendees?: IcsAttendee[];
   comments?: IcsText[];

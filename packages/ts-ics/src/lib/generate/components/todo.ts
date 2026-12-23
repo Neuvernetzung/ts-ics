@@ -13,6 +13,7 @@ import { generateIcsTimeStamp } from "../values/timeStamp";
 import { generateIcsCategories } from "../values/categories";
 import type { NonStandardValuesGeneric } from "@/types/nonStandard/nonStandardValues";
 import { generateIcsRecurrenceId } from "../values/recurrenceId";
+import { generateIcsAttachment } from "../values/attachment";
 import {
   _generateIcsComponent,
   type GenerateIcsComponentProps,
@@ -84,6 +85,7 @@ export const generateIcsTodo = <T extends NonStandardValuesGeneric>(
     },
     generateArrayValues: {
       comments: ({ icsKey, value }) => generateIcsText(icsKey, value),
+      attachments: ({ value }) => generateIcsAttachment(value),
       attendees: ({ value }) => generateIcsAttendee(value, "ATTENDEE"),
       exceptionDates: ({ value }) =>
         generateIcsExceptionDate(value, "EXDATE", {

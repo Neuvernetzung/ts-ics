@@ -31,7 +31,7 @@ export const VEVENT_TO_KEYS = {
   priority: "PRIORITY",
   sequence: "SEQUENCE",
   status: "STATUS",
-  attach: "ATTACH",
+  attachments: "ATTACH",
   recurrenceId: "RECURRENCE-ID",
   attendees: "ATTENDEE",
   comments: "COMMENT",

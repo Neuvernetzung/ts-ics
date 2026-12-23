@@ -1,5 +1,6 @@
 import type { IcsProperty } from "../values/property";
 import type { IcsText } from "../values/text";
+import type { IcsAttachment } from "../values/attachment";
 import type { IcsUnknownComponentValues } from "../unknown";
 import type {
   IcsDateObject,
@@ -35,7 +36,8 @@ export type IcsJournal<
   summary?: IcsText;
   url?: IcsProperty<string>;
   recurrenceRule?: IcsRecurrenceRule;
-  attach?: string;
+  /** Every ATTACH property, with its parameters (RFC 5545 §3.8.1.1). */
+  attachments?: IcsAttachment[];
   attendees?: IcsAttendee[];
   categories?: string[];
   comments?: IcsText[];

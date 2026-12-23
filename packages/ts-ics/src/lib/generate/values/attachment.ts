@@ -4,7 +4,7 @@ import { generateIcsLine } from "../utils/addLine";
 import { getIcsOtherParameterOptions } from "../utils/otherParameters";
 import { generateIcsOptions } from "../utils/generateOptions";
 
-export const generateIcsAttachment = (attachment: IcsAttachment) => {
+export const generateIcsAttachment =(attachment: IcsAttachment) => {
   if (attachment.type === "uri") {
     const options = generateIcsOptions(
       [
@@ -24,6 +24,10 @@ export const generateIcsAttachment = (attachment: IcsAttachment) => {
       [
         attachment.value && { key: "VALUE", value: attachment.value },
         attachment.encoding && { key: "ENCODING", value: attachment.encoding },
+        attachment.formatType && {
+          key: "FMTTYPE",
+          value: attachment.formatType,
+        },
         ...getIcsOtherParameterOptions(attachment),
       ].filter((v) => !!v)
     );
