@@ -1,3 +1,6 @@
+import type { IcsRelatedTo } from "../values/relatedTo";
+import type { IcsRequestStatus } from "../values/requestStatus";
+import type { IcsResources } from "../values/resources";
 import type { IcsCategories } from "../values/categories";
 import type { IcsProperty } from "../values/property";
 import type { IcsText } from "../values/text";
@@ -55,6 +58,14 @@ export type IcsTodoBase<
   attendees?: IcsAttendee[];
   categories?: IcsCategories[];
   comments?: IcsText[];
+  /** Every CONTACT, with ALTREP and LANGUAGE (RFC 5545 §3.8.4.2). */
+  contacts?: IcsText[];
+  /** Every RELATED-TO, with RELTYPE (RFC 5545 §3.8.4.5). */
+  relatedTo?: IcsRelatedTo[];
+  /** Every REQUEST-STATUS, with LANGUAGE (RFC 5545 §3.8.8.3). */
+  requestStatuses?: IcsRequestStatus[];
+  /** Every RESOURCES line, with ALTREP and LANGUAGE (RFC 5545 §3.8.1.10). */
+  resources?: IcsResources[];
   exceptionDates?: IcsExceptionDates;
   /** Every RDATE value: DATE, DATE-TIME or PERIOD, each with the parameters of its line (RFC 5545 §3.8.5.2). */
   recurrenceDates?: IcsRecurrenceDates;

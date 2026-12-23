@@ -1,4 +1,8 @@
-import { zIcsProperty, zIcsText } from "../values/property";
+import {
+	zIcsProperty,
+	zIcsText,
+	zIcsRequestStatus,
+} from "../values/property";
 import {
 	convertIcsFreeBusy,
 	type NonStandardValuesGeneric,
@@ -61,6 +65,8 @@ export const zIcsFreeBusy: z.ZodType<
 	organizer: zIcsOrganizer.optional(),
 	attendees: z.array(zIcsAttendee).optional(),
 	comments: z.array(zIcsText).optional(),
+	contact: zIcsText.optional(),
+	requestStatuses: z.array(zIcsRequestStatus).optional(),
 	freeBusy: z.array(zIcsFreeBusyTime).optional(),
 	nonStandard: z.record(z.string(), z.any()).optional(),
 	...zIcsUnknownComponentValuesShape,

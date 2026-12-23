@@ -86,7 +86,7 @@ describe("IANA properties", () => {
 			eventLines([
 				"CONFERENCE;VALUE=URI;FEATURE=VIDEO:https://example.com/a",
 				"CONFERENCE;VALUE=URI:https://example.com/b",
-				"RESOURCES:Beamer",
+				"COLOR:turquoise",
 			]),
 		);
 
@@ -98,23 +98,23 @@ describe("IANA properties", () => {
 				},
 				{ value: "https://example.com/b", options: { VALUE: "URI" } },
 			],
-			RESOURCES: [{ value: "Beamer" }],
+			COLOR: [{ value: "turquoise" }],
 		});
 	});
 
-	it("Keeps CALSCALE of a calendar", () => {
+	it("Keeps IANA properties of a calendar", () => {
 		const calendar = convertIcsCalendar(
 			undefined,
 			icsTestData([
 				"BEGIN:VCALENDAR",
 				"VERSION:2.0",
 				"PRODID:test",
-				"CALSCALE:GREGORIAN",
+				"COLOR:turquoise",
 				"END:VCALENDAR",
 			]),
 		);
 
-		expect(calendar.iana).toEqual({ CALSCALE: [{ value: "GREGORIAN" }] });
+		expect(calendar.iana).toEqual({ COLOR: [{ value: "turquoise" }] });
 	});
 });
 

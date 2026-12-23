@@ -1,4 +1,11 @@
-import { zIcsProperty, zIcsCategories, zIcsText } from "../values/property";
+import {
+  zIcsProperty,
+  zIcsCategories,
+  zIcsText,
+  zIcsRelatedTo,
+  zIcsRequestStatus,
+  zIcsResources,
+} from "../values/property";
 import {
   convertIcsEvent,
   type NonStandardValuesGeneric,
@@ -57,6 +64,10 @@ export const zIcsEventBase: z.ZodType<IcsEventBase, IcsEventBase> = z.object({
   recurrenceId: zIcsRecurrenceId.optional(),
   attendees: z.array(zIcsAttendee).optional(),
   comments: z.array(zIcsText).optional(),
+  contacts: z.array(zIcsText).optional(),
+  relatedTo: z.array(zIcsRelatedTo).optional(),
+  requestStatuses: z.array(zIcsRequestStatus).optional(),
+  resources: z.array(zIcsResources).optional(),
   nonStandard: z.record(z.string(), z.any()).optional(),
   ...zIcsUnknownComponentValuesShape,
 });

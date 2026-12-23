@@ -17,3 +17,6 @@ export * from "./property";
 export * from "./categories";
 export * from "./timezoneName";
 export * from "./recurrenceDate";
+export * from "./resources";
+export * from "./relatedTo";
+export * from "./requestStatus";

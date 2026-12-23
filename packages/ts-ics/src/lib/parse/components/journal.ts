@@ -1,3 +1,5 @@
+import { convertIcsRelatedTo } from "../values/relatedTo";
+import { convertIcsRequestStatus } from "../values/requestStatus";
 import { VJOURNAL_OBJECT_KEY } from "@/constants";
 import { VJOURNAL_TO_OBJECT_KEYS } from "@/constants/keys/journal";
 import type { ConvertJournal } from "@/types";
@@ -70,6 +72,10 @@ export const convertIcsJournal = <T extends NonStandardValuesGeneric>(
       // DESCRIPTION may occur more than once only in VJOURNAL (RFC 5545 §3.8.1.5).
       descriptions: ({ line }) => convertIcsText(undefined, line),
       comments: ({ line }) => convertIcsText(undefined, line),
+      // CONTACT, RELATED-TO and REQUEST-STATUS may occur more than once (RFC 5545 §3.8.4.2, §3.8.4.5, §3.8.8.3).
+      contacts: ({ line }) => convertIcsText(undefined, line),
+      relatedTo: ({ line }) => convertIcsRelatedTo(line),
+      requestStatuses: ({ line }) => convertIcsRequestStatus(line),
       // ATTACH may appear more than once (RFC 5545 §3.8.1.1).
       attachments: ({ line }) => convertIcsAttachment(undefined, line),
       // CATEGORIES may appear more than once; every line is kept with its own LANGUAGE (RFC 5545 §3.8.1.2)

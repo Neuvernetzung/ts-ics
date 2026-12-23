@@ -1,3 +1,6 @@
+import { convertIcsRelatedTo } from "../values/relatedTo";
+import { convertIcsRequestStatus } from "../values/requestStatus";
+import { convertIcsResources } from "../values/resources";
 import { VALARM_OBJECT_KEY, VEVENT_OBJECT_KEY } from "@/constants";
 import { VEVENT_TO_OBJECT_KEYS } from "@/constants/keys/event";
 import type { ConvertEvent } from "@/types";
@@ -86,6 +89,12 @@ export const convertIcsEvent = <T extends NonStandardValuesGeneric>(
     },
     convertArrayValues: {
       comments: ({ line }) => convertIcsText(undefined, line),
+      // CONTACT, RELATED-TO and REQUEST-STATUS may occur more than once (RFC 5545 §3.8.4.2, §3.8.4.5, §3.8.8.3).
+      contacts: ({ line }) => convertIcsText(undefined, line),
+      relatedTo: ({ line }) => convertIcsRelatedTo(line),
+      requestStatuses: ({ line }) => convertIcsRequestStatus(line),
+      // RESOURCES may occur more than once, each line with its own parameters (RFC 5545 §3.8.1.10).
+      resources: ({ line }) => convertIcsResources(line),
       // ATTACH may appear more than once (RFC 5545 §3.8.1.1).
       attachments: ({ line }) => convertIcsAttachment(undefined, line),
       // CATEGORIES may appear more than once; every line is kept with its own LANGUAGE (RFC 5545 §3.8.1.2)

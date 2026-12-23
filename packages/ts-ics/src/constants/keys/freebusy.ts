@@ -13,6 +13,8 @@ export const VFREEBUSY_TO_KEYS = {
   organizer: "ORGANIZER",
   attendees: "ATTENDEE",
   comments: "COMMENT",
+  contact: "CONTACT",
+  requestStatuses: "REQUEST-STATUS",
   end: "DTEND",
   freeBusy: "FREEBUSY",
 } as const satisfies Record<IcsFreeBusyObjectKey, string>;

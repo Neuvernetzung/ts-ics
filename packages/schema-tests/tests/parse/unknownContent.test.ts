@@ -9,7 +9,7 @@ describe("Tests if unknown content is preserved through schema parsing", () => {
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
       "PRODID:test",
-      "CALSCALE:GREGORIAN",
+      "COLOR:turquoise",
       "X-WR-TIMEZONE:Europe/Berlin",
       "BEGIN:VEVENT",
       "UID:19970901T130000Z-123403@example.com",
@@ -39,7 +39,7 @@ describe("Tests if unknown content is preserved through schema parsing", () => {
       const calendar = schemaPackage.parseIcsCalendar(calendarString);
       const event = calendar.events[0];
 
-      expect(calendar.iana).toEqual({ CALSCALE: [{ value: "GREGORIAN" }] });
+      expect(calendar.iana).toEqual({ COLOR: [{ value: "turquoise" }] });
       expect(calendar.nonStandard).toEqual({
         wrTimezone: [{ name: "X-WR-TIMEZONE", value: "Europe/Berlin" }],
       });
