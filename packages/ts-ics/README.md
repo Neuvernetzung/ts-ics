@@ -248,6 +248,23 @@ An event needs `uid`, `stamp` and `start`. `summary` is optional. `end` (`DTEND`
 
 A todo needs `uid` and `stamp`. `start` and `due` are optional, `due` and `duration` are not allowed together, and `duration` needs `start` (RFC 5545 §3.6.2).
 
+### alarms
+
+`IcsAlarm` is a union by `action` (RFC 5545 §3.6.6). Every alarm needs `action` and `trigger`:
+
+- `IcsAudioAlarm` (`AUDIO`): at most one entry in `attachments`, the sound to play.
+- `IcsDisplayAlarm` (`DISPLAY`): `description`.
+- `IcsEmailAlarm` (`EMAIL`): `description`, `summary` and at least one entry in `attendees`; any number of `attachments`.
+- `IcsCustomAlarm`: any other action, `NONE` (RFC 9074), the deprecated `PROCEDURE` or an `X-` name, with no further requirements.
+
+`duration` and `repeat` are optional, but if one is set, so must the other. The parser upper-cases `ACTION`. TypeScript does not narrow a union by `alarm.action.value`, so use `isIcsAlarmAction`:
+
+```ts
+if (isIcsAlarmAction(alarm, "EMAIL")) {
+  alarm.attendees[0].email; // IcsEmailAlarm
+}
+```
+
 ### RFC 7986 properties
 
 Calendars, events, todos and journals support the properties of RFC 7986 §5:

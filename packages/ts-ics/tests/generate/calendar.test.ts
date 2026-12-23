@@ -165,6 +165,7 @@ describe("Generate non standard value", () => {
           description: { value: "1" },
           alarms: [
             {
+              action: { value: "AUDIO" },
               trigger: { type: "relative", value: { days: 1 } },
               nonStandard: { wtf: "yeah" },
             },

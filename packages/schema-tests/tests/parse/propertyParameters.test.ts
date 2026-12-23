@@ -22,6 +22,7 @@ describe("Tests if property parameters are preserved through schema parsing", ()
       "ACTION;X-A=1:DISPLAY",
       "TRIGGER:-PT5M",
       "REPEAT;X-R=1:2",
+      "DURATION:PT1M",
       "DESCRIPTION;LANGUAGE=de:Erinnerung",
       "END:VALARM",
       "END:VEVENT",
