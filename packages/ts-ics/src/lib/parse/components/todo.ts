@@ -1,3 +1,5 @@
+import { convertIcsImage } from "../values/image";
+import { convertIcsConference } from "../values/conference";
 import { convertIcsRelatedTo } from "../values/relatedTo";
 import { convertIcsRequestStatus } from "../values/requestStatus";
 import { convertIcsResources } from "../values/resources";
@@ -96,6 +98,9 @@ export const convertIcsTodo = <T extends NonStandardValuesGeneric>(
       contacts: ({ line }) => convertIcsText(undefined, line),
       relatedTo: ({ line }) => convertIcsRelatedTo(line),
       requestStatuses: ({ line }) => convertIcsRequestStatus(line),
+      // IMAGE and CONFERENCE may occur more than once (RFC 7986 §5.10, §5.11).
+      images: ({ line }) => convertIcsImage(line),
+      conferences: ({ line }) => convertIcsConference(line),
       // RESOURCES may occur more than once, each line with its own parameters (RFC 5545 §3.8.1.10).
       resources: ({ line }) => convertIcsResources(line),
       // ATTACH may appear more than once (RFC 5545 §3.8.1.1).

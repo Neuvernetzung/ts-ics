@@ -245,10 +245,7 @@ describe("Other parameters on single values", () => {
 			value: "PUBLISH",
 			nonStandard: { "X-M": "1" },
 		});
-		expect(calendar.name).toEqual({
-			value: "Kalender",
-			iana: { LANGUAGE: "de" },
-		});
+		expect(calendar.names).toEqual([{ value: "Kalender", language: "de" }]);
 	});
 
 	it("Keeps them on the timezone values", () => {

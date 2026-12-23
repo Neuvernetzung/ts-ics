@@ -17,3 +17,5 @@ export * from "./recurrenceDate";
 export * from "./resources";
 export * from "./relatedTo";
 export * from "./requestStatus";
+export * from "./image";
+export * from "./conference";

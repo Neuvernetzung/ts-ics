@@ -1,3 +1,5 @@
+import { generateIcsImage } from "../values/image";
+import { generateIcsConference } from "../values/conference";
 import { generateIcsRelatedTo } from "../values/relatedTo";
 import { generateIcsRequestStatus } from "../values/requestStatus";
 import { generateIcsResources } from "../values/resources";
@@ -87,6 +89,8 @@ export const generateIcsEvent = <T extends NonStandardValuesGeneric>(
       relatedTo: ({ icsKey, value }) => generateIcsRelatedTo(icsKey, value),
       requestStatuses: ({ icsKey, value }) =>
         generateIcsRequestStatus(icsKey, value),
+      images: ({ icsKey, value }) => generateIcsImage(icsKey, value),
+      conferences: ({ icsKey, value }) => generateIcsConference(icsKey, value),
       resources: ({ icsKey, value }) => generateIcsResources(icsKey, value),
       attachments: ({ value }) => generateIcsAttachment(value),
       attendees: ({ value }) => generateIcsAttendee(value, "ATTENDEE"),

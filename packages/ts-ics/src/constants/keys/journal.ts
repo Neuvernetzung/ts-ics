@@ -30,6 +30,9 @@ export const VJOURNAL_TO_KEYS = {
   contacts: "CONTACT",
   relatedTo: "RELATED-TO",
   requestStatuses: "REQUEST-STATUS",
+  color: "COLOR",
+  images: "IMAGE",
+  conferences: "CONFERENCE",
 } as const satisfies Record<IcsJournalObjectKey, string>;
 
 export const VJOURNAL_TO_OBJECT_KEYS = invertKeys(VJOURNAL_TO_KEYS);

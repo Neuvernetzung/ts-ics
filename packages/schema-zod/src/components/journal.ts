@@ -4,6 +4,8 @@ import {
 	zIcsText,
 	zIcsRelatedTo,
 	zIcsRequestStatus,
+	zIcsImage,
+	zIcsConference,
 } from "../values/property";
 import {
 	convertIcsJournal,
@@ -57,6 +59,9 @@ export const zIcsJournal: z.ZodType<
 	contacts: z.array(zIcsText).optional(),
 	relatedTo: z.array(zIcsRelatedTo).optional(),
 	requestStatuses: z.array(zIcsRequestStatus).optional(),
+	color: zIcsProperty(z.string()).optional(),
+	images: z.array(zIcsImage).optional(),
+	conferences: z.array(zIcsConference).optional(),
 	nonStandard: z.record(z.string(), z.any()).optional(),
 	...zIcsUnknownComponentValuesShape,
 	percentComplete: zIcsProperty(z.number().int()).optional(),

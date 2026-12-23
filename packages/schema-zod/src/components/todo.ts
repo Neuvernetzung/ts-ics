@@ -4,6 +4,8 @@ import {
 	zIcsText,
 	zIcsRelatedTo,
 	zIcsRequestStatus,
+	zIcsImage,
+	zIcsConference,
 	zIcsResources,
 } from "../values/property";
 import {
@@ -70,6 +72,9 @@ export const zIcsTodoBase: z.ZodType<IcsTodoBase, IcsTodoBase> = z.object({
 	contacts: z.array(zIcsText).optional(),
 	relatedTo: z.array(zIcsRelatedTo).optional(),
 	requestStatuses: z.array(zIcsRequestStatus).optional(),
+	color: zIcsProperty(z.string()).optional(),
+	images: z.array(zIcsImage).optional(),
+	conferences: z.array(zIcsConference).optional(),
 	resources: z.array(zIcsResources).optional(),
 	nonStandard: z.record(z.string(), z.any()).optional(),
 	...zIcsUnknownComponentValuesShape,
