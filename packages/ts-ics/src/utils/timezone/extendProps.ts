@@ -9,9 +9,12 @@ export const extendTimezoneProps = (
 	timezoneProps.flatMap((timezoneProp) => {
 		if (timezoneProp.recurrenceRule) {
 			const extended = extendByRecurrenceRule(timezoneProp.recurrenceRule, {
-				start: timezoneProp.start,
+				start: timezoneProp.start.value,
 				end: date,
-			}).map((date) => ({ ...timezoneProp, start: date }));
+			}).map((date) => ({
+				...timezoneProp,
+				start: { ...timezoneProp.start, value: date },
+			}));
 
 			return extended;
 		}
@@ -19,7 +22,13 @@ export const extendTimezoneProps = (
 		if (timezoneProp.recurrenceDate) {
 			return [
 				timezoneProp,
-				{ ...timezoneProp, start: timezoneProp.recurrenceDate.date },
+				{
+					...timezoneProp,
+					start: {
+						...timezoneProp.start,
+						value: timezoneProp.recurrenceDate.date,
+					},
+				},
 			];
 		}
 

@@ -1,9 +1,8 @@
 import { VTIMEZONE_TO_KEYS } from "@/constants/keys/timezone";
 import type { IcsTimezone } from "@/types/components/timezone";
 
-import { generateIcsUtcDateTime } from "../values/date";
+import { generateIcsTimeStamp } from "../values/timeStamp";
 import { generateIcsTimezoneProp } from "./timezoneProp";
-import { generateIcsLine } from "../utils/addLine";
 import type { NonStandardValuesGeneric } from "@/types/nonStandard/nonStandardValues";
 import {
   _generateIcsComponent,
@@ -23,7 +22,7 @@ export const generateIcsTimezone = <T extends NonStandardValuesGeneric>(
     icsKeyMap: VTIMEZONE_TO_KEYS,
     generateValues: {
       lastModified: ({ icsKey, value }) =>
-        generateIcsLine(icsKey, generateIcsUtcDateTime(value)),
+        generateIcsTimeStamp(icsKey, value, undefined, { forceUtc: true }),
     },
     childComponents: {
       props: (timezoneProp) =>

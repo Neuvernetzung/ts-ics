@@ -1,6 +1,9 @@
 import type { IcsProperty } from "../values/property";
 import type { IcsUnknownComponentValues } from "../unknown";
-import type { UnknownTimezoneBehavior } from "../values/date";
+import type {
+  IcsDateObject,
+  UnknownTimezoneBehavior,
+} from "../values/date";
 import type {
   NonStandardValuesGeneric,
   ParseNonStandardValues,
@@ -13,7 +16,8 @@ export type IcsTimezone<
 > = {
   /** TZID */
   id: IcsProperty<string>;
-  lastModified?: Date;
+  /** LAST-MODIFIED, always generated in UTC (RFC 5545 §3.8.7.3) */
+  lastModified?: IcsDateObject;
   /** TZURL */
   url?: IcsProperty<string>;
   props: IcsTimezoneProp<TNonStandardValues>[];

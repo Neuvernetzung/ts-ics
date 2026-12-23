@@ -72,7 +72,7 @@ it("Convert DTSTART - MUST be specified as a date with a local time value - gh#2
 
 	const timeZoneProp = convertIcsTimezoneProp(undefined, timeZonePropString);
 
-	expect(timeZoneProp.start).toStrictEqual(date);
+	expect(timeZoneProp.start.value).toStrictEqual(date);
 });
 
 it("Resolves DTSTART with TZOFFSETFROM - DAYLIGHT - gh#278", async () => {
@@ -88,7 +88,7 @@ it("Resolves DTSTART with TZOFFSETFROM - DAYLIGHT - gh#278", async () => {
 
 	const timeZoneProp = convertIcsTimezoneProp(undefined, timeZonePropString);
 
-	expect(timeZoneProp.start).toStrictEqual(new Date("1970-03-29T01:00:00Z"));
+	expect(timeZoneProp.start.value).toStrictEqual(new Date("1970-03-29T01:00:00Z"));
 });
 
 it("Resolves DTSTART with TZOFFSETFROM - STANDARD - gh#278", async () => {
@@ -104,7 +104,7 @@ it("Resolves DTSTART with TZOFFSETFROM - STANDARD - gh#278", async () => {
 
 	const timeZoneProp = convertIcsTimezoneProp(undefined, timeZonePropString);
 
-	expect(timeZoneProp.start).toStrictEqual(new Date("1970-10-25T01:00:00Z"));
+	expect(timeZoneProp.start.value).toStrictEqual(new Date("1970-10-25T01:00:00Z"));
 });
 
 it("Reads TZOFFSETFROM with parameters and in lower case - gh#278", async () => {
@@ -118,7 +118,7 @@ it("Reads TZOFFSETFROM with parameters and in lower case - gh#278", async () => 
 
 	const timeZoneProp = convertIcsTimezoneProp(undefined, timeZonePropString);
 
-	expect(timeZoneProp.start).toStrictEqual(new Date("1970-03-29T01:00:00Z"));
+	expect(timeZoneProp.start.value).toStrictEqual(new Date("1970-03-29T01:00:00Z"));
 	expect(timeZoneProp.offsetFrom?.value).toBe("+0100");
 	expect(timeZoneProp.offsetTo?.value).toBe("+0200");
 });
@@ -133,7 +133,7 @@ it("Does not throw without TZOFFSETTO - gh#278", async () => {
 
 	const timeZoneProp = convertIcsTimezoneProp(undefined, timeZonePropString);
 
-	expect(timeZoneProp.start).toStrictEqual(new Date("1970-03-29T01:00:00Z"));
+	expect(timeZoneProp.start.value).toStrictEqual(new Date("1970-03-29T01:00:00Z"));
 });
 
 it("Throws a clear error without TZOFFSETFROM - gh#278", async () => {

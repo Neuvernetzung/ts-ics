@@ -85,10 +85,18 @@ describe("Other parameters on single values", () => {
 			timezones: [
 				{
 					id: { value: "Custom/Zone", nonStandard: { "X-T": "1" } },
+					lastModified: {
+						date: new Date("2024-01-01T12:00:00Z"),
+						nonStandard: { "X-L": "1" },
+					},
 					props: [
 						{
 							type: "STANDARD",
-							start: new Date("1970-10-25T01:00:00Z"),
+							start: {
+								value: new Date("1970-10-25T01:00:00Z"),
+								nonStandard: { "X-D": "1" },
+								iana: { FOO: "bar" },
+							},
 							offsetFrom: { value: "+0200", nonStandard: { "X-F": "1" } },
 							offsetTo: { value: "+0100" },
 							comment: { value: "Winterzeit", language: "de" },
@@ -105,7 +113,12 @@ describe("Other parameters on single values", () => {
 		expect(generated).toContain("METHOD;X-M=1:PUBLISH\r\n");
 		expect(generated).toContain("X-WR-CALNAME;LANGUAGE=de:Kalender\r\n");
 		expect(generated).toContain("TZID;X-T=1:Custom/Zone\r\n");
-		expect(generated).toContain("DTSTART:19701025T030000\r\n");
+		expect(generated).toContain(
+			"LAST-MODIFIED;X-L=1:20240101T120000Z\r\n",
+		);
+		expect(generated).toContain(
+			"DTSTART;FOO=bar;X-D=1:19701025T030000\r\n",
+		);
 		expect(generated).toContain("TZOFFSETFROM;X-F=1:+0200\r\n");
 		expect(generated).toContain("TZOFFSETTO:+0100\r\n");
 		expect(generated).toContain("COMMENT;LANGUAGE=de:Winterzeit\r\n");
@@ -117,6 +130,16 @@ describe("Other parameters on single values", () => {
 			"VERSION;X-V=1:2.0",
 			"PRODID:-//Test//EN",
 			"X-WR-CALNAME;LANGUAGE=de:Kalender",
+			"BEGIN:VTIMEZONE",
+			"TZID:Custom/Zone",
+			"LAST-MODIFIED;X-L=1:20240101T120000Z",
+			"BEGIN:DAYLIGHT",
+			"DTSTART;FOO=bar;X-D=1:19700329T020000",
+			"TZOFFSETFROM:+0100",
+			"TZOFFSETTO:+0200",
+			"RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU",
+			"END:DAYLIGHT",
+			"END:VTIMEZONE",
 			"BEGIN:VEVENT",
 			"UID;X-UID=1:1",
 			"DTSTAMP:20250101T090000Z",

@@ -66,7 +66,7 @@ const computeTransitions = (timezone: IcsTimezone, date: Date): Transitions => {
 
 	// Same expansion and order as before (#279): props in order, then stable sort by onset.
 	const expanded = extendTimezoneProps(horizon, timezone.props)
-		.map((prop, index) => ({ prop, index, start: prop.start.getTime() }))
+		.map((prop, index) => ({ prop, index, start: prop.start.value.getTime() }))
 		.sort((a, b) => a.start - b.start || a.index - b.index);
 
 	return {

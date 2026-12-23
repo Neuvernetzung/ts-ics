@@ -7,6 +7,7 @@ import {
 } from "ts-ics";
 import * as z from "zod";
 import { zIcsUnknownComponentValuesShape } from "../values/unknown";
+import { zIcsDateObject } from "../values/date";
 import { zIcsTimezoneProp } from "./timezoneProp";
 
 export const zIcsTimezone: z.ZodType<
@@ -16,7 +17,7 @@ export const zIcsTimezone: z.ZodType<
 	IcsTimezone<any>
 > = z.object({
 	id: zIcsProperty(z.string()),
-	lastModified: z.date().optional(),
+	lastModified: zIcsDateObject.optional(),
 	url: zIcsProperty(z.url()).optional(),
 	props: z.array(zIcsTimezoneProp),
 	nonStandard: z.record(z.string(), z.any()).optional(),

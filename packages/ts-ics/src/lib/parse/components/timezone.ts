@@ -2,7 +2,7 @@ import { VTIMEZONE_OBJECT_KEY } from "@/constants";
 import { VTIMEZONE_TO_OBJECT_KEYS } from "@/constants/keys/timezone";
 import type { ConvertTimezone, IcsTimezone } from "@/types/components/timezone";
 
-import { convertIcsDateTime } from "../values/date";
+import { convertIcsTimeStamp } from "../values/timeStamp";
 import { convertIcsTimezoneProp } from "../components/timezoneProp";
 import type { NonStandardValuesGeneric } from "@/types/nonStandard/nonStandardValues";
 import { _convertIcsComponent } from "./_component";
@@ -19,7 +19,11 @@ export const convertIcsTimezone = <T extends NonStandardValuesGeneric>(
       icsComponent: VTIMEZONE_OBJECT_KEY,
       objectKeyMap: VTIMEZONE_TO_OBJECT_KEYS,
       convertValues: {
-        lastModified: ({ line }) => convertIcsDateTime(undefined, line),
+        lastModified: ({ line }) =>
+          convertIcsTimeStamp(undefined, line, {
+            timezones: options?.timezones,
+            onUnknownTimezone: options?.onUnknownTimezone,
+          }),
       },
       childComponents: {
         props: {

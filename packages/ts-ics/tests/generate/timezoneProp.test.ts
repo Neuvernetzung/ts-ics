@@ -9,7 +9,7 @@ it("Generate non standard value", () => {
     type: "STANDARD",
     offsetFrom: { value: "-0500" },
     offsetTo: { value: "-0400" },
-    start: date,
+    start: { value: date },
   };
 
   const timezonePropString = generateIcsTimezoneProp<{ wtf: string }>(
@@ -31,7 +31,7 @@ it("Generate DTSTART - MUST be specified as a date with a local time value - gh#
     type: "STANDARD",
     offsetFrom: { value: "-0500" },
     offsetTo: { value: "-0400" },
-    start: date,
+    start: { value: date },
   };
 
   const timezonePropString = generateIcsTimezoneProp(timezoneProp);
@@ -44,7 +44,7 @@ it("Generate DTSTART with TZOFFSETFROM and round trip - gh#278", () => {
     type: "DAYLIGHT",
     offsetFrom: { value: "+0100" },
     offsetTo: { value: "+0200" },
-    start: new Date("1970-03-29T01:00:00Z"),
+    start: { value: new Date("1970-03-29T01:00:00Z") },
   };
 
   const timezonePropString = generateIcsTimezoneProp(timezoneProp);

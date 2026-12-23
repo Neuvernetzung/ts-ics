@@ -18,7 +18,7 @@ export const zIcsTimezoneProp: z.ZodType<
 	IcsTimezoneProp<any>
 > = z.object({
 	type: z.enum(TIMEZONE_PROP_COMPONENTS),
-	start: z.date(),
+	start: zIcsProperty(z.date()),
 	offsetTo: zIcsProperty(z.string()),
 	offsetFrom: zIcsProperty(z.string()),
 	recurrenceRule: zIcsRecurrenceRule.optional(),
