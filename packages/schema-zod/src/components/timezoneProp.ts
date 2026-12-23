@@ -6,6 +6,7 @@ import {
 	TIMEZONE_PROP_COMPONENTS,
 } from "ts-ics";
 import * as z from "zod";
+import { zIcsUnknownComponentValuesShape } from "../values/unknown";
 import { zIcsDateObject } from "../values/date";
 import { zIcsRecurrenceRule } from "../values/recurrenceRule";
 
@@ -24,6 +25,7 @@ export const zIcsTimezoneProp: z.ZodType<
 	recurrenceDate: zIcsDateObject.optional(),
 	name: z.string().optional(),
 	nonStandard: z.record(z.string(), z.any()).optional(),
+	...zIcsUnknownComponentValuesShape,
 });
 
 export const parseIcsTimezoneProp = <T extends NonStandardValuesGeneric>(

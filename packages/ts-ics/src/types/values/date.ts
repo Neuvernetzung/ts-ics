@@ -1,3 +1,4 @@
+import type { IcsOtherParameters } from "../unknown";
 import type { ConvertLineType, ParseLineType } from "../parse";
 import type { IcsTimezone } from "../components/timezone";
 
@@ -12,7 +13,7 @@ export type DateObjectTzProps = {
   tzoffset: string;
 };
 
-export type IcsDateObject = {
+export type IcsDateObject = IcsOtherParameters & {
   date: Date;
   type?: DateObjectType;
   local?: DateObjectTzProps;

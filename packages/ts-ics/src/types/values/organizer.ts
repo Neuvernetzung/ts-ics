@@ -1,6 +1,7 @@
+import type { IcsOtherParameters } from "../unknown";
 import type { ConvertLineType, ParseLineType } from "../parse";
 
-export type IcsOrganizer = {
+export type IcsOrganizer = IcsOtherParameters & {
   name?: string;
   email: string;
   dir?: string;

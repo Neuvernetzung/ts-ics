@@ -1,3 +1,4 @@
+import type { IcsUnknownComponentValues } from "../unknown";
 import type { IcsAlarm } from "./alarm";
 import type {
   IcsDateObject,
@@ -51,6 +52,8 @@ export type IcsTodoBase<
   exceptionDates?: IcsExceptionDates;
   alarms?: IcsAlarm<TNonStandardValues>[];
   nonStandard?: Partial<TNonStandardValues>;
+  iana?: IcsUnknownComponentValues["iana"];
+  unknownComponents?: IcsUnknownComponentValues["unknownComponents"];
 };
 
 export type IcsTodo<

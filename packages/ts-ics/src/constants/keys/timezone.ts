@@ -3,7 +3,7 @@ import { invertKeys, keysFromObject } from "./utils";
 
 export type IcsTimezoneObjectKey = Exclude<
   keyof IcsTimezone,
-  "props" | "nonStandard"
+  "props" | "nonStandard" | "iana" | "unknownComponents"
 >;
 export type IcsTimezoneObjectKeys = IcsTimezoneObjectKey[];
 

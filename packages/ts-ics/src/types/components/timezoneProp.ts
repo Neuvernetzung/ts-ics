@@ -1,3 +1,4 @@
+import type { IcsUnknownComponentValues } from "../unknown";
 import {
   VTIMEZONE_DAYLIGHT_OBJECT_KEY,
   VTIMEZONE_STANDARD_OBJECT_KEY,
@@ -34,6 +35,8 @@ export type IcsTimezoneProp<
   recurrenceDate?: IcsDateObject;
   name?: string;
   nonStandard?: TNonStandardValues;
+  iana?: IcsUnknownComponentValues["iana"];
+  unknownComponents?: IcsUnknownComponentValues["unknownComponents"];
 };
 
 export type ParseTimezonePropOptions<

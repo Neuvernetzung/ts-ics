@@ -1,3 +1,5 @@
+import type { IcsOtherParameters } from "../unknown";
+import type { IcsUnknownComponentValues } from "../unknown";
 import type {
   IcsDateObject,
   UnknownTimezoneBehavior,
@@ -38,7 +40,7 @@ export type IcsFreeBusyTimeValueBase = {
 export type IcsFreeBusyTimeValue = IcsFreeBusyTimeValueBase &
   IcsFreeBusyTimeValueDurationOrEnd;
 
-export type IcsFreeBusyTime = {
+export type IcsFreeBusyTime = IcsOtherParameters & {
   type?: FreeBusyType;
   values: IcsFreeBusyTimeValue[];
 };
@@ -60,6 +62,8 @@ export type IcsFreeBusy<
   freeBusy?: IcsFreeBusyTime[];
   comment?: string;
   nonStandard?: Partial<TNonStandardValues>;
+  iana?: IcsUnknownComponentValues["iana"];
+  unknownComponents?: IcsUnknownComponentValues["unknownComponents"];
 };
 
 export type ParseFreeBusyOptions<

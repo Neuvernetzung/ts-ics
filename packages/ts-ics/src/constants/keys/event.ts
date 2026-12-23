@@ -3,7 +3,7 @@ import { invertKeys, keysFromObject } from "./utils";
 
 export type IcsEventObjectKey = Exclude<
   keyof IcsEvent,
-  "nonStandard" | "descriptionAltRep"
+  "nonStandard" | "iana" | "unknownComponents" | "descriptionAltRep"
 >;
 
 export type IcsEventObjectKeys = IcsEventObjectKey[];

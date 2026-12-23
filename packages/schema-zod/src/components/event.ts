@@ -7,6 +7,7 @@ import {
   type ParseEvent,
 } from "ts-ics";
 import * as z from "zod";
+import { zIcsUnknownComponentValuesShape } from "../values/unknown";
 import { zIcsDateObject } from "../values/date";
 import { zIcsExceptionDates } from "../values/exceptionDate";
 import { zIcsAttendee } from "../values/attendee";
@@ -54,6 +55,7 @@ export const zIcsEventBase: z.ZodType<IcsEventBase, IcsEventBase> = z.object({
   attendees: z.array(zIcsAttendee).optional(),
   comment: z.string().optional(),
   nonStandard: z.record(z.string(), z.any()).optional(),
+  ...zIcsUnknownComponentValuesShape,
 });
 
 export const zIcsEvent: z.ZodType<

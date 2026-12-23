@@ -10,6 +10,8 @@ import {
 	type IcsFreeBusyTime,
 } from "ts-ics";
 import * as z from "zod";
+import { zIcsUnknownComponentValuesShape } from "../values/unknown";
+import { zIcsOtherParametersShape } from "../values/unknown";
 import { zIcsAttendee } from "../values/attendee";
 import { zIcsClassType } from "../values/class";
 import { zIcsDateObject } from "../values/date";
@@ -40,6 +42,7 @@ export const zIcsFreeBusyTime: z.ZodType<IcsFreeBusyTime, IcsFreeBusyTime> =
 	z.object({
 		type: z.enum(freeBusyTypes).optional(),
 		values: z.array(zIcsFreeBusyValue),
+		...zIcsOtherParametersShape,
 	});
 
 export const zIcsFreeBusy: z.ZodType<
@@ -59,6 +62,7 @@ export const zIcsFreeBusy: z.ZodType<
 	comment: z.string().optional(),
 	freeBusy: z.array(zIcsFreeBusyTime).optional(),
 	nonStandard: z.record(z.string(), z.any()).optional(),
+	...zIcsUnknownComponentValuesShape,
 });
 
 export const parseIcsFreeBusy = <T extends NonStandardValuesGeneric>(

@@ -1,3 +1,4 @@
+import type { IcsOtherParameters } from "../unknown";
 import type { ConvertLineType, ParseLineType } from "../parse";
 
 export const attachmentEncodingTypes = ["BASE64"] as const;
@@ -10,7 +11,8 @@ export const attachmentValueTypes = ["BINARY"] as const;
 export type IcsAttachmentValueTypes = typeof attachmentValueTypes;
 export type IcsAttachmentValueType = IcsAttachmentValueTypes[number];
 
-export type IcsAttachment =
+export type IcsAttachment = IcsOtherParameters &
+  (
   | {
       type: "uri";
       url: string;
@@ -26,7 +28,8 @@ export type IcsAttachment =
       encoding?: IcsAttachmentEncodingType;
       value?: IcsAttachmentValueType;
       binary: string;
-    };
+    }
+  );
 
 export type ConvertAttachment = ConvertLineType<IcsAttachment>;
 

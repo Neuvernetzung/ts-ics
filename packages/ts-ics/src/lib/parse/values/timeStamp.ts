@@ -1,6 +1,11 @@
 import { addMilliseconds } from "date-fns";
 
-import type { Line, ParseTimeStampOptions, ConvertTimeStamp } from "@/types";
+import type {
+  ConvertTimeStamp,
+  IcsDateObject,
+  Line,
+  ParseTimeStampOptions,
+} from "@/types";
 import type { DateObjectType } from "@/types/values/date";
 
 import { convertIcsDateTime, convertIcsDate } from "./date";
@@ -11,8 +16,16 @@ import {
 } from "@/utils/timezone/getTimezone";
 import { getLineOptionValue } from "../utils/options";
 import { standardValidate } from "../utils/standardValidate";
+import { getIcsOtherParameters } from "../utils/otherParameters";
 
-const __convertIcsTimeStamp = (line: Line, options?: ParseTimeStampOptions) => {
+// Parameters read into typed fields; all others are kept as other parameters.
+const DATE_OBJECT_PARAMETERS = ["TZID", "VALUE"] as const;
+
+/** Converts the value and its `VALUE`/`TZID` parameters, without other parameters. */
+export const convertIcsDateObject = (
+  line: Line,
+  options?: ParseTimeStampOptions
+): IcsDateObject => {
   const valueType = getLineOptionValue(line.options, "VALUE") as
     | DateObjectType
     | undefined;
@@ -70,5 +83,8 @@ export const convertIcsTimeStamp: ConvertTimeStamp = (
   line,
   options
 ) => {
-  return standardValidate(schema, __convertIcsTimeStamp(line, options));
+  return standardValidate(schema, {
+    ...convertIcsDateObject(line, options),
+    ...getIcsOtherParameters(line.options, DATE_OBJECT_PARAMETERS),
+  });
 };

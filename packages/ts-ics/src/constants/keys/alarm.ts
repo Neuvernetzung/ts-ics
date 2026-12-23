@@ -1,7 +1,7 @@
 import type { IcsAlarm } from "@/types";
 import { invertKeys, keysFromObject } from "./utils";
 
-export type IcsAlarmObjectKey = Exclude<keyof IcsAlarm, "nonStandard">;
+export type IcsAlarmObjectKey = Exclude<keyof IcsAlarm, "nonStandard" | "iana" | "unknownComponents">;
 export type IcsAlarmObjectKeys = IcsAlarmObjectKey[];
 
 export const VALARM_TO_KEYS = {

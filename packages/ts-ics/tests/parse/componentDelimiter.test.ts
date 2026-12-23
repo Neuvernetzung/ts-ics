@@ -56,7 +56,7 @@ it.each(payloads)("Keeps component delimiters inside values: %s", (value) => {
 	const event = calendar.events?.[0];
 	expect(event?.summary).toBe(value);
 	expect(event?.description).toBe(value);
-	expect(event?.nonStandard).toEqual({ test: value });
+	expect(event?.nonStandard).toEqual({ test: [{ name: "X-TEST", value }] });
 	expect(event?.end?.date.toISOString()).toBe("2025-01-01T11:00:00.000Z");
 	expect(event?.alarms).toHaveLength(1);
 	expect(event?.alarms?.[0].description).toBe(value);

@@ -1,6 +1,7 @@
 import type { IcsAttachment } from "@/types/values/attachment";
 
 import { generateIcsLine } from "../utils/addLine";
+import { getIcsOtherParameterOptions } from "../utils/otherParameters";
 import { generateIcsOptions } from "../utils/generateOptions";
 
 export const generateIcsAttachment = (attachment: IcsAttachment) => {
@@ -11,6 +12,7 @@ export const generateIcsAttachment = (attachment: IcsAttachment) => {
           key: "FMTTYPE",
           value: attachment.formatType,
         },
+        ...getIcsOtherParameterOptions(attachment),
       ].filter((v) => !!v)
     );
 
@@ -22,6 +24,7 @@ export const generateIcsAttachment = (attachment: IcsAttachment) => {
       [
         attachment.value && { key: "VALUE", value: attachment.value },
         attachment.encoding && { key: "ENCODING", value: attachment.encoding },
+        ...getIcsOtherParameterOptions(attachment),
       ].filter((v) => !!v)
     );
 

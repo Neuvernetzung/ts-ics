@@ -1,6 +1,7 @@
 import type { IcsTrigger } from "@/types";
 
 import { generateIcsDuration } from "./duration";
+import { getIcsOtherParameterOptions } from "../utils/otherParameters";
 import { generateIcsLine } from "../utils/addLine";
 import { generateIcsOptions } from "../utils/generateOptions";
 import { generateIcsUtcDateTime } from "./date";
@@ -12,7 +13,10 @@ export const generateIcsTrigger = (trigger: IcsTrigger) => {
     return generateIcsLine(
       "TRIGGER",
       generateIcsUtcDateTime(trigger.value?.date),
-      generateIcsOptions([{ key: "VALUE", value: "DATE-TIME" }])
+      generateIcsOptions([
+        { key: "VALUE", value: "DATE-TIME" },
+        ...getIcsOtherParameterOptions(trigger),
+      ])
     );
   }
 
@@ -23,6 +27,7 @@ export const generateIcsTrigger = (trigger: IcsTrigger) => {
           key: "RELATED",
           value: trigger.options.related,
         },
+        ...getIcsOtherParameterOptions(trigger),
       ].filter((v) => !!v)
     );
 

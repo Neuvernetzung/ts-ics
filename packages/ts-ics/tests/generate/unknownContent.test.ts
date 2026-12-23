@@ -1,0 +1,152 @@
+import { generateIcsCalendar } from "@/lib/generate/components/calendar";
+import { generateIcsEvent } from "@/lib/generate/components/event";
+import { generateIcsAlarm } from "@/lib/generate/components/alarm";
+import type { IcsAlarm, IcsEvent } from "@/types";
+
+// #285: unknown IANA/X- properties, components and parameters are generated again.
+
+const date = new Date("2025-01-01T10:00:00Z");
+
+const baseEvent: IcsEvent = {
+	uid: "abc@example.com",
+	summary: "Test",
+	stamp: { date },
+	start: { date },
+	duration: { hours: 1 },
+};
+
+const unfold = (ics: string) => ics.replace(/\r\n /g, "");
+
+it("Generates kept X- properties with their name and parameters", () => {
+	const ics = generateIcsEvent({
+		...baseEvent,
+		nonStandard: {
+			foo: [
+				{ name: "X-FOO", value: "a" },
+				{ name: "X-FOO", value: "b", options: { "X-LABEL": "b,c" } },
+			],
+			isCustomer: "yes",
+		},
+	});
+
+	expect(ics).toContain("X-FOO:a\r\n");
+	expect(ics).toContain('X-FOO;X-LABEL="b,c":b\r\n');
+	expect(ics).toContain("X-IS-CUSTOMER:yes\r\n");
+});
+
+it("Generates IANA properties and unknown components", () => {
+	const ics = generateIcsEvent({
+		...baseEvent,
+		iana: {
+			CONFERENCE: [
+				{ value: "https://example.com/a", options: { VALUE: "URI", FEATURE: "VIDEO" } },
+			],
+		},
+		unknownComponents: [
+			{
+				name: "X-FOO",
+				properties: [{ name: "X-BAR", value: "baz", options: { "X-P": "1" } }],
+				components: [{ name: "X-INNER", properties: [], components: [] }],
+			},
+		],
+	});
+
+	expect(ics).toContain(
+		"CONFERENCE;VALUE=URI;FEATURE=VIDEO:https://example.com/a\r\n",
+	);
+	expect(ics).toContain(
+		"BEGIN:X-FOO\r\nX-BAR;X-P=1:baz\r\nBEGIN:X-INNER\r\nEND:X-INNER\r\nEND:X-FOO\r\nEND:VEVENT\r\n",
+	);
+});
+
+it("Generates unknown components of a calendar", () => {
+	const ics = generateIcsCalendar({
+		version: "2.0",
+		prodId: "test",
+		unknownComponents: [
+			{
+				name: "VAVAILABILITY",
+				properties: [{ name: "UID", value: "a" }],
+				components: [],
+			},
+		],
+	});
+
+	expect(ics).toContain("BEGIN:VAVAILABILITY\r\nUID:a\r\nEND:VAVAILABILITY\r\n");
+});
+
+it("Rejects invalid names of kept content", () => {
+	expect(() =>
+		generateIcsEvent({
+			...baseEvent,
+			iana: { "BAD:NAME": [{ value: "x" }] },
+		}),
+	).toThrow();
+	expect(() =>
+		generateIcsEvent({
+			...baseEvent,
+			unknownComponents: [
+				{ name: "X-FOO\r\nBEGIN:VEVENT", properties: [], components: [] },
+			],
+		}),
+	).toThrow();
+});
+
+it("Generates other parameters of values", () => {
+	const ics = unfold(
+		generateIcsEvent({
+			...baseEvent,
+			start: { date, nonStandard: { "X-SRC": "a" } },
+			organizer: {
+				email: "jane@example.com",
+				iana: { LANGUAGE: "de" },
+			},
+			attendees: [
+				{
+					email: "john@example.com",
+					nonStandard: { "X-NUM-GUESTS": "0" },
+					iana: { EMAIL: "john@example.com" },
+				},
+			],
+			recurrenceId: {
+				value: { date },
+				range: "THISANDFUTURE",
+				nonStandard: { "X-A": "1" },
+			},
+		}),
+	);
+
+	expect(ics).toContain("DTSTART;X-SRC=a:20250101T100000Z");
+	expect(ics).toContain("ORGANIZER;LANGUAGE=de:MAILTO:jane@example.com");
+	expect(ics).toContain(
+		"ATTENDEE;EMAIL=john@example.com;X-NUM-GUESTS=0:MAILTO:john@example.com",
+	);
+	expect(ics).toContain(
+		"RECURRENCE-ID;RANGE=THISANDFUTURE;X-A=1:20250101T100000Z",
+	);
+});
+
+it("Generates other parameters of triggers and attachments", () => {
+	const alarm: IcsAlarm = {
+		action: "AUDIO",
+		trigger: {
+			type: "absolute",
+			value: { date },
+			nonStandard: { "X-A": "1" },
+		},
+		attachments: [
+			{
+				type: "uri",
+				url: "https://example.com/a",
+				nonStandard: { "X-APPLE-FILENAME": "a.wav" },
+			},
+		],
+	};
+
+	const ics = unfold(generateIcsAlarm(alarm));
+
+	expect(ics).toContain("TRIGGER;VALUE=DATE-TIME;X-A=1:20250101T100000Z");
+	expect(ics).toContain(
+		'ATTACH;X-APPLE-FILENAME=a.wav:https://example.com/a',
+	);
+});

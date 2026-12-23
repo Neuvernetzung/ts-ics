@@ -2,6 +2,7 @@ import type { IcsOrganizer } from "@/types/values/organizer";
 
 import { generateIcsMail } from "./mail";
 import { generateIcsLine } from "../utils/addLine";
+import { getIcsOtherParameterOptions } from "../utils/otherParameters";
 import { generateIcsOptions } from "../utils/generateOptions";
 
 export const generateIcsOrganizer = (organizer: IcsOrganizer) => {
@@ -14,6 +15,7 @@ export const generateIcsOrganizer = (organizer: IcsOrganizer) => {
         value: generateIcsMail(organizer.sentBy),
         quoted: true,
       },
+      ...getIcsOtherParameterOptions(organizer),
     ].filter((v) => !!v)
   );
 

@@ -1,7 +1,8 @@
+import type { IcsOtherParameters } from "../unknown";
 import type { IcsDateObject, TimezoneOptions } from "./date";
 import type { ConvertLineType, ParseLineType } from "../parse";
 
-export type IcsRecurrenceId = {
+export type IcsRecurrenceId = IcsOtherParameters & {
   range?: "THISANDFUTURE";
   value: IcsDateObject;
 };

@@ -1,5 +1,6 @@
 import type { ConvertFreeBusyTime, FreeBusyType } from "@/types";
 import { getLineOptionValue } from "../utils/options";
+import { getIcsOtherParameters } from "../utils/otherParameters";
 import { standardValidate } from "../utils/standardValidate";
 import { convertIcsDateTime } from "./date";
 import { convertIcsDuration } from "./duration";
@@ -23,4 +24,5 @@ export const convertIcsFreeBusyTime: ConvertFreeBusyTime = (schema, line) =>
 
       return { start, end };
     }),
+    ...getIcsOtherParameters(line.options, ["FBTYPE"]),
   });

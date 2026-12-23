@@ -1,7 +1,7 @@
 import type { IcsFreeBusy } from "@/types";
 import { invertKeys, keysFromObject } from "./utils";
 
-export type IcsFreeBusyObjectKey = Exclude<keyof IcsFreeBusy, "nonStandard">;
+export type IcsFreeBusyObjectKey = Exclude<keyof IcsFreeBusy, "nonStandard" | "iana" | "unknownComponents">;
 
 export type IcsFreeBusyObjectKeys = IcsFreeBusyObjectKey[];
 

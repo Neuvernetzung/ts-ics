@@ -1,3 +1,4 @@
+import type { IcsUnknownComponentValues } from "../unknown";
 import type {
   IcsDateObject,
   UnknownTimezoneBehavior,
@@ -40,6 +41,8 @@ export type IcsJournal<
   geo?: string;
   exceptionDates?: IcsExceptionDates;
   nonStandard?: Partial<TNonStandardValues>;
+  iana?: IcsUnknownComponentValues["iana"];
+  unknownComponents?: IcsUnknownComponentValues["unknownComponents"];
 };
 
 export type ParseJournalOptions<

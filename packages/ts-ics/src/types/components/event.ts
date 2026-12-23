@@ -1,3 +1,4 @@
+import type { IcsUnknownComponentValues } from "../unknown";
 import type { IcsAlarm } from "./alarm";
 import type { IcsAttendee } from "../values/attendee";
 import type {
@@ -52,6 +53,8 @@ export type IcsEventBase<
   attendees?: IcsAttendee[];
   comment?: string;
   nonStandard?: Partial<TNonStandardValues>;
+  iana?: IcsUnknownComponentValues["iana"];
+  unknownComponents?: IcsUnknownComponentValues["unknownComponents"];
 };
 
 export type IcsEvent<

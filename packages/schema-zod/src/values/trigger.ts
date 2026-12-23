@@ -8,6 +8,7 @@ import {
 	triggerRelations,
 } from "ts-ics";
 import * as z from "zod";
+import { zIcsOtherParametersShape } from "./unknown";
 import { zIcsDateObject } from "./date";
 import { zIcsDuration } from "./duration";
 
@@ -27,6 +28,7 @@ export const zIcsTriggerOptions: z.ZodType<
 export const zIcsTriggerBase: z.ZodType<IcsTriggerBase, IcsTriggerBase> =
 	z.object({
 		options: zIcsTriggerOptions.optional(),
+		...zIcsOtherParametersShape,
 	});
 
 export const zIcsTrigger: z.ZodType<IcsTrigger, IcsTrigger> = z.intersection(

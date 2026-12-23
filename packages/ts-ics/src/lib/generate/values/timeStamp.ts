@@ -7,6 +7,7 @@ import {
   generateIcsUtcDateTime,
 } from "./date";
 import { generateIcsLine } from "../utils/addLine";
+import { getIcsOtherParameterOptions } from "../utils/otherParameters";
 import {
   generateIcsOptions,
   type GenerateIcsOptionsProps,
@@ -37,6 +38,7 @@ export const generateIcsTimeStamp = (
       dateObject.type && { key: "VALUE", value: dateObject.type },
       writeTzid && local && { key: "TZID", value: local.timezone },
       ...lineOptions,
+      ...getIcsOtherParameterOptions(dateObject),
     ].filter((v) => !!v)
   );
 

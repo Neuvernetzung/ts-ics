@@ -1,4 +1,5 @@
 import * as z from "zod";
+import { zIcsUnknownComponentValuesShape } from "../values/unknown";
 import {
   calendarMethods,
   calendarVersions,
@@ -36,6 +37,7 @@ export const zIcsCalendar: z.ZodType<
   freeBusy: z.array(zIcsFreeBusy).optional(),
   name: z.string().optional(),
   nonStandard: z.record(z.string(), z.any()).optional(),
+  ...zIcsUnknownComponentValuesShape,
 });
 
 export const parseIcsCalendar = <T extends NonStandardValuesGeneric>(

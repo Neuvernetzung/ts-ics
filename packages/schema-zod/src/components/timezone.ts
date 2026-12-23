@@ -5,6 +5,7 @@ import {
 	type ParseTimezone,
 } from "ts-ics";
 import * as z from "zod";
+import { zIcsUnknownComponentValuesShape } from "../values/unknown";
 import { zIcsTimezoneProp } from "./timezoneProp";
 
 export const zIcsTimezone: z.ZodType<
@@ -18,6 +19,7 @@ export const zIcsTimezone: z.ZodType<
 	url: z.url().optional(),
 	props: z.array(zIcsTimezoneProp),
 	nonStandard: z.record(z.string(), z.any()).optional(),
+	...zIcsUnknownComponentValuesShape,
 });
 
 export const parseIcsTimezone = <T extends NonStandardValuesGeneric>(

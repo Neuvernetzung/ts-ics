@@ -1,19 +1,19 @@
 import * as z from "zod";
 import { convertNonStandardValues } from "@/lib/parse/nonStandard/nonStandardValues";
-import type { Line, NonStandardValuesGeneric } from "@/types";
+import type { IcsUnknownProperty, NonStandardValuesGeneric } from "@/types";
+
+const createBase = (): { nonStandard?: NonStandardValuesGeneric } => ({});
 
 it("Parse non standard values", () => {
 	const nonStandardValue = "Test";
 	const keyName = "handledProp";
 	const propertyName = "X-HANDLED-PROP-123";
 
-	const nonStandard: Record<string, Line> = {
-		[propertyName]: { value: nonStandardValue },
-	};
+	const properties: IcsUnknownProperty[] = [
+		{ name: propertyName, value: nonStandardValue },
+	];
 
-	const base: { nonStandard?: NonStandardValuesGeneric } = { nonStandard: {} };
-
-	const result = convertNonStandardValues(base, nonStandard, {
+	const result = convertNonStandardValues(createBase(), properties, {
 		[keyName]: {
 			name: propertyName,
 			convert: (line) => line.value,
@@ -24,20 +24,36 @@ it("Parse non standard values", () => {
 	expect(result.nonStandard?.[keyName]).toBe(nonStandardValue);
 });
 
-it("Parse unhandled non standard values", () => {
-	const nonStandardValue = "Test";
-	const keyName = "unhandledProp";
-	const propertyName = "X-UNHANDLED-PROP";
+it("Keeps unhandled non standard values with their name", () => {
+	const properties: IcsUnknownProperty[] = [
+		{ name: "X-UNHANDLED-PROP", value: "Test" },
+	];
 
-	const nonStandard: Record<string, Line> = {
-		[propertyName]: { value: nonStandardValue },
-	};
+	const result = convertNonStandardValues(createBase(), properties);
 
-	const base: { nonStandard?: NonStandardValuesGeneric } = { nonStandard: {} };
+	expect(result.nonStandard?.unhandledProp).toEqual([
+		{ name: "X-UNHANDLED-PROP", value: "Test" },
+	]);
+});
 
-	const result = convertNonStandardValues(base, nonStandard);
+it("Keeps every occurrence and the parameters of unhandled non standard values", () => {
+	const properties: IcsUnknownProperty[] = [
+		{ name: "X-FOO", value: "a" },
+		{ name: "X-FOO", value: "b", options: { "X-BAR": "baz" } },
+	];
 
-	expect(result.nonStandard?.[keyName]).toBe(nonStandardValue);
+	const result = convertNonStandardValues(createBase(), properties);
+
+	expect(result.nonStandard?.foo).toEqual([
+		{ name: "X-FOO", value: "a" },
+		{ name: "X-FOO", value: "b", options: { "X-BAR": "baz" } },
+	]);
+});
+
+it("Does not set nonStandard without X- properties", () => {
+	const result = convertNonStandardValues(createBase(), []);
+
+	expect(result).toEqual({});
 });
 
 it("Parse non standard values as number", () => {
@@ -46,16 +62,14 @@ it("Parse non standard values as number", () => {
 	const keyName = "handledProp";
 	const propertyName = "X-HANDLED-PROP-123";
 
-	const nonStandard: Record<string, Line> = {
-		[propertyName]: { value: nonStandardValue },
-	};
+	const properties: IcsUnknownProperty[] = [
+		{ name: propertyName, value: nonStandardValue },
+	];
 
-	const base: { nonStandard?: NonStandardValuesGeneric } = { nonStandard: {} };
-
-	const result = convertNonStandardValues(base, nonStandard, {
+	const result = convertNonStandardValues(createBase(), properties, {
 		[keyName]: {
 			name: propertyName,
-			convert: (line) => parseInt(line.value),
+			convert: (line) => parseInt(line.value, 10),
 			schema: z.number(),
 		},
 	});
@@ -69,18 +83,16 @@ it("Parse non standard values with options", () => {
 	const keyName = "handledProp";
 	const propertyName = "X-HANDLED-PROP-123";
 
-	const nonStandard: Record<string, Line> = {
-		[propertyName]: { value: nonStandardValue, options },
-	};
+	const properties: IcsUnknownProperty[] = [
+		{ name: propertyName, value: nonStandardValue, options },
+	];
 
-	const base: { nonStandard?: NonStandardValuesGeneric } = { nonStandard: {} };
-
-	const result = convertNonStandardValues(base, nonStandard, {
+	const result = convertNonStandardValues(createBase(), properties, {
 		[keyName]: {
 			name: propertyName,
 			convert: (line) => ({
 				name: line.value,
-				age: line.options?.age ? parseInt(String(line.options.age)) : undefined,
+				age: line.options?.age ? parseInt(String(line.options.age), 10) : undefined,
 			}),
 			schema: z.object({ name: z.string(), age: z.number().optional() }),
 		},
@@ -88,6 +100,6 @@ it("Parse non standard values with options", () => {
 
 	expect(result.nonStandard?.[keyName]).toStrictEqual({
 		name: nonStandardValue,
-		age: parseInt(options.age),
+		age: parseInt(options.age, 10),
 	});
 });

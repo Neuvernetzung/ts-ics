@@ -1,7 +1,8 @@
 import type { ConvertTrigger, IcsTriggerRelation, IcsTrigger } from "@/types";
 
 import { convertIcsDuration } from "./duration";
-import { convertIcsTimeStamp } from "./timeStamp";
+import { convertIcsDateObject } from "./timeStamp";
+import { getIcsOtherParameters } from "../utils/otherParameters";
 import { getLineOptionValue } from "../utils/options";
 import { standardValidate } from "../utils/standardValidate";
 
@@ -13,7 +14,9 @@ export const convertIcsTrigger: ConvertTrigger = (schema, line, options) => {
   if (valueType === "DATE-TIME" || valueType === "DATE") {
     const trigger: IcsTrigger = {
       type: "absolute",
-      value: convertIcsTimeStamp(undefined, line, options),
+      // The parameters belong to the TRIGGER, not to the date inside it.
+      value: convertIcsDateObject(line, options),
+      ...getIcsOtherParameters(line.options, ["VALUE"]),
     };
 
     return standardValidate(schema, trigger);
@@ -25,6 +28,7 @@ export const convertIcsTrigger: ConvertTrigger = (schema, line, options) => {
     type: "relative",
     value: convertIcsDuration(undefined, line),
     ...(related && { options: { related } }),
+    ...getIcsOtherParameters(line.options, ["VALUE", "RELATED"]),
   };
 
   return standardValidate(schema, trigger);

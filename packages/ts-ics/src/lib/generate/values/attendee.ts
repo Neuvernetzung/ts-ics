@@ -2,6 +2,7 @@ import type { IcsAttendee } from "@/types/values/attendee";
 
 import { generateIcsMail } from "../values/mail";
 import { generateIcsLine } from "../utils/addLine";
+import { getIcsOtherParameterOptions } from "../utils/otherParameters";
 import { generateIcsOptions } from "../utils/generateOptions";
 
 export const generateIcsAttendee = (attendee: IcsAttendee, key: string) => {
@@ -37,6 +38,7 @@ export const generateIcsAttendee = (attendee: IcsAttendee, key: string) => {
           value: attendee.rsvp === true ? "TRUE" : "FALSE",
         },
       attendee.cutype && { key: "CUTYPE", value: attendee.cutype },
+      ...getIcsOtherParameterOptions(attendee),
     ].filter((v) => !!v)
   );
 
