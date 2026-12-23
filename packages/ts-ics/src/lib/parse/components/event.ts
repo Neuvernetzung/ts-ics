@@ -57,7 +57,6 @@ export const convertIcsEvent = <T extends NonStandardValuesGeneric>(
         }),
       description: ({ line }) => convertIcsText(undefined, line),
       location: ({ line }) => convertIcsText(undefined, line),
-      comment: ({ line }) => convertIcsText(undefined, line),
       summary: ({ line }) => convertIcsText(undefined, line),
       recurrenceRule: ({ line }) =>
         convertIcsRecurrenceRule(undefined, line, {
@@ -86,6 +85,7 @@ export const convertIcsEvent = <T extends NonStandardValuesGeneric>(
         convertIcsProperty(line, convertIcsTimeTransparent(undefined, line)),
     },
     convertArrayValues: {
+      comments: ({ line }) => convertIcsText(undefined, line),
       // CATEGORIES may appear more than once; all lines are merged (RFC 5545 §3.8.1.2)
       categories: ({ line }) => convertIcsCategories(line),
       attendees: ({ line }) => convertIcsAttendee(undefined, line),

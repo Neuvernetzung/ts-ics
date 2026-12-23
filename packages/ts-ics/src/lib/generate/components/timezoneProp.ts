@@ -34,9 +34,11 @@ export const generateIcsTimezoneProp = <T extends NonStandardValuesGeneric>(
           )
         ),
       recurrenceRule: ({ value }) => generateIcsRecurrenceRule(value),
-      comment: ({ icsKey, value }) => generateIcsText(icsKey, value),
       recurrenceDate: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value),
+    },
+    generateArrayValues: {
+      comments: ({ icsKey, value }) => generateIcsText(icsKey, value),
     },
     omitGenerateKeys: ["type"],
     nonStandard: options?.nonStandard,

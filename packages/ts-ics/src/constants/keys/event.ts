@@ -34,7 +34,7 @@ export const VEVENT_TO_KEYS = {
   attach: "ATTACH",
   recurrenceId: "RECURRENCE-ID",
   attendees: "ATTENDEE",
-  comment: "COMMENT",
+  comments: "COMMENT",
 } as const satisfies Record<IcsEventObjectKey, string>;
 
 export const VEVENT_TO_OBJECT_KEYS = invertKeys(VEVENT_TO_KEYS);

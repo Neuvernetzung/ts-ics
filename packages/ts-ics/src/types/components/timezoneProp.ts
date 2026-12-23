@@ -37,7 +37,7 @@ export type IcsTimezoneProp<
   offsetTo: IcsProperty<string>;
   offsetFrom: IcsProperty<string>;
   recurrenceRule?: IcsRecurrenceRule;
-  comment?: IcsText;
+  comments?: IcsText[];
   recurrenceDate?: IcsDateObject;
   name?: string;
   nonStandard?: TNonStandardValues;

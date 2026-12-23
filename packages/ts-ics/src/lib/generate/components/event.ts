@@ -63,7 +63,6 @@ export const generateIcsEvent = <T extends NonStandardValuesGeneric>(
       categories: ({ icsKey, value }) => generateIcsCategories(icsKey, value),
       description: ({ icsKey, value }) => generateIcsText(icsKey, value),
       location: ({ icsKey, value }) => generateIcsText(icsKey, value),
-      comment: ({ icsKey, value }) => generateIcsText(icsKey, value),
       summary: ({ icsKey, value }) => generateIcsText(icsKey, value),
       recurrenceRule: ({ value }) => generateIcsRecurrenceRule(value),
       duration: ({ icsKey, value }) =>
@@ -77,6 +76,7 @@ export const generateIcsEvent = <T extends NonStandardValuesGeneric>(
         }),
     },
     generateArrayValues: {
+      comments: ({ icsKey, value }) => generateIcsText(icsKey, value),
       attendees: ({ value }) => generateIcsAttendee(value, "ATTENDEE"),
       exceptionDates: ({ value }) =>
         generateIcsExceptionDate(value, "EXDATE", {

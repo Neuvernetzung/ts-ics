@@ -22,7 +22,7 @@ export const zIcsTimezoneProp: z.ZodType<
 	offsetTo: zIcsProperty(z.string()),
 	offsetFrom: zIcsProperty(z.string()),
 	recurrenceRule: zIcsRecurrenceRule.optional(),
-	comment: zIcsText.optional(),
+	comments: z.array(zIcsText).optional(),
 	recurrenceDate: zIcsDateObject.optional(),
 	name: z.string().optional(),
 	nonStandard: z.record(z.string(), z.any()).optional(),

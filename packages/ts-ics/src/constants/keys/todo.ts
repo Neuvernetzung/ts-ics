@@ -29,7 +29,7 @@ export const VTODO_TO_KEYS = {
   attach: "ATTACH",
   recurrenceId: "RECURRENCE-ID",
   attendees: "ATTENDEE",
-  comment: "COMMENT",
+  comments: "COMMENT",
   completed: "COMPLETED",
   due: "DUE",
   percentComplete: "PERCENT-COMPLETE",

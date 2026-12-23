@@ -62,7 +62,7 @@ export type IcsFreeBusy<
   url?: IcsProperty<string>;
   attendees?: IcsAttendee[];
   freeBusy?: IcsFreeBusyTime[];
-  comment?: IcsText;
+  comments?: IcsText[];
   nonStandard?: Partial<TNonStandardValues>;
   iana?: IcsUnknownComponentValues["iana"];
   unknownComponents?: IcsUnknownComponentValues["unknownComponents"];

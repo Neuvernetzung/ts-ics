@@ -50,7 +50,7 @@ export type IcsTodoBase<
   attach?: string;
   attendees?: IcsAttendee[];
   categories?: string[];
-  comment?: IcsText;
+  comments?: IcsText[];
   exceptionDates?: IcsExceptionDates;
   alarms?: IcsAlarm<TNonStandardValues>[];
   nonStandard?: Partial<TNonStandardValues>;

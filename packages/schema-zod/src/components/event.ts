@@ -53,7 +53,7 @@ export const zIcsEventBase: z.ZodType<IcsEventBase, IcsEventBase> = z.object({
   attach: z.string().optional(),
   recurrenceId: zIcsRecurrenceId.optional(),
   attendees: z.array(zIcsAttendee).optional(),
-  comment: zIcsText.optional(),
+  comments: z.array(zIcsText).optional(),
   nonStandard: z.record(z.string(), z.any()).optional(),
   ...zIcsUnknownComponentValuesShape,
 });

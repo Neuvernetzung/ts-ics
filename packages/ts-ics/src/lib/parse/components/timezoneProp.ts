@@ -61,7 +61,6 @@ export const convertIcsTimezoneProp = <T extends NonStandardValuesGeneric>(
     objectKeyMap: VTIMEZONE_PROP_TO_OBJECT_KEYS,
     defaultValues: { type },
     convertValues: {
-      comment: ({ line }) => convertIcsText(undefined, line),
       // TZNAME stays a string until #286.
       name: ({ line }) => line.value,
       // The onset is DTSTART read in the offset in use before it, TZOFFSETFROM (RFC 5545 §3.6.5).
@@ -86,6 +85,9 @@ export const convertIcsTimezoneProp = <T extends NonStandardValuesGeneric>(
           timezones: options?.timezones,
           onUnknownTimezone: options?.onUnknownTimezone,
         }),
+    },
+    convertArrayValues: {
+      comments: ({ line }) => convertIcsText(undefined, line),
     },
     nonStandard: options?.nonStandard,
     timezones: options?.timezones,
