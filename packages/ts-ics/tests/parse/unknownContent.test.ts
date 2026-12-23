@@ -43,7 +43,7 @@ describe("X- properties", () => {
 			eventLines(["X-COUNT:5", "X-OTHER:x"]),
 			{
 				nonStandard: {
-					count: { name: "X-COUNT", convert: (line) => Number(line.value) },
+					count: { name: "X-COUNT", convert: ({ line }) => Number(line.value) },
 				},
 			},
 		);

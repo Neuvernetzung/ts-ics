@@ -49,7 +49,7 @@ it("Test non standard value", async () => {
 		nonStandard: {
 			wtf: {
 				name: "X-WTF",
-				convert: (line) => line.value,
+				convert: ({ line }) => line.value,
 				schema: z.string(),
 			},
 		},

@@ -31,9 +31,9 @@ const generateUnknownNonStandardValue = (key: string, value: unknown) => {
 
 /**
  * Writes the `nonStandard` values of a component. Values with a `nonStandard` option are written by
- * its `generate` function. All others are written as X- properties: an `IcsUnknownProperty` (as parsed)
- * keeps its name and parameters, an array writes one line per entry, any other value is written as a string
- * under the upper-cased key with an `X-` prefix (`isCustomer` → `X-IS-CUSTOMER`).
+ * its `generate` function, one line per entry if it returns an array. All others are written as X- properties:
+ * an `IcsUnknownProperty` (as parsed) keeps its name and parameters, an array writes one line per entry,
+ * any other value is written as a string under the upper-cased key with an `X-` prefix (`isCustomer` → `X-IS-CUSTOMER`).
  */
 export const generateNonStandardValues = <T extends NonStandardValuesGeneric>(
   nonStandardValues?: T,
@@ -56,15 +56,16 @@ export const generateNonStandardValues = <T extends NonStandardValuesGeneric>(
       return;
     }
 
-    const line = option.generate(value);
+    const lines = option.generate(value);
 
-    if (!line) return;
+    if (!lines) return;
 
-    nonStandardValuesString += generateIcsLine(
-      assertIcsName(option.name),
-      line.value,
-      generateIcsOptions(getIcsLineOptions(line.options))
-    );
+    for (const line of Array.isArray(lines) ? lines : [lines])
+      nonStandardValuesString += generateIcsLine(
+        assertIcsName(option.name),
+        line.value,
+        generateIcsOptions(getIcsLineOptions(line.options))
+      );
   });
 
   return nonStandardValuesString;
