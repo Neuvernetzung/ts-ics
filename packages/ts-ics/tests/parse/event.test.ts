@@ -121,10 +121,12 @@ it("Expect 'formatLines' to handle multiple line breaks correctly", async () => 
 	const event: IcsEvent = {
 		start: { date: new Date("2024-08-23T22:00:00Z") },
 		stamp: { date: new Date("2024-08-23T22:00:00Z") },
-		summary: "Holiday",
-		uid: "123",
-		description:
-			"Dear Mr. Admin,\n\nWe would like to use the appointment to discuss the information regarding the administration of travel documents for the trip to Norway for [Travel Company].\n\n\n\nBest regards,\n\nTest User",
+		summary: { value: "Holiday" },
+		uid: { value: "123" },
+		description: {
+			value:
+				"Dear Mr. Admin,\n\nWe would like to use the appointment to discuss the information regarding the administration of travel documents for the trip to Norway for [Travel Company].\n\n\n\nBest regards,\n\nTest User",
+		},
 		end: { date: new Date("2024-09-06T21:00:00Z") },
 	};
 
@@ -177,9 +179,10 @@ it("Event Description AltRep support #197", async () => {
 		`DESCRIPTION;ALTREP="data:text/html,%3Cb%3Erich%20%3Ci%3Etext%3C%2Fi%3E%3C%2Fb%3E":rich text`,
 		"END:VEVENT",
 	]);
-	expect(convertIcsEvent(undefined, event).descriptionAltRep).toBe(
-		"data:text/html,%3Cb%3Erich%20%3Ci%3Etext%3C%2Fi%3E%3C%2Fb%3E",
-	);
+	expect(convertIcsEvent(undefined, event).description).toEqual({
+		value: "rich text",
+		altRep: "data:text/html,%3Cb%3Erich%20%3Ci%3Etext%3C%2Fi%3E%3C%2Fb%3E",
+	});
 });
 
 it("Keeps SEQUENCE:0 and PRIORITY:0 (#267)", () => {
@@ -195,14 +198,14 @@ it("Keeps SEQUENCE:0 and PRIORITY:0 (#267)", () => {
 	]);
 
 	const parsed = convertIcsEvent(undefined, event);
-	expect(parsed.sequence).toBe(0);
-	expect(parsed.priority).toBe("0");
+	expect(parsed.sequence?.value).toBe(0);
+	expect(parsed.priority?.value).toBe("0");
 
 	const generated = generateIcsEvent(parsed);
 	expect(generated).toContain("SEQUENCE:0\r\n");
 	expect(generated).toContain("PRIORITY:0\r\n");
 
 	const reparsed = convertIcsEvent(undefined, generated);
-	expect(reparsed.sequence).toBe(0);
-	expect(reparsed.priority).toBe("0");
+	expect(reparsed.sequence?.value).toBe(0);
+	expect(reparsed.priority?.value).toBe("0");
 });

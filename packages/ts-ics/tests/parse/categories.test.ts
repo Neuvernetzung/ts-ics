@@ -59,8 +59,8 @@ describe("CATEGORIES (#271)", () => {
 
 	it("escapes categories when generating VEVENT and round-trips", () => {
 		const event: IcsEvent = {
-			uid: "1",
-			summary: "Event",
+			uid: { value: "1" },
+			summary: { value: "Event" },
 			stamp: { date },
 			start: { date },
 			duration: { hours: 1 },
@@ -72,14 +72,14 @@ describe("CATEGORIES (#271)", () => {
 	});
 
 	it("escapes categories when generating VTODO and round-trips", () => {
-		const todo: IcsTodo = { uid: "1", stamp: { date }, categories };
+		const todo: IcsTodo = { uid: { value: "1" }, stamp: { date }, categories };
 		const ics = generateIcsTodo(todo);
 		expect(ics).toContain(escaped);
 		expect(convertIcsTodo(undefined, ics).categories).toEqual(categories);
 	});
 
 	it("escapes categories when generating VJOURNAL and round-trips", () => {
-		const journal: IcsJournal = { uid: "1", stamp: { date }, categories };
+		const journal: IcsJournal = { uid: { value: "1" }, stamp: { date }, categories };
 		const ics = generateIcsJournal(journal);
 		expect(ics).toContain(escaped);
 		expect(convertIcsJournal(undefined, ics).categories).toEqual(categories);

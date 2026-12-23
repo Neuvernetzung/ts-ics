@@ -67,7 +67,7 @@ describe("Date-less todo is parsed from schema package gh#257", () => {
 
       const todo = schemaPackage.parseIcsTodo(todoString);
 
-      expect(todo.summary).toBe("Todo without any dates");
+      expect(todo.summary.value).toBe("Todo without any dates");
       expect(todo.start).toBeUndefined();
       expect(todo.due).toBeUndefined();
       expect(todo.duration).toBeUndefined();

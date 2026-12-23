@@ -54,18 +54,18 @@ it.each(payloads)("Keeps component delimiters inside values: %s", (value) => {
 
 	expect(calendar.events).toHaveLength(1);
 	const event = calendar.events?.[0];
-	expect(event?.summary).toBe(value);
-	expect(event?.description).toBe(value);
+	expect(event?.summary?.value).toBe(value);
+	expect(event?.description?.value).toBe(value);
 	expect(event?.nonStandard).toEqual({ test: [{ name: "X-TEST", value }] });
 	expect(event?.end?.date.toISOString()).toBe("2025-01-01T11:00:00.000Z");
 	expect(event?.alarms).toHaveLength(1);
-	expect(event?.alarms?.[0].description).toBe(value);
+	expect(event?.alarms?.[0].description?.value).toBe(value);
 	expect(event?.alarms?.[0].trigger.type).toBe("relative");
 
 	expect(calendar.todos).toHaveLength(1);
-	expect(calendar.todos?.[0].summary).toBe(value);
+	expect(calendar.todos?.[0].summary?.value).toBe(value);
 	expect(calendar.journals).toHaveLength(1);
-	expect(calendar.journals?.[0].summary).toBe(value);
+	expect(calendar.journals?.[0].summary?.value).toBe(value);
 	expect(calendar.timezones).toBeUndefined();
 });
 
@@ -83,7 +83,7 @@ it("Does not truncate a value containing END:VEVENT", () => {
 		]),
 	);
 
-	expect(event.summary).toBe("Hallo END:VEVENT Welt");
+	expect(event.summary?.value).toBe("Hallo END:VEVENT Welt");
 	expect(event.end?.date.toISOString()).toBe("2025-01-01T11:00:00.000Z");
 });
 
@@ -102,7 +102,7 @@ it("Does not treat a folded continuation as a delimiter", () => {
 		]),
 	);
 
-	expect(event.summary).toBe("xEND:VEVENT");
+	expect(event.summary?.value).toBe("xEND:VEVENT");
 	expect(event.end?.date.toISOString()).toBe("2025-01-01T11:00:00.000Z");
 });
 
@@ -123,6 +123,6 @@ it.each(["\n", "\r"])("Supports %j line breaks", (lineBreak) => {
 		].join(lineBreak),
 	);
 
-	expect(calendar.events?.[0].summary).toBe("x BEGIN:VALARM END:VALARM y");
+	expect(calendar.events?.[0].summary?.value).toBe("x BEGIN:VALARM END:VALARM y");
 	expect(calendar.events?.[0].alarms).toBeUndefined();
 });

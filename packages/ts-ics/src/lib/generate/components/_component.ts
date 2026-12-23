@@ -5,6 +5,7 @@ import type {
   UnknownTimezoneBehavior,
   NonStandardValuesGeneric,
   IcsUnknownComponentValues,
+  IcsProperty,
 } from "@/types";
 import { getKeys } from "../utils/getKeys";
 import {
@@ -14,6 +15,14 @@ import {
 } from "../utils/addLine";
 import { generateNonStandardValues } from "../nonStandard";
 import { generateIcsUnknownComponentValues } from "../utils/unknown";
+import { generateIcsProperty } from "../values/property";
+
+const isIcsProperty = (value: unknown): value is IcsProperty<unknown> =>
+  typeof value === "object" &&
+  value !== null &&
+  !Array.isArray(value) &&
+  !(value instanceof Date) &&
+  "value" in value;
 
 type PickArrays<T> = {
   [K in keyof T as Exclude<T[K], undefined> extends unknown[]
@@ -115,6 +124,12 @@ export const _generateIcsComponent = <
 
     if (generateValueFunction) {
       icsString += generateValueFunction({ icsKey, value, key });
+      return;
+    }
+
+    // Fallback: a property object ({ value, ...other parameters }) or a plain value.
+    if (isIcsProperty(value)) {
+      icsString += generateIcsProperty(icsKey, value, String(value.value));
       return;
     }
 

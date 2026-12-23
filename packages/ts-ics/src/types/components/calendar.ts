@@ -1,3 +1,4 @@
+import type { IcsProperty } from "../values/property";
 import type { IcsUnknownComponentValues } from "../unknown";
 import type { IcsEvent } from "./event";
 import type { IcsFreeBusy } from "./freebusy";
@@ -24,15 +25,16 @@ export type IcsCalendarVersion = IcsCalendarVersions[number];
 export type IcsCalendar<
   TNonStandardValues extends NonStandardValuesGeneric = NonStandardValuesGeneric
 > = {
-  version: IcsCalendarVersion;
-  prodId: string;
-  method?: IcsCalenderMethod | string;
+  version: IcsProperty<IcsCalendarVersion>;
+  prodId: IcsProperty<string>;
+  method?: IcsProperty<IcsCalenderMethod | string>;
   timezones?: IcsTimezone<TNonStandardValues>[];
   events?: IcsEvent<TNonStandardValues>[];
   todos?: IcsTodo<TNonStandardValues>[];
   journals?: IcsJournal<TNonStandardValues>[];
   freeBusy?: IcsFreeBusy<TNonStandardValues>[];
-  name?: string;
+  /** X-WR-CALNAME */
+  name?: IcsProperty<string>;
   nonStandard?: Partial<TNonStandardValues>;
   iana?: IcsUnknownComponentValues["iana"];
   unknownComponents?: IcsUnknownComponentValues["unknownComponents"];

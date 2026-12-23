@@ -1,3 +1,5 @@
+import type { IcsProperty } from "../values/property";
+import type { IcsText } from "../values/text";
 import type { IcsUnknownComponentValues } from "../unknown";
 import type { IcsAlarm } from "./alarm";
 import type { IcsAttendee } from "../values/attendee";
@@ -5,7 +7,7 @@ import type {
   IcsDateObject,
   UnknownTimezoneBehavior,
 } from "../values/date";
-import type { IcsDuration } from "../values/duration";
+import type { IcsDurationProperty } from "../values/duration";
 import type { IcsOrganizer } from "../values/organizer";
 import type { IcsRecurrenceRule } from "../values/recurrenceRule";
 import type { IcsRecurrenceId } from "../values/recurrenceId";
@@ -21,37 +23,36 @@ import type {
 } from "../nonStandard/nonStandardValues";
 
 export type IcsEventDurationOrEnd =
-  | { duration: IcsDuration; end?: never | null }
+  | { duration: IcsDurationProperty; end?: never | null }
   | { duration?: never | null; end: IcsDateObject };
 
 export type IcsEventBase<
   TNonStandardValues extends NonStandardValuesGeneric = NonStandardValuesGeneric,
 > = {
-  summary: string;
-  uid: string;
+  summary: IcsText;
+  uid: IcsProperty<string>;
   created?: IcsDateObject;
   lastModified?: IcsDateObject;
   stamp: IcsDateObject;
   start: IcsDateObject;
-  location?: string;
-  description?: string;
-  descriptionAltRep?: string;
+  location?: IcsText;
+  description?: IcsText;
   categories?: string[];
   exceptionDates?: IcsExceptionDates;
   recurrenceRule?: IcsRecurrenceRule;
   alarms?: IcsAlarm<TNonStandardValues>[];
-  timeTransparent?: IcsTimeTransparentType;
-  url?: string;
-  geo?: string;
-  class?: IcsClassType;
+  timeTransparent?: IcsProperty<IcsTimeTransparentType>;
+  url?: IcsProperty<string>;
+  geo?: IcsProperty<string>;
+  class?: IcsProperty<IcsClassType>;
   organizer?: IcsOrganizer;
-  priority?: string;
-  sequence?: number;
-  status?: IcsEventStatusType;
+  priority?: IcsProperty<string>;
+  sequence?: IcsProperty<number>;
+  status?: IcsProperty<IcsEventStatusType>;
   attach?: string;
   recurrenceId?: IcsRecurrenceId;
   attendees?: IcsAttendee[];
-  comment?: string;
+  comment?: IcsText;
   nonStandard?: Partial<TNonStandardValues>;
   iana?: IcsUnknownComponentValues["iana"];
   unknownComponents?: IcsUnknownComponentValues["unknownComponents"];

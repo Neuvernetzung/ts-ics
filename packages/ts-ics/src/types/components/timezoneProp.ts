@@ -1,3 +1,5 @@
+import type { IcsProperty } from "../values/property";
+import type { IcsText } from "../values/text";
 import type { IcsUnknownComponentValues } from "../unknown";
 import {
   VTIMEZONE_DAYLIGHT_OBJECT_KEY,
@@ -28,10 +30,10 @@ export type IcsTimezoneProp<
 > = {
   type: IcsTimezonePropType;
   start: Date;
-  offsetTo: string;
-  offsetFrom: string;
+  offsetTo: IcsProperty<string>;
+  offsetFrom: IcsProperty<string>;
   recurrenceRule?: IcsRecurrenceRule;
-  comment?: string;
+  comment?: IcsText;
   recurrenceDate?: IcsDateObject;
   name?: string;
   nonStandard?: TNonStandardValues;

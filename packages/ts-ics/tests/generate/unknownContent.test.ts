@@ -8,8 +8,8 @@ import type { IcsAlarm, IcsEvent } from "@/types";
 const date = new Date("2025-01-01T10:00:00Z");
 
 const baseEvent: IcsEvent = {
-	uid: "abc@example.com",
-	summary: "Test",
+	uid: { value: "abc@example.com" },
+	summary: { value: "Test" },
 	stamp: { date },
 	start: { date },
 	duration: { hours: 1 },
@@ -61,8 +61,8 @@ it("Generates IANA properties and unknown components", () => {
 
 it("Generates unknown components of a calendar", () => {
 	const ics = generateIcsCalendar({
-		version: "2.0",
-		prodId: "test",
+		version: { value: "2.0" },
+		prodId: { value: "test" },
 		unknownComponents: [
 			{
 				name: "VAVAILABILITY",
@@ -128,7 +128,7 @@ it("Generates other parameters of values", () => {
 
 it("Generates other parameters of triggers and attachments", () => {
 	const alarm: IcsAlarm = {
-		action: "AUDIO",
+		action: { value: "AUDIO" },
 		trigger: {
 			type: "absolute",
 			value: { date },

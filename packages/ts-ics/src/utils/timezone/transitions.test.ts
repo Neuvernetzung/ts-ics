@@ -134,24 +134,24 @@ it("recomputes when the props of a timezone change", () => {
 	const timezone = parseTimezone();
 	const date = new Date(Date.UTC(2024, 6, 1));
 
-	expect(getTimezoneObjectOffset(date, timezone.id, [timezone])?.offset).toBe(
+	expect(getTimezoneObjectOffset(date, timezone.id.value, [timezone])?.offset).toBe(
 		"-0400",
 	);
 
 	timezone.props.push({
 		type: "STANDARD",
 		start: new Date(Date.UTC(2024, 5, 1)),
-		offsetFrom: "-0400",
-		offsetTo: "-0300",
+		offsetFrom: { value: "-0400" },
+		offsetTo: { value: "-0300" },
 	});
 
-	expect(getTimezoneObjectOffset(date, timezone.id, [timezone])?.offset).toBe(
+	expect(getTimezoneObjectOffset(date, timezone.id.value, [timezone])?.offset).toBe(
 		"-0300",
 	);
 
-	timezone.props = timezone.props.filter((prop) => prop.offsetTo !== "-0300");
+	timezone.props = timezone.props.filter((prop) => prop.offsetTo.value !== "-0300");
 
-	expect(getTimezoneObjectOffset(date, timezone.id, [timezone])?.offset).toBe(
+	expect(getTimezoneObjectOffset(date, timezone.id.value, [timezone])?.offset).toBe(
 		"-0400",
 	);
 });
@@ -163,7 +163,7 @@ it("finds timezones added to the array after the first lookup, first match wins"
 	expect(findTimezone("Custom/New_York", timezones)).toBe(first);
 	expect(findTimezone("Other/Zone", timezones)).toBeUndefined();
 
-	const other = { ...parseTimezone(), id: "Other/Zone" };
+	const other = { ...parseTimezone(), id: { value: "Other/Zone" } };
 	const duplicate = parseTimezone();
 	timezones.push(other, duplicate);
 

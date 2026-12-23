@@ -134,7 +134,7 @@ describe("Converters on the component tree", () => {
     );
 
     expect(parsed.events).toHaveLength(1);
-    expect(parsed.events?.[0].summary).toBe("Event");
+    expect(parsed.events?.[0].summary?.value).toBe("Event");
     // A VALARM inside an unknown component is not an alarm of the event.
     expect(parsed.events?.[0].alarms).toBeUndefined();
   });
@@ -160,14 +160,14 @@ describe("Converters on the component tree", () => {
       ])
     );
 
-    expect(parsed.events?.[0].summary).toBe("Event");
+    expect(parsed.events?.[0].summary?.value).toBe("Event");
     expect(parsed.events?.[0].alarms).toHaveLength(1);
   });
 
   it("Accepts an already parsed component node", () => {
     const root = parseIcsComponentTree(icsTestData(event()));
 
-    expect(convertIcsEvent(undefined, root.components[0]).summary).toBe(
+    expect(convertIcsEvent(undefined, root.components[0]).summary.value).toBe(
       "Event"
     );
   });

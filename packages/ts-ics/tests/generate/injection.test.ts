@@ -8,8 +8,8 @@ import type { IcsCalendar, IcsEvent } from "@/types";
 const date = new Date("2026-12-20T10:00:00Z");
 
 const baseEvent: IcsEvent = {
-  uid: "1@example.com",
-  summary: "Team meeting",
+  uid: { value: "1@example.com" },
+  summary: { value: "Team meeting" },
   stamp: { date },
   start: { date },
   end: { date: new Date("2026-12-20T11:00:00Z") },
@@ -25,8 +25,8 @@ const expectNoStrayLineBreaks = (ics: string) => {
 describe("Property injection - gh#264", () => {
   it("does not inject properties through the attendee name (PoC)", () => {
     const calendar: IcsCalendar = {
-      version: "2.0",
-      prodId: "-//example//example//EN",
+      version: { value: "2.0" },
+      prodId: { value: "-//example//example//EN" },
       events: [
         {
           ...baseEvent,
@@ -91,8 +91,8 @@ describe("Property injection - gh#264", () => {
     const parsed = convertIcsCalendar(
       undefined,
       generateIcsCalendar({
-        version: "2.0",
-        prodId: "-//example//example//EN",
+        version: { value: "2.0" },
+        prodId: { value: "-//example//example//EN" },
         events: [
           {
             ...baseEvent,
@@ -143,8 +143,8 @@ describe("Property injection - gh#264", () => {
   it("encodes a bare CR in text values", () => {
     const ics = generateIcsEvent({
       ...baseEvent,
-      summary: "Meeting\rATTENDEE;CN=Eve:mailto:eve@example.com",
-      location: "Room\r\n1",
+      summary: { value: "Meeting\rATTENDEE;CN=Eve:mailto:eve@example.com" },
+      location: { value: "Room\r\n1" },
     });
 
     expectNoStrayLineBreaks(ics);
@@ -160,7 +160,7 @@ describe("Property injection - gh#264", () => {
   it("strips line breaks from non-text values", () => {
     const ics = generateIcsEvent({
       ...baseEvent,
-      uid: "1@example.com\r\nATTENDEE:mailto:eve@example.com",
+      uid: { value: "1@example.com\r\nATTENDEE:mailto:eve@example.com" },
       attendees: [{ email: "a@example.com\rX-INJECTED:1" }],
     });
 

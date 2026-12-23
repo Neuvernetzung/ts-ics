@@ -180,13 +180,36 @@ const calendar = convertIcsCalendar(undefined, calendarString, {
 calendar.nonStandard?.tags; // ["work", "urgent"]
 ```
 
+### property values and parameters
+
+Every property allows parameters (RFC 5545 §3.2), so single values are objects: `{ value, nonStandard?, iana? }` (`IcsProperty<T>`), e.g. `uid`, `url`, `sequence`, `status`, `prodId` or `version`.
+
+`COMMENT`, `DESCRIPTION`, `LOCATION` and `SUMMARY` are `IcsText`, which also has `altRep` (`ALTREP`, RFC 5545 §3.2.1) and `language` (`LANGUAGE`, RFC 5545 §3.2.10):
+
+```ts
+const event: IcsEvent = {
+  uid: { value: "123" },
+  stamp: { date: new Date() },
+  start: { date: new Date() },
+  duration: { hours: 1 },
+  summary: { value: "Meeting", language: "en" },
+  description: {
+    value: "Plain text",
+    altRep: "data:text/html,%3Cb%3EHTML%3C%2Fb%3E",
+  },
+};
+// DESCRIPTION;ALTREP="data:text/html,%3Cb%3EHTML%3C%2Fb%3E":Plain text
+```
+
+`recurrenceRule` and `duration` stay objects and carry `nonStandard` and `iana` directly.
+
 ### unknown properties, components and parameters
 
 Content without a typed field is kept, so a parsed calendar is generated again without losing anything (RFC 5545 §3.6, §3.8.8):
 
 - `iana`: IANA properties without a typed field, keyed by name, e.g. `CALSCALE` or `CONFERENCE` (`Record<string, Line[]>`).
 - `unknownComponents`: IANA and X- components without a converter, e.g. `VAVAILABILITY` or `X-FOO`, with all their properties and sub-components (`IcsUnknownComponent[]`).
-- Values that carry parameters (attendee, organizer, attachment, trigger, date objects, recurrence ID, free/busy time) keep parameters without a typed field in `nonStandard` (X- parameters) and `iana` (all others), keyed by their upper-case name.
+- Every property value keeps parameters without a typed field in `nonStandard` (X- parameters) and `iana` (all others), keyed by their upper-case name.
 
 ```ts
 // ATTENDEE;CN=Jane;X-NUM-GUESTS=0;LANGUAGE=de:mailto:jane@example.com

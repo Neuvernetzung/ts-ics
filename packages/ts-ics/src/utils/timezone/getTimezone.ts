@@ -20,7 +20,7 @@ export const getTimezoneObjectOffset = (
 	const prop = vTimezone && getTimezonePropAt(vTimezone, date);
 
 	if (prop) {
-		const icsOffset = prop.offsetTo;
+		const icsOffset = prop.offsetTo.value;
 		const offset = icsOffset.length > 5 ? icsOffset.substring(0, 5) : icsOffset;
 
 		return { offset, milliseconds: timeZoneOffsetToMilliseconds(offset) };

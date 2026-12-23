@@ -1,17 +1,15 @@
-import { generateIcsLine } from "../utils/addLine";
-import { escapeTextString } from "../utils/escapeText";
-import {
-  generateIcsOptions,
-  type GenerateIcsOptionsProps,
-} from "../utils/generateOptions";
+import type { IcsText } from "@/types";
 
-export const generateIcsText = (
-  icsKey: string,
-  value: string,
-  options?: GenerateIcsOptionsProps
-) =>
-  generateIcsLine(
+import { escapeTextString } from "../utils/escapeText";
+import { generateIcsProperty } from "./property";
+
+export const generateIcsText = (icsKey: string, text: IcsText) =>
+  generateIcsProperty(
     icsKey,
-    escapeTextString(value),
-    options ? generateIcsOptions(options) : undefined
+    text,
+    escapeTextString(text.value),
+    [
+      text.altRep && { key: "ALTREP", value: text.altRep, quoted: true },
+      text.language && { key: "LANGUAGE", value: text.language },
+    ].filter((v) => !!v)
   );

@@ -12,6 +12,7 @@ import { convertIcsClass } from "../values/class";
 import { convertIcsJournalStatus } from "../values/status";
 import type { NonStandardValuesGeneric } from "@/types/nonStandard/nonStandardValues";
 import { _convertIcsComponent } from "./_component";
+import { convertIcsProperty } from "../values/property";
 import { convertIcsCategories } from "../values/categories";
 import { convertIcsInteger, convertIcsText } from "../values";
 
@@ -53,14 +54,19 @@ export const convertIcsJournal = <T extends NonStandardValuesGeneric>(
           onUnknownTimezone: options?.onUnknownTimezone,
         }),
       organizer: ({ line }) => convertIcsOrganizer(undefined, line),
-      sequence: ({ line }) => convertIcsInteger(undefined, line),
-      class: ({ line }) => convertIcsClass(undefined, line),
+      sequence: ({ line }) =>
+        convertIcsProperty(line, convertIcsInteger(undefined, line)),
+      class: ({ line }) =>
+        convertIcsProperty(line, convertIcsClass(undefined, line)),
       recurrenceId: ({ line }) =>
         convertIcsRecurrenceId(undefined, line, {
           timezones: options?.timezones,
           onUnknownTimezone: options?.onUnknownTimezone,
         }),
-      status: ({ line }) => convertIcsJournalStatus(undefined, line),
+      status: ({ line }) =>
+        convertIcsProperty(line, convertIcsJournalStatus(undefined, line)),
+      // ATTACH stays a string until #205.
+      attach: ({ line }) => line.value,
     },
     convertArrayValues: {
       // CATEGORIES may appear more than once; all lines are merged (RFC 5545 §3.8.1.2)

@@ -6,10 +6,10 @@ import { generateIcsAlarm } from "./alarm";
 import { generateIcsAttendee } from "../values/attendee";
 import { generateIcsExceptionDate } from "../values/exceptionDate";
 import { generateIcsDuration } from "../values/duration";
+import { generateIcsProperty } from "../values/property";
 import { generateIcsOrganizer } from "../values/organizer";
 import { generateIcsRecurrenceRule } from "../values/recurrenceRule";
 import { generateIcsTimeStamp } from "../values/timeStamp";
-import { generateIcsLine } from "../utils/addLine";
 import { generateIcsCategories } from "../values/categories";
 import type { NonStandardValuesGeneric } from "@/types/nonStandard/nonStandardValues";
 import { generateIcsRecurrenceId } from "../values/recurrenceId";
@@ -73,7 +73,7 @@ export const generateIcsTodo = <T extends NonStandardValuesGeneric>(
       summary: ({ icsKey, value }) => generateIcsText(icsKey, value),
       recurrenceRule: ({ value }) => generateIcsRecurrenceRule(value),
       duration: ({ icsKey, value }) =>
-        generateIcsLine(icsKey, generateIcsDuration(value)),
+        generateIcsProperty(icsKey, value, generateIcsDuration(value)),
       organizer: ({ value }) => generateIcsOrganizer(value),
       sequence: ({ icsKey, value }) => generateIcsInteger(icsKey, value),
       percentComplete: ({ icsKey, value }) => generateIcsInteger(icsKey, value),

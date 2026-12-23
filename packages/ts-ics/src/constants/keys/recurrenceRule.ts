@@ -1,7 +1,10 @@
-import type { IcsRecurrenceRule } from "@/types";
+import type { IcsOtherParameters, IcsRecurrenceRule } from "@/types";
 import { invertKeys, keysFromObject } from "./utils";
 
-export type IcsRecurrenceRuleObjectKey = keyof IcsRecurrenceRule;
+export type IcsRecurrenceRuleObjectKey = Exclude<
+  keyof IcsRecurrenceRule,
+  keyof IcsOtherParameters
+>;
 export type IcsRecurrenceRuleObjectKeys = IcsRecurrenceRuleObjectKey[];
 
 export const RRULE_TO_KEYS = {

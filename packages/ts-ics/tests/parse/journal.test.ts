@@ -79,10 +79,12 @@ it("Test Ics Journal Parse - recurrenceId gh#140", async () => {
 it("Expect 'formatLines' to handle multiple line breaks correctly", async () => {
 	const journal: IcsJournal = {
 		stamp: { date: new Date("2024-08-23T22:00:00Z") },
-		summary: "Holiday",
-		uid: "123",
-		description:
-			"Dear Mr. Admin,\n\nWe would like to use the appointment to discuss the information regarding the administration of travel documents for the trip to Norway for [Travel Company].\n\n\n\nBest regards,\n\nTest User",
+		summary: { value: "Holiday" },
+		uid: { value: "123" },
+		description: {
+			value:
+				"Dear Mr. Admin,\n\nWe would like to use the appointment to discuss the information regarding the administration of travel documents for the trip to Norway for [Travel Company].\n\n\n\nBest regards,\n\nTest User",
+		},
 	};
 
 	const generatedJournal = generateIcsJournal(journal);

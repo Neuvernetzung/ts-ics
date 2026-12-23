@@ -1,3 +1,5 @@
+import type { IcsProperty } from "../values/property";
+import type { IcsText } from "../values/text";
 import type { IcsUnknownComponentValues } from "../unknown";
 import type {
   IcsDateObject,
@@ -21,24 +23,24 @@ export type IcsJournal<
   TNonStandardValues extends NonStandardValuesGeneric = NonStandardValuesGeneric
 > = {
   stamp: IcsDateObject;
-  uid: string;
-  class?: IcsClassType;
+  uid: IcsProperty<string>;
+  class?: IcsProperty<IcsClassType>;
   created?: IcsDateObject;
   start?: IcsDateObject;
   lastModified?: IcsDateObject;
   organizer?: IcsOrganizer;
   recurrenceId?: IcsRecurrenceId;
-  sequence?: number;
-  status?: IcsJournalStatusType;
-  summary?: string;
-  url?: string;
+  sequence?: IcsProperty<number>;
+  status?: IcsProperty<IcsJournalStatusType>;
+  summary?: IcsText;
+  url?: IcsProperty<string>;
   recurrenceRule?: IcsRecurrenceRule;
   attach?: string;
   attendees?: IcsAttendee[];
   categories?: string[];
-  comment?: string;
-  description?: string;
-  geo?: string;
+  comment?: IcsText;
+  description?: IcsText;
+  geo?: IcsProperty<string>;
   exceptionDates?: IcsExceptionDates;
   nonStandard?: Partial<TNonStandardValues>;
   iana?: IcsUnknownComponentValues["iana"];

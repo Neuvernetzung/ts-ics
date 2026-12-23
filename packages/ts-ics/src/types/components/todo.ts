@@ -1,10 +1,12 @@
+import type { IcsProperty } from "../values/property";
+import type { IcsText } from "../values/text";
 import type { IcsUnknownComponentValues } from "../unknown";
 import type { IcsAlarm } from "./alarm";
 import type {
   IcsDateObject,
   UnknownTimezoneBehavior,
 } from "../values/date";
-import type { IcsDuration } from "../values/duration";
+import type { IcsDurationProperty } from "../values/duration";
 import type { IcsTimezone } from "./timezone";
 import type { ConvertComponentType, ParseComponentType } from "../parse";
 import type {
@@ -20,7 +22,7 @@ import type { IcsAttendee } from "../values/attendee";
 import type { IcsExceptionDates } from "../values/exceptionDate";
 
 export type IcsTodoDurationOrDue =
-  | { start: IcsDateObject; duration: IcsDuration; due?: never | null }
+  | { start: IcsDateObject; duration: IcsDurationProperty; due?: never | null }
   | { start?: never | null; duration?: never | null; due: IcsDateObject }
   | { start?: never | null; duration?: never | null; due?: never | null };
 
@@ -28,27 +30,27 @@ export type IcsTodoBase<
   TNonStandardValues extends NonStandardValuesGeneric = NonStandardValuesGeneric,
 > = {
   stamp: IcsDateObject;
-  uid: string;
-  class?: IcsClassType;
+  uid: IcsProperty<string>;
+  class?: IcsProperty<IcsClassType>;
   completed?: IcsDateObject;
   created?: IcsDateObject;
-  description?: string;
-  geo?: string;
+  description?: IcsText;
+  geo?: IcsProperty<string>;
   lastModified?: IcsDateObject;
-  location?: string;
+  location?: IcsText;
   organizer?: IcsOrganizer;
-  percentComplete?: number;
-  priority?: string;
+  percentComplete?: IcsProperty<number>;
+  priority?: IcsProperty<string>;
   recurrenceId?: IcsRecurrenceId;
-  sequence?: number;
-  status?: IcsTodoStatusType;
-  summary?: string;
-  url?: string;
+  sequence?: IcsProperty<number>;
+  status?: IcsProperty<IcsTodoStatusType>;
+  summary?: IcsText;
+  url?: IcsProperty<string>;
   recurrenceRule?: IcsRecurrenceRule;
   attach?: string;
   attendees?: IcsAttendee[];
   categories?: string[];
-  comment?: string;
+  comment?: IcsText;
   exceptionDates?: IcsExceptionDates;
   alarms?: IcsAlarm<TNonStandardValues>[];
   nonStandard?: Partial<TNonStandardValues>;

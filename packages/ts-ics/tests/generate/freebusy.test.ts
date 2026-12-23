@@ -9,7 +9,7 @@ it("Generate non standard value", () => {
     nonStandard: { wtf: "yeah" },
     stamp: { date },
     start: { date },
-    uid: "123",
+    uid: { value: "123" },
   };
 
   const freeBusyString = generateIcsFreeBusy<{ wtf: string }>(freeBusy, {
@@ -30,7 +30,7 @@ describe("Ensure Stamp is always generated in UTC Format", () => {
     const freeBusy: IcsFreeBusy = {
       stamp: { date: utcDate },
       start: { date: utcDate },
-      uid: "123",
+      uid: { value: "123" },
     };
 
     const freeBusyString = generateIcsFreeBusy(freeBusy);
@@ -42,7 +42,7 @@ describe("Ensure Stamp is always generated in UTC Format", () => {
     const freeBusy: IcsFreeBusy = {
       stamp: { date: localDate },
       start: { date: utcDate },
-      uid: "123",
+      uid: { value: "123" },
     };
 
     const freeBusyString = generateIcsFreeBusy(freeBusy);
@@ -61,7 +61,7 @@ describe("Ensure Stamp is always generated in UTC Format", () => {
         },
       },
       start: { date: utcDate },
-      uid: "123",
+      uid: { value: "123" },
     };
 
     const freeBusyString = generateIcsFreeBusy(freeBusy);
@@ -78,7 +78,7 @@ it("Generates FreeBusy Start and Duration correctly", () => {
       date: utcDate,
     },
     start: { date: utcDate },
-    uid: "123",
+    uid: { value: "123" },
     freeBusy: [
       {
         type: "BUSY-UNAVAILABLE",
@@ -103,7 +103,7 @@ it("Generates FreeBusy Start and End correctly", () => {
       date: utcDate,
     },
     start: { date: utcDate },
-    uid: "123",
+    uid: { value: "123" },
     freeBusy: [
       {
         type: "BUSY-UNAVAILABLE",
@@ -130,7 +130,7 @@ it("Generates FreeBusy multiple values", () => {
       date: utcDate,
     },
     start: { date: utcDate },
-    uid: "123",
+    uid: { value: "123" },
     freeBusy: [
       {
         type: "FREE",
@@ -159,7 +159,7 @@ it("Generates multiple FreeBusy fields", () => {
       date: utcDate,
     },
     start: { date: utcDate },
-    uid: "123",
+    uid: { value: "123" },
     freeBusy: [
       {
         type: "FREE",

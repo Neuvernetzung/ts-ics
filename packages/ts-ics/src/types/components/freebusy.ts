@@ -1,3 +1,5 @@
+import type { IcsProperty } from "../values/property";
+import type { IcsText } from "../values/text";
 import type { IcsOtherParameters } from "../unknown";
 import type { IcsUnknownComponentValues } from "../unknown";
 import type {
@@ -53,14 +55,14 @@ export type IcsFreeBusy<
   TNonStandardValues extends NonStandardValuesGeneric = NonStandardValuesGeneric,
 > = {
   stamp: IcsDateObject;
-  uid: string;
+  uid: IcsProperty<string>;
   start?: IcsDateObject;
   end?: IcsDateObject;
   organizer?: IcsOrganizer;
-  url?: string;
+  url?: IcsProperty<string>;
   attendees?: IcsAttendee[];
   freeBusy?: IcsFreeBusyTime[];
-  comment?: string;
+  comment?: IcsText;
   nonStandard?: Partial<TNonStandardValues>;
   iana?: IcsUnknownComponentValues["iana"];
   unknownComponents?: IcsUnknownComponentValues["unknownComponents"];

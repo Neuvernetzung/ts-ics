@@ -56,9 +56,11 @@ describe("Test in IcsEvent", () => {
 
   it("should escape text - gh#183", () => {
     const event: IcsEvent = {
-      description: `Start,-;-\n-\\N-\\-
+      description: {
+        value: `Start,-;-\n-\\N-\\-
 -\\n-\\\\End`,
-      summary: "Summary",
+      },
+      summary: { value: "Summary" },
       start: {
         date,
       },
@@ -68,7 +70,7 @@ describe("Test in IcsEvent", () => {
       stamp: {
         date,
       },
-      uid: "123",
+      uid: { value: "123" },
     };
     const icsCalendar = generateIcsEvent(event);
 

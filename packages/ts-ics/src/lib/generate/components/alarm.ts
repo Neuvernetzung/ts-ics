@@ -4,8 +4,8 @@ import type { IcsAlarm } from "@/types";
 import { generateIcsAttachment } from "../values/attachment";
 import { generateIcsAttendee } from "../values/attendee";
 import { generateIcsDuration } from "../values/duration";
+import { generateIcsProperty } from "../values/property";
 import { generateIcsTrigger } from "../values/trigger";
-import { generateIcsLine } from "../utils/addLine";
 import type { NonStandardValuesGeneric } from "@/types/nonStandard/nonStandardValues";
 import {
   _generateIcsComponent,
@@ -28,7 +28,7 @@ export const generateIcsAlarm = <T extends NonStandardValuesGeneric>(
     generateValues: {
       trigger: ({ value }) => generateIcsTrigger(value),
       duration: ({ icsKey, value }) =>
-        generateIcsLine(icsKey, generateIcsDuration(value)),
+        generateIcsProperty(icsKey, value, generateIcsDuration(value)),
       repeat: ({ icsKey, value }) => generateIcsInteger(icsKey, value),
       description: ({ icsKey, value }) => generateIcsText(icsKey, value),
       summary: ({ icsKey, value }) => generateIcsText(icsKey, value),

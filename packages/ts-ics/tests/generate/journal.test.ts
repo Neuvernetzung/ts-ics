@@ -8,8 +8,8 @@ it("Generate non standard value", () => {
     nonStandard: { wtf: "yeah" },
     stamp: { date },
     start: { date },
-    summary: "123",
-    uid: "123",
+    summary: { value: "123" },
+    uid: { value: "123" },
   };
 
   const journalString = generateIcsJournal<{ wtf: string }>(journal, {
@@ -27,8 +27,8 @@ it("Generate journal - handle RECURRENCE-ID correctly gh#159", () => {
   const journal: IcsJournal = {
     stamp: { date },
     start: { date },
-    summary: "123",
-    uid: "123",
+    summary: { value: "123" },
+    uid: { value: "123" },
     recurrenceId: { value: { date }, range: "THISANDFUTURE" },
   };
 
@@ -49,8 +49,8 @@ describe("Ensure Stamp is always generated in UTC Format", () => {
     const journal: IcsJournal = {
       stamp: { date: utcDate },
       start: { date: utcDate },
-      summary: "123",
-      uid: "123",
+      summary: { value: "123" },
+      uid: { value: "123" },
     };
 
     const journalString = generateIcsJournal(journal);
@@ -62,8 +62,8 @@ describe("Ensure Stamp is always generated in UTC Format", () => {
     const journal: IcsJournal = {
       stamp: { date: localDate },
       start: { date: utcDate },
-      summary: "123",
-      uid: "123",
+      summary: { value: "123" },
+      uid: { value: "123" },
     };
 
     const journalString = generateIcsJournal(journal);
@@ -82,8 +82,8 @@ describe("Ensure Stamp is always generated in UTC Format", () => {
         },
       },
       start: { date: utcDate },
-      summary: "123",
-      uid: "123",
+      summary: { value: "123" },
+      uid: { value: "123" },
     };
 
     const journalString = generateIcsJournal(journal);
@@ -98,9 +98,9 @@ it("SEQUENCE is generated correctly gh#174", () => {
   const journal: IcsJournal = {
     stamp: { date },
     start: { date },
-    summary: "123",
-    uid: "123",
-    sequence: 0,
+    summary: { value: "123" },
+    uid: { value: "123" },
+    sequence: { value: 0 },
   };
 
   const journalString = generateIcsJournal(journal);

@@ -15,3 +15,4 @@ export * from "./trigger";
 export * from "./weekDay";
 export * from "./weekDayNumber";
 export * from "./unknown";
+export * from "./property";

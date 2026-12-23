@@ -4,7 +4,7 @@ import type { IcsTimezone } from "@/types";
 it("Generate non standard value", () => {
   const timezone: IcsTimezone = {
     nonStandard: { wtf: "yeah" },
-    id: "1",
+    id: { value: "1" },
     props: [],
   };
 

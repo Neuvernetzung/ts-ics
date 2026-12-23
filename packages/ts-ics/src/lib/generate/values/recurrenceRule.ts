@@ -2,7 +2,11 @@ import { EQUAL_SIGN, SEMICOLON } from "@/constants";
 import type { IcsRecurrenceRule } from "@/types";
 
 import { generateIcsLine } from "../utils/addLine";
-import type { GenerateIcsOptionsProps } from "../utils/generateOptions";
+import {
+  generateIcsOptions,
+  type GenerateIcsOptionsProps,
+} from "../utils/generateOptions";
+import { getIcsOtherParameterOptions } from "../utils/otherParameters";
 import { generateIcsWeekdayNumber } from "../values/weekdayNumber";
 import { generateIcsDate, generateIcsUtcDateTime } from "./date";
 
@@ -50,7 +54,11 @@ export const generateIcsRecurrenceRule = (value: IcsRecurrenceRule) => {
     ].filter((v) => !!v),
   );
 
-  icsString += generateIcsLine("RRULE", options);
+  icsString += generateIcsLine(
+    "RRULE",
+    options,
+    generateIcsOptions(getIcsOtherParameterOptions(value)),
+  );
 
   return icsString;
 };

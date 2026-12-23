@@ -24,14 +24,14 @@ it("Test Ics Timestamp Generate - UTC", async () => {
 it("Test Ics Timestamp Generate - IcsTimezone", async () => {
   const offset = fictiveTimezone.props.sort((a, b) =>
     compareDesc(a.start, b.start)
-  )[0]?.offsetTo;
+  )[0]?.offsetTo.value;
 
   const dateObject: IcsDateObject = {
     date: new Date(`2025-04-10T08:30:00${offset}`),
     type: "DATE-TIME",
     local: {
       date: new Date("2025-04-10T08:30:00Z"),
-      timezone: fictiveTimezone.id,
+      timezone: fictiveTimezone.id.value,
       tzoffset: offset,
     },
   };

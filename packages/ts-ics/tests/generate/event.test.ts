@@ -9,8 +9,8 @@ it("Generate non standard value", () => {
     nonStandard: { wtf: "yeah" },
     stamp: { date },
     start: { date },
-    summary: "123",
-    uid: "123",
+    summary: { value: "123" },
+    uid: { value: "123" },
     duration: { days: 2 },
   };
 
@@ -29,8 +29,8 @@ it("Generate event - handle RECURRENCE-ID correctly gh#159", () => {
   const event: IcsEvent = {
     stamp: { date },
     start: { date },
-    summary: "123",
-    uid: "123",
+    summary: { value: "123" },
+    uid: { value: "123" },
     recurrenceId: { value: { date }, range: "THISANDFUTURE" },
     duration: { days: 2 },
   };
@@ -52,8 +52,8 @@ describe("Ensure Stamp is always generated in UTC Format", () => {
     const event: IcsEvent = {
       stamp: { date: utcDate },
       start: { date: utcDate },
-      summary: "123",
-      uid: "123",
+      summary: { value: "123" },
+      uid: { value: "123" },
       duration: { days: 2 },
     };
 
@@ -66,8 +66,8 @@ describe("Ensure Stamp is always generated in UTC Format", () => {
     const event: IcsEvent = {
       stamp: { date: localDate },
       start: { date: utcDate },
-      summary: "123",
-      uid: "123",
+      summary: { value: "123" },
+      uid: { value: "123" },
       duration: { days: 2 },
     };
 
@@ -87,8 +87,8 @@ describe("Ensure Stamp is always generated in UTC Format", () => {
         },
       },
       start: { date: utcDate },
-      summary: "123",
-      uid: "123",
+      summary: { value: "123" },
+      uid: { value: "123" },
       duration: { days: 2 },
     };
 
@@ -104,10 +104,10 @@ it("SEQUENCE is generated correctly gh#174", () => {
   const event: IcsEvent = {
     stamp: { date },
     start: { date },
-    summary: "123",
-    uid: "123",
+    summary: { value: "123" },
+    uid: { value: "123" },
     duration: { days: 2 },
-    sequence: 0,
+    sequence: { value: 0 },
   };
 
   const eventString = generateIcsEvent(event);
@@ -121,11 +121,13 @@ it("Generate Description AltRep - gh#197", () => {
   const event: IcsEvent = {
     stamp: { date },
     start: { date },
-    summary: "123",
-    uid: "123",
+    summary: { value: "123" },
+    uid: { value: "123" },
     duration: { days: 2 },
-    descriptionAltRep: "data:text/html,%3Cb%3Erich%3C%2Fb%3E",
-    description: "rich",
+    description: {
+      value: "rich",
+      altRep: "data:text/html,%3Cb%3Erich%3C%2Fb%3E",
+    },
   };
 
   const eventString = generateIcsEvent(event);
@@ -141,8 +143,8 @@ it("Generate event - omit DURATION line for empty duration gh#273", () => {
   const event: IcsEvent = {
     stamp: { date },
     start: { date },
-    summary: "123",
-    uid: "123",
+    summary: { value: "123" },
+    uid: { value: "123" },
     duration: {},
   };
 

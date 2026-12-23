@@ -5,6 +5,7 @@ import { generateIcsLocalOnlyDateTime } from "../values/date";
 import { generateIcsRecurrenceRule } from "../values/recurrenceRule";
 import { generateIcsTimeStamp } from "../values/timeStamp";
 import { generateIcsLine } from "../utils/addLine";
+import { generateIcsText } from "../values/text";
 import type { NonStandardValuesGeneric } from "@/types/nonStandard/nonStandardValues";
 import {
   _generateIcsComponent,
@@ -26,9 +27,10 @@ export const generateIcsTimezoneProp = <T extends NonStandardValuesGeneric>(
       start: ({ icsKey, value }) =>
         generateIcsLine(
           icsKey,
-          generateIcsLocalOnlyDateTime(value, timezoneProp.offsetFrom)
+          generateIcsLocalOnlyDateTime(value, timezoneProp.offsetFrom.value)
         ),
       recurrenceRule: ({ value }) => generateIcsRecurrenceRule(value),
+      comment: ({ icsKey, value }) => generateIcsText(icsKey, value),
       recurrenceDate: ({ icsKey, value }) =>
         generateIcsTimeStamp(icsKey, value),
     },

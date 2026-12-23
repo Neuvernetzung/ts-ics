@@ -74,7 +74,7 @@ describe("X- properties", () => {
 			]),
 		);
 
-		expect(calendar.name).toBe("Name");
+		expect(calendar.name?.value).toBe("Name");
 		expect(calendar.nonStandard).toBeUndefined();
 	});
 });
