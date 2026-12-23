@@ -6,6 +6,7 @@ import { generateIcsRecurrenceRule } from "../values/recurrenceRule";
 import { generateIcsTimeStamp } from "../values/timeStamp";
 import { generateIcsProperty } from "../values/property";
 import { generateIcsText } from "../values/text";
+import { generateIcsTimezoneName } from "../values/timezoneName";
 import type { NonStandardValuesGeneric } from "@/types/nonStandard/nonStandardValues";
 import {
   _generateIcsComponent,
@@ -38,7 +39,9 @@ export const generateIcsTimezoneProp = <T extends NonStandardValuesGeneric>(
         generateIcsTimeStamp(icsKey, value),
     },
     generateArrayValues: {
+      // COMMENT and TZNAME may occur several times, each with its own LANGUAGE (RFC 5545 §3.6.5).
       comments: ({ icsKey, value }) => generateIcsText(icsKey, value),
+      names: ({ icsKey, value }) => generateIcsTimezoneName(icsKey, value),
     },
     omitGenerateKeys: ["type"],
     nonStandard: options?.nonStandard,

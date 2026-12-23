@@ -1,3 +1,4 @@
+import type { IcsCategories } from "../values/categories";
 import type { IcsProperty } from "../values/property";
 import type { IcsText } from "../values/text";
 import type { IcsAttachment } from "../values/attachment";
@@ -39,7 +40,7 @@ export type IcsJournal<
   /** Every ATTACH property, with its parameters (RFC 5545 §3.8.1.1). */
   attachments?: IcsAttachment[];
   attendees?: IcsAttendee[];
-  categories?: string[];
+  categories?: IcsCategories[];
   comments?: IcsText[];
   descriptions?: IcsText[];
   geo?: IcsProperty<string>;

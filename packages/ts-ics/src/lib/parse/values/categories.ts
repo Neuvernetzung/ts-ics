@@ -1,4 +1,6 @@
-import type { Line } from "@/types";
+import type { IcsCategories, Line } from "@/types";
+import { getLineOptionValue } from "../utils/options";
+import { getIcsOtherParameters } from "../utils/otherParameters";
 import { unescapeTextString } from "../utils/unescapeText";
 
 // https://www.rfc-editor.org/rfc/rfc5545#section-3.8.1.2
@@ -32,5 +34,21 @@ export const splitIcsTextList = (value: string): string[] => {
   return values.map(unescapeTextString);
 };
 
-export const convertIcsCategories = (line: Line): string[] =>
-  splitIcsTextList(line.value).filter((value) => value !== "");
+/**
+ * Converts one CATEGORIES line with its `LANGUAGE` and other parameters (RFC 5545 §3.8.1.2).
+ * A line without any category is dropped.
+ */
+export const convertIcsCategories = (line: Line): IcsCategories | undefined => {
+  const value = splitIcsTextList(line.value).filter((value) => value !== "");
+  if (value.length === 0) return undefined;
+
+  const categories: IcsCategories = { value };
+
+  const language = getLineOptionValue(line.options, "LANGUAGE");
+  if (language !== undefined) categories.language = language;
+
+  return {
+    ...categories,
+    ...getIcsOtherParameters(line.options, ["LANGUAGE"]),
+  };
+};

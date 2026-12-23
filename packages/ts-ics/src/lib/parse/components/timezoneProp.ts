@@ -12,6 +12,7 @@ import type { NonStandardValuesGeneric } from "@/types/nonStandard/nonStandardVa
 import { _convertIcsComponent } from "./_component";
 import { convertIcsText } from "../values/text";
 import { convertIcsProperty } from "../values/property";
+import { convertIcsTimezoneName } from "../values/timezoneName";
 import type { IcsComponentNode } from "@/types/parse";
 import { resolveIcsComponent } from "../utils/componentTree";
 
@@ -61,8 +62,6 @@ export const convertIcsTimezoneProp = <T extends NonStandardValuesGeneric>(
     objectKeyMap: VTIMEZONE_PROP_TO_OBJECT_KEYS,
     defaultValues: { type },
     convertValues: {
-      // TZNAME stays a string until #286.
-      name: ({ line }) => line.value,
       // The onset is DTSTART read in the offset in use before it, TZOFFSETFROM (RFC 5545 §3.6.5).
       // It must be a local DATE-TIME, so TZID and VALUE are dropped; the generator never writes them.
       start: ({ line }) =>
@@ -87,7 +86,9 @@ export const convertIcsTimezoneProp = <T extends NonStandardValuesGeneric>(
         }),
     },
     convertArrayValues: {
+      // COMMENT and TZNAME may occur several times, each with its own LANGUAGE (RFC 5545 §3.6.5).
       comments: ({ line }) => convertIcsText(undefined, line),
+      names: ({ line }) => convertIcsTimezoneName(line),
     },
     nonStandard: options?.nonStandard,
     timezones: options?.timezones,

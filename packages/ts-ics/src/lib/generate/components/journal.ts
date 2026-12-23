@@ -53,7 +53,6 @@ export const generateIcsJournal = <T extends NonStandardValuesGeneric>(
           onUnknownTimezone: options?.onUnknownTimezone,
           forceUtc: true,
         }),
-      categories: ({ icsKey, value }) => generateIcsCategories(icsKey, value),
       summary: ({ icsKey, value }) => generateIcsText(icsKey, value),
       recurrenceRule: ({ value }) => generateIcsRecurrenceRule(value),
       organizer: ({ value }) => generateIcsOrganizer(value),
@@ -65,6 +64,8 @@ export const generateIcsJournal = <T extends NonStandardValuesGeneric>(
         }),
     },
     generateArrayValues: {
+      // One line per entry, each with its own LANGUAGE (RFC 5545 §3.8.1.2).
+      categories: ({ icsKey, value }) => generateIcsCategories(icsKey, value),
       descriptions: ({ icsKey, value }) => generateIcsText(icsKey, value),
       comments: ({ icsKey, value }) => generateIcsText(icsKey, value),
       attachments: ({ value }) => generateIcsAttachment(value),

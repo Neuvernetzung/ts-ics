@@ -11,3 +11,5 @@ export * from "./weekdayNumber";
 export * from "./integer";
 export * from "./text";
 export * from "./property";
+export * from "./categories";
+export * from "./timezoneName";
