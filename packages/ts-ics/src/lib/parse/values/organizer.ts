@@ -6,7 +6,7 @@ import { replaceMailTo } from "../utils/replaceMailTo";
 import { standardValidate } from "../utils/standardValidate";
 
 // Parameters read into typed fields; all others are kept as other parameters (RFC 5545 §3.8.4.3).
-const ORGANIZER_PARAMETERS = ["CN", "DIR", "SENT-BY"] as const;
+const ORGANIZER_PARAMETERS = ["CN", "DIR", "LANGUAGE", "SENT-BY"] as const;
 
 export const convertIcsOrganizer: ConvertOrganizer = (schema, line) => {
   const sentBy = getLineOptionValue(line.options, "SENT-BY");
@@ -16,6 +16,7 @@ export const convertIcsOrganizer: ConvertOrganizer = (schema, line) => {
     dir: getLineOptionValue(line.options, "DIR"),
     sentBy: sentBy ? replaceMailTo(sentBy) : undefined,
     email: replaceMailTo(line.value),
+    language: getLineOptionValue(line.options, "LANGUAGE"),
     ...getIcsOtherParameters(line.options, ORGANIZER_PARAMETERS),
   });
 };

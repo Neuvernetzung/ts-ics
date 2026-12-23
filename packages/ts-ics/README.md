@@ -242,6 +242,39 @@ const todo: IcsTodo = {
 
 A calendar has `calendarScale` (`CALSCALE`, RFC 5545 §3.7.1) and `method` (`METHOD`, RFC 5545 §3.7.2). `calendarMethods` lists the methods of RFC 5546 §1.4 (`PUBLISH`, `REQUEST`, `REPLY`, `ADD`, `CANCEL`, `REFRESH`, `COUNTER`, `DECLINECOUNTER`); other IANA and X- methods are kept as they are.
 
+### value types
+
+Values have the type of RFC 5545 §3.3:
+
+- `geo`: `{ lat, lon }` in decimal degrees (`GEO`, RFC 5545 §3.8.1.6), written as `GEO:lat;lon`.
+- `priority`: a number from `0` (undefined) and `1` (highest) to `9` (lowest) (`PRIORITY`, RFC 5545 §3.8.1.9).
+- `recurrenceRule.byMonth` stays 0-based like a JavaScript month (`0` is January), so it works with `Date`. The generator and parser add and subtract 1.
+
+Enumerated values list the values of the RFC and accept any other `iana-token` or `x-name` too. The parser upper-cases them, as they are case-insensitive:
+
+- `class` (`CLASS`): `classTypes`, `PUBLIC`, `PRIVATE`, `CONFIDENTIAL`.
+- Attendee `role` (`ROLE`): `attendeeRoleTypes`; `cutype` (`CUTYPE`): `attendeeCalendarUserTypes`; `partstat` (`PARTSTAT`): `attendeePartStatusTypes`, with the values for each component in `eventAttendeePartStatusTypes`, `todoAttendeePartStatusTypes` and `journalAttendeePartStatusTypes`.
+- Free/busy `type` (`FBTYPE`): `freeBusyTypes`.
+- Alarm `action` (`ACTION`), see [alarms](#alarms).
+
+Attendees have `member`, `delegatedFrom` and `delegatedTo` as arrays of addresses, and attendees and organizers have `language` (`LANGUAGE`, the language of `name`).
+
+```ts
+const event: IcsEvent = {
+  // ...
+  geo: { value: { lat: 37.386013, lon: -122.082932 } },
+  priority: { value: 1 },
+  class: { value: "X-INTERNAL" },
+  attendees: [
+    { email: "jane@example.com", name: "Jane", language: "de", role: "CHAIR", delegatedTo: ["john@example.com"] },
+  ],
+};
+// GEO:37.386013;-122.082932
+// PRIORITY:1
+// CLASS:X-INTERNAL
+// ATTENDEE;DELEGATED-TO="MAILTO:john@example.com";ROLE=CHAIR;CN=Jane;LANGUAGE=de:MAILTO:jane@example.com
+```
+
 ### required and optional dates
 
 An event needs `uid`, `stamp` and `start`. `summary` is optional. `end` (`DTEND`) and `duration` (`DURATION`) are optional too, but not both at once (RFC 5545 §3.6.1). `start` is always required, although RFC 5545 allows an event without `DTSTART` in a calendar with a `METHOD` (§3.8.2.4).
@@ -308,9 +341,9 @@ Content without a typed field is kept, so a parsed calendar is generated again w
 - Every property value keeps parameters without a typed field in `nonStandard` (X- parameters) and `iana` (all others), keyed by their upper-case name.
 
 ```ts
-// ATTENDEE;CN=Jane;X-NUM-GUESTS=0;LANGUAGE=de:mailto:jane@example.com
+// ATTENDEE;CN=Jane;X-NUM-GUESTS=0;SCHEDULE-AGENT=CLIENT:mailto:jane@example.com
 event.attendees?.[0];
-// { email: "jane@example.com", name: "Jane", nonStandard: { "X-NUM-GUESTS": "0" }, iana: { LANGUAGE: "de" } }
+// { email: "jane@example.com", name: "Jane", nonStandard: { "X-NUM-GUESTS": "0" }, iana: { "SCHEDULE-AGENT": "CLIENT" } }
 ```
 
 ## unknown timezones

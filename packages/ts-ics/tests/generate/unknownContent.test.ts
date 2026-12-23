@@ -99,7 +99,7 @@ it("Generates other parameters of values", () => {
 			start: { date, nonStandard: { "X-SRC": "a" } },
 			organizer: {
 				email: "jane@example.com",
-				iana: { LANGUAGE: "de" },
+				iana: { "SCHEDULE-AGENT": "CLIENT" },
 			},
 			attendees: [
 				{
@@ -117,7 +117,7 @@ it("Generates other parameters of values", () => {
 	);
 
 	expect(ics).toContain("DTSTART;X-SRC=a:20250101T100000Z");
-	expect(ics).toContain("ORGANIZER;LANGUAGE=de:MAILTO:jane@example.com");
+	expect(ics).toContain("ORGANIZER;SCHEDULE-AGENT=CLIENT:MAILTO:jane@example.com");
 	expect(ics).toContain(
 		"ATTENDEE;EMAIL=john@example.com;X-NUM-GUESTS=0:MAILTO:john@example.com",
 	);

@@ -28,6 +28,10 @@ export type IcsRecurrenceRule = IcsOtherParameters & {
   byMonthday?: number[];
   byYearday?: number[];
   byWeekNo?: number[];
+  /**
+   * BYMONTH, 0-based like a JavaScript month (`0` is January), unlike RFC 5545 §3.3.10 (1 to 12).
+   * The generator and parser add and subtract 1.
+   */
   byMonth?: number[];
   bySetPos?: number[];
   workweekStart?: IcsWeekDay;

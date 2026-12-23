@@ -28,6 +28,8 @@ import { zIcsRecurrenceRule } from "../values/recurrenceRule";
 import { zIcsAlarm } from "./alarm";
 import { zIcsTimeTransparentType } from "../values/timeTransparent";
 import { zIcsClassType } from "../values/class";
+import { zIcsGeo } from "../values/geo";
+import { zIcsPriority } from "../values/priority";
 import { zIcsOrganizer } from "../values/organizer";
 import { zIcsEventStatusType } from "../values/status";
 import { zIcsRecurrenceId } from "../values/recurrenceId";
@@ -57,10 +59,10 @@ export const zIcsEventBase: z.ZodType<IcsEventBase, IcsEventBase> = z.object({
   alarms: z.array(zIcsAlarm).optional(),
   timeTransparent: zIcsProperty(zIcsTimeTransparentType).optional(),
   url: zIcsProperty(z.url()).optional(),
-  geo: zIcsProperty(z.string()).optional(),
+  geo: zIcsProperty(zIcsGeo).optional(),
   class: zIcsProperty(zIcsClassType).optional(),
   organizer: zIcsOrganizer.optional(),
-  priority: zIcsProperty(z.string()).optional(),
+  priority: zIcsProperty(zIcsPriority).optional(),
   sequence: zIcsProperty(z.number().int()).optional(),
   status: zIcsProperty(zIcsEventStatusType).optional(),
   attachments: z.array(zIcsAttachment).optional(),

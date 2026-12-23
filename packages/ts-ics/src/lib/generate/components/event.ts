@@ -26,6 +26,7 @@ import {
 } from "./_component";
 import { VEVENT_OBJECT_KEY } from "@/constants";
 import { generateIcsInteger } from "../values/integer";
+import { generateIcsGeo } from "../values/geo";
 import { generateIcsText } from "../values/text";
 
 export const generateIcsEvent = <T extends NonStandardValuesGeneric>(
@@ -75,6 +76,8 @@ export const generateIcsEvent = <T extends NonStandardValuesGeneric>(
         generateIcsProperty(icsKey, value, generateIcsDuration(value)),
       organizer: ({ value }) => generateIcsOrganizer(value),
       sequence: ({ icsKey, value }) => generateIcsInteger(icsKey, value),
+      priority: ({ icsKey, value }) => generateIcsInteger(icsKey, value),
+      geo: ({ icsKey, value }) => generateIcsGeo(icsKey, value),
       recurrenceId: ({ value }) =>
         generateIcsRecurrenceId(value, {
           timezones: options?.timezones,

@@ -153,11 +153,11 @@ describe("Other parameters on single values", () => {
 			iana: { VALUE: "URI" },
 		});
 		expect(event.geo).toEqual({
-			value: "37.386013;-122.082932",
+			value: { lat: 37.386013, lon: -122.082932 },
 			nonStandard: { "X-SOURCE": "gps" },
 		});
 		expect(event.priority).toEqual({
-			value: "1",
+			value: 1,
 			nonStandard: { "X-P": "high" },
 		});
 		expect(event.class).toEqual({

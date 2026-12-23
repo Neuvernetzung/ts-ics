@@ -26,6 +26,7 @@ export const generateIcsAttendee = (attendee: IcsAttendee, key: string) => {
       },
       attendee.role && { key: "ROLE", value: attendee.role },
       attendee.name && { key: "CN", value: attendee.name },
+      attendee.language && { key: "LANGUAGE", value: attendee.language },
       attendee.partstat && { key: "PARTSTAT", value: attendee.partstat },
       attendee.sentBy && {
         key: "SENT-BY",

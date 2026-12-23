@@ -22,6 +22,7 @@ import {
 } from "./_component";
 import { VJOURNAL_OBJECT_KEY } from "@/constants";
 import { generateIcsInteger } from "../values/integer";
+import { generateIcsGeo } from "../values/geo";
 import { generateIcsText } from "../values";
 
 export const generateIcsJournal = <T extends NonStandardValuesGeneric>(
@@ -62,6 +63,7 @@ export const generateIcsJournal = <T extends NonStandardValuesGeneric>(
       recurrenceRule: ({ value }) => generateIcsRecurrenceRule(value),
       organizer: ({ value }) => generateIcsOrganizer(value),
       sequence: ({ icsKey, value }) => generateIcsInteger(icsKey, value),
+      geo: ({ icsKey, value }) => generateIcsGeo(icsKey, value),
       recurrenceId: ({ value }) =>
         generateIcsRecurrenceId(value, {
           timezones: options?.timezones,

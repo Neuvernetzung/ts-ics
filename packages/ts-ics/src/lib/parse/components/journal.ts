@@ -14,6 +14,7 @@ import { convertIcsExceptionDates } from "../values/exceptionDate";
 import { convertIcsRecurrenceDates } from "../values/recurrenceDate";
 import { convertIcsRecurrenceId } from "../values/recurrenceId";
 import { convertIcsClass } from "../values/class";
+import { convertIcsGeo } from "../values/geo";
 import { convertIcsJournalStatus } from "../values/status";
 import type { NonStandardValuesGeneric } from "@/types/nonStandard/nonStandardValues";
 import { _convertIcsComponent } from "./_component";
@@ -60,6 +61,7 @@ export const convertIcsJournal = <T extends NonStandardValuesGeneric>(
       organizer: ({ line }) => convertIcsOrganizer(undefined, line),
       sequence: ({ line }) =>
         convertIcsProperty(line, convertIcsInteger(undefined, line)),
+      geo: ({ line }) => convertIcsProperty(line, convertIcsGeo(undefined, line)),
       class: ({ line }) =>
         convertIcsProperty(line, convertIcsClass(undefined, line)),
       recurrenceId: ({ line }) =>

@@ -45,7 +45,7 @@ export const zIcsFreeBusyValue: z.ZodType<
 
 export const zIcsFreeBusyTime: z.ZodType<IcsFreeBusyTime, IcsFreeBusyTime> =
 	z.object({
-		type: z.enum(freeBusyTypes).optional(),
+		type: z.union([z.enum(freeBusyTypes), z.string()]).optional(),
 		values: z.array(zIcsFreeBusyValue),
 		...zIcsOtherParametersShape,
 	});

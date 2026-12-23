@@ -199,7 +199,7 @@ it("Keeps SEQUENCE:0 and PRIORITY:0 (#267)", () => {
 
 	const parsed = convertIcsEvent(undefined, event);
 	expect(parsed.sequence?.value).toBe(0);
-	expect(parsed.priority?.value).toBe("0");
+	expect(parsed.priority?.value).toBe(0);
 
 	const generated = generateIcsEvent(parsed);
 	expect(generated).toContain("SEQUENCE:0\r\n");
@@ -207,5 +207,5 @@ it("Keeps SEQUENCE:0 and PRIORITY:0 (#267)", () => {
 
 	const reparsed = convertIcsEvent(undefined, generated);
 	expect(reparsed.sequence?.value).toBe(0);
-	expect(reparsed.priority?.value).toBe("0");
+	expect(reparsed.priority?.value).toBe(0);
 });

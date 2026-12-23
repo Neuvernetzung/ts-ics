@@ -196,7 +196,7 @@ describe("Other parameters on values", () => {
 		const event = convertIcsEvent(
 			undefined,
 			eventLines([
-				"ORGANIZER;CN=Jane;X-ORG=1;LANGUAGE=de:mailto:jane@example.com",
+				"ORGANIZER;CN=Jane;X-ORG=1;SCHEDULE-AGENT=CLIENT:mailto:jane@example.com",
 				'ATTENDEE;CN=John;X-NUM-GUESTS=0;EMAIL="john@example.com":mailto:john@example.com',
 			]),
 		);
@@ -205,7 +205,7 @@ describe("Other parameters on values", () => {
 			name: "Jane",
 			email: "jane@example.com",
 			nonStandard: { "X-ORG": "1" },
-			iana: { LANGUAGE: "de" },
+			iana: { "SCHEDULE-AGENT": "CLIENT" },
 		});
 		expect(event.attendees?.[0]).toMatchObject({
 			name: "John",

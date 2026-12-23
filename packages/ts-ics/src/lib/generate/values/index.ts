@@ -19,3 +19,5 @@ export * from "./relatedTo";
 export * from "./requestStatus";
 export * from "./image";
 export * from "./conference";
+export * from "./geo";
+export * from "./float";

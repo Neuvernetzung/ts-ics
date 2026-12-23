@@ -10,6 +10,7 @@ export const generateIcsOrganizer = (organizer: IcsOrganizer) => {
     [
       organizer.dir && { key: "DIR", value: organizer.dir, quoted: true },
       organizer.name && { key: "CN", value: organizer.name },
+      organizer.language && { key: "LANGUAGE", value: organizer.language },
       organizer.sentBy && {
         key: "SENT-BY",
         value: generateIcsMail(organizer.sentBy),
