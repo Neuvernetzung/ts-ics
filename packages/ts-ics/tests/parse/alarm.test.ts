@@ -1,6 +1,7 @@
 import * as z from "zod";
 import { generateIcsAlarm } from "@/lib";
 import { convertIcsAlarm } from "@/lib/parse/components/alarm";
+import { isIcsAlarmAction } from "@/utils";
 import { icsTestData } from "../utils";
 
 it("Test Ics Alarm Parse", async () => {
@@ -105,4 +106,39 @@ it("Unescapes TEXT in DESCRIPTION and SUMMARY", async () => {
 
 	expect(alarm.description?.value).toBe("a,b;c\\d\nnext");
 	expect(alarm.summary?.value).toBe("x,y;z");
+});
+
+describe("ACTION (RFC 5545 §3.8.6.1)", () => {
+	const parseAction = (action: string) =>
+		convertIcsAlarm(
+			undefined,
+			icsTestData([
+				"BEGIN:VALARM",
+				"TRIGGER:-PT15M",
+				`ACTION:${action}`,
+				"DESCRIPTION:Reminder",
+				"END:VALARM",
+			]),
+		);
+
+	it("is upper-cased, as its values are case-insensitive", () => {
+		expect(parseAction("display").action.value).toBe("DISPLAY");
+		expect(parseAction("x-Popup").action.value).toBe("X-POPUP");
+	});
+
+	it("narrows alarms with isIcsAlarmAction", () => {
+		const display = parseAction("DISPLAY");
+		const custom = parseAction("X-POPUP");
+
+		expect(isIcsAlarmAction(display, "DISPLAY")).toBe(true);
+		expect(isIcsAlarmAction(display, "EMAIL")).toBe(false);
+		expect(isIcsAlarmAction(display, "CUSTOM")).toBe(false);
+		expect(isIcsAlarmAction(custom, "CUSTOM")).toBe(true);
+		expect(isIcsAlarmAction(custom, "AUDIO")).toBe(false);
+
+		if (isIcsAlarmAction(display, "DISPLAY")) {
+			const description: string = display.description.value;
+			expect(description).toBe("Reminder");
+		}
+	});
 });

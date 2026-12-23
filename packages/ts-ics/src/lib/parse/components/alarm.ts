@@ -1,6 +1,6 @@
 import { VALARM_OBJECT_KEY } from "@/constants";
 import { VALARM_TO_OBJECT_KEYS } from "@/constants/keys/alarm";
-import type { ConvertAlarm } from "@/types";
+import type { ConvertAlarm, IcsAlarm } from "@/types";
 
 import { convertIcsAttachment } from "../values/attachment";
 import { convertIcsAttendee } from "../values/attendee";
@@ -20,6 +20,12 @@ export const convertIcsAlarm = <T extends NonStandardValuesGeneric>(
     icsComponent: VALARM_OBJECT_KEY,
     objectKeyMap: VALARM_TO_OBJECT_KEYS,
     convertValues: {
+      // ACTION values are case-insensitive (RFC 5545 §2).
+      action: ({ line }) =>
+        convertIcsProperty(
+          line,
+          line.value.toUpperCase()
+        ) as IcsAlarm["action"],
       trigger: ({ line }) =>
         convertIcsTrigger(undefined, line, {
           timezones: options?.timezones,
