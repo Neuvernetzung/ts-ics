@@ -23,7 +23,7 @@ it("Test Ics Timestamp Generate - UTC", async () => {
 
 it("Test Ics Timestamp Generate - IcsTimezone", async () => {
   const offset = fictiveTimezone.props.sort((a, b) =>
-    compareDesc(a.start, b.start)
+    compareDesc(a.start.value, b.start.value)
   )[0]?.offsetTo.value;
 
   const dateObject: IcsDateObject = {

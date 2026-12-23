@@ -207,7 +207,7 @@ describe("Generate non standard value", () => {
             {
               offsetFrom: { value: "+0200" },
               offsetTo: { value: "+0300" },
-              start: date,
+              start: { value: date },
               type: "DAYLIGHT",
               nonStandard: { wtf: "yeah" },
             },

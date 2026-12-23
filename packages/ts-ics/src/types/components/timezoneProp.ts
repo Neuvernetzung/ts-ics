@@ -29,7 +29,11 @@ export type IcsTimezoneProp<
   TNonStandardValues extends NonStandardValuesGeneric = NonStandardValuesGeneric
 > = {
   type: IcsTimezonePropType;
-  start: Date;
+  /**
+   * DTSTART: the onset, resolved with TZOFFSETFROM (RFC 5545 §3.6.5). It is a local time,
+   * so `TZID` and `VALUE` have no field; only the other parameters are kept.
+   */
+  start: IcsProperty<Date>;
   offsetTo: IcsProperty<string>;
   offsetFrom: IcsProperty<string>;
   recurrenceRule?: IcsRecurrenceRule;

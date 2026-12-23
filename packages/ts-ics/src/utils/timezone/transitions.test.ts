@@ -67,11 +67,11 @@ const parseTimezone = (): IcsTimezone =>
 /** The implementation before #279: expand up to `date` and scan, on every call. */
 const naivePropAt = (timezone: IcsTimezone, date: Date) => {
 	const sorted = extendTimezoneProps(date, timezone.props).sort((a, b) =>
-		compareAsc(a.start, b.start),
+		compareAsc(a.start.value, b.start.value),
 	);
 
 	for (let i = sorted.length - 1; i >= 0; i -= 1)
-		if (date >= sorted[i].start) return sorted[i];
+		if (date >= sorted[i].start.value) return sorted[i];
 };
 
 const offsetAt = (prop?: IcsTimezoneProp) => prop?.offsetTo;
@@ -90,7 +90,7 @@ it("matches the uncached lookup across transitions, gaps and the range before th
 		new Date(Date.UTC(2040, 0)),
 		timezone.props,
 	)) {
-		dates.push(prop.start, new Date(prop.start.getTime() - 1));
+		dates.push(prop.start.value, new Date(prop.start.value.getTime() - 1));
 	}
 
 	for (const date of dates)
@@ -140,7 +140,7 @@ it("recomputes when the props of a timezone change", () => {
 
 	timezone.props.push({
 		type: "STANDARD",
-		start: new Date(Date.UTC(2024, 5, 1)),
+		start: { value: new Date(Date.UTC(2024, 5, 1)) },
 		offsetFrom: { value: "-0400" },
 		offsetTo: { value: "-0300" },
 	});

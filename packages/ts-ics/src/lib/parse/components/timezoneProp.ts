@@ -11,6 +11,7 @@ import { convertIcsTimeStamp } from "../values/timeStamp";
 import type { NonStandardValuesGeneric } from "@/types/nonStandard/nonStandardValues";
 import { _convertIcsComponent } from "./_component";
 import { convertIcsText } from "../values/text";
+import { convertIcsProperty } from "../values/property";
 import type { IcsComponentNode } from "@/types/parse";
 import { resolveIcsComponent } from "../utils/componentTree";
 
@@ -64,11 +65,16 @@ export const convertIcsTimezoneProp = <T extends NonStandardValuesGeneric>(
       // TZNAME stays a string until #286.
       name: ({ line }) => line.value,
       // The onset is DTSTART read in the offset in use before it, TZOFFSETFROM (RFC 5545 §3.6.5).
+      // It must be a local DATE-TIME, so TZID and VALUE are dropped; the generator never writes them.
       start: ({ line }) =>
-        convertIcsLocalOnlyDateTime(
-          undefined,
+        convertIcsProperty(
           line,
-          getIcsTimezonePropOffsetFrom(component, type)
+          convertIcsLocalOnlyDateTime(
+            undefined,
+            line,
+            getIcsTimezonePropOffsetFrom(component, type)
+          ),
+          ["TZID", "VALUE"]
         ),
       recurrenceRule: ({ line }) =>
         convertIcsRecurrenceRule(undefined, line, {

@@ -182,7 +182,7 @@ calendar.nonStandard?.tags; // ["work", "urgent"]
 
 ### property values and parameters
 
-Every property allows parameters (RFC 5545 §3.2), so single values are objects: `{ value, nonStandard?, iana? }` (`IcsProperty<T>`), e.g. `uid`, `url`, `sequence`, `status`, `prodId` or `version`.
+Every property allows parameters (RFC 5545 §3.2), so single values are objects: `{ value, nonStandard?, iana? }` (`IcsProperty<T>`), e.g. `uid`, `url`, `sequence`, `status`, `prodId` or `version`. The onset of a timezone sub-component is one too: `start.value` is the `DTSTART` resolved with `TZOFFSETFROM`. Dates such as `lastModified` are `IcsDateObject`s and keep their parameters the same way.
 
 `COMMENT`, `DESCRIPTION`, `LOCATION` and `SUMMARY` are `IcsText`, which also has `altRep` (`ALTREP`, RFC 5545 §3.2.1) and `language` (`LANGUAGE`, RFC 5545 §3.2.10):
 

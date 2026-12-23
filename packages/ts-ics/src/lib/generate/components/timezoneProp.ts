@@ -4,7 +4,7 @@ import type { IcsTimezoneProp } from "@/types/components/timezoneProp";
 import { generateIcsLocalOnlyDateTime } from "../values/date";
 import { generateIcsRecurrenceRule } from "../values/recurrenceRule";
 import { generateIcsTimeStamp } from "../values/timeStamp";
-import { generateIcsLine } from "../utils/addLine";
+import { generateIcsProperty } from "../values/property";
 import { generateIcsText } from "../values/text";
 import type { NonStandardValuesGeneric } from "@/types/nonStandard/nonStandardValues";
 import {
@@ -25,9 +25,13 @@ export const generateIcsTimezoneProp = <T extends NonStandardValuesGeneric>(
     generateValues: {
       // DTSTART is the onset written in the offset in use before it, TZOFFSETFROM (RFC 5545 §3.6.5).
       start: ({ icsKey, value }) =>
-        generateIcsLine(
+        generateIcsProperty(
           icsKey,
-          generateIcsLocalOnlyDateTime(value, timezoneProp.offsetFrom.value)
+          value,
+          generateIcsLocalOnlyDateTime(
+            value.value,
+            timezoneProp.offsetFrom.value
+          )
         ),
       recurrenceRule: ({ value }) => generateIcsRecurrenceRule(value),
       comment: ({ icsKey, value }) => generateIcsText(icsKey, value),

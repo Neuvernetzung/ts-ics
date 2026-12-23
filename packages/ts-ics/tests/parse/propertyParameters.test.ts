@@ -258,8 +258,9 @@ describe("Other parameters on single values", () => {
 				"BEGIN:VTIMEZONE",
 				"TZID;X-T=1:Europe/Berlin",
 				"TZURL;X-U=1:http://tzurl.org/zoneinfo/Europe/Berlin",
+				"LAST-MODIFIED;X-L=1;FOO=bar:20240101T120000Z",
 				"BEGIN:STANDARD",
-				"DTSTART:19701025T030000",
+				"DTSTART;VALUE=DATE-TIME;X-D=1;FOO=baz:19701025T030000",
 				"TZOFFSETFROM;X-F=1:+0200",
 				"TZOFFSETTO;X-T=1:+0100",
 				"TZNAME:CET",
@@ -290,8 +291,17 @@ describe("Other parameters on single values", () => {
 			value: "Winterzeit",
 			language: "de",
 		});
-		expect(timezone.props[0].start).toEqual(
-			new Date("1970-10-25T01:00:00.000Z"),
-		);
+		expect(timezone.lastModified).toEqual({
+			date: new Date("2024-01-01T12:00:00.000Z"),
+			type: "DATE-TIME",
+			nonStandard: { "X-L": "1" },
+			iana: { FOO: "bar" },
+		});
+		// VALUE has its own meaning and is not kept (RFC 5545 §3.6.5, #327).
+		expect(timezone.props[0].start).toEqual({
+			value: new Date("1970-10-25T01:00:00.000Z"),
+			nonStandard: { "X-D": "1" },
+			iana: { FOO: "baz" },
+		});
 	});
 });
