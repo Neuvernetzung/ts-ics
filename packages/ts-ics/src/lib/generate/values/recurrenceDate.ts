@@ -21,7 +21,7 @@ export const generateIcsRecurrenceDate = (
 
   const { timezone } = recurrenceDate;
 
-  // The start and end of a period are written in the same timezone (RFC 5545 §3.3.9).
+  // One TZID per RDATE line applies to the start and end of every period (RFC 5545 §3.8.5.2).
   const generateDateTime = (date: Date) =>
     timezone
       ? generateIcsLocalDateTime(date, timezone, options?.timezones, {

@@ -28,7 +28,7 @@ export const convertIcsRecurrenceDates: ConvertRecurrenceDates = (
   const isPeriod =
     getLineOptionValue(line.options, "VALUE")?.toUpperCase() === "PERIOD";
 
-  // The start and end of a period are DATE-TIMEs in the line's TZID (RFC 5545 §3.3.9).
+  // The start and end of a period are DATE-TIMEs in the line's only TZID (RFC 5545 §3.8.5.2).
   const { VALUE: _value, ...dateTimeOptions } = line.options ?? {};
 
   const values = line.value.split(",").map((value): IcsRecurrenceDate => {
