@@ -1,6 +1,10 @@
 import type { IcsOtherParameters } from "../unknown";
 import type { ConvertLineType, ParseLineType } from "../parse";
-import type { IcsDateObject, TimezoneOptions } from "./date";
+import type {
+  IcsDateObject,
+  IcsFloatingTimezone,
+  TimezoneOptions,
+} from "./date";
 import type { IcsDuration } from "./duration";
 
 /** The end of a PERIOD value: an explicit end, or a duration from its start (RFC 5545 §3.3.9). */
@@ -20,7 +24,8 @@ export type IcsRecurrenceDatePeriod = IcsOtherParameters & {
   type: "PERIOD";
   date: Date;
   timezone?: string;
-} & IcsRecurrenceDatePeriodEnd;
+} & IcsFloatingTimezone &
+  IcsRecurrenceDatePeriodEnd;
 
 /** One value of an RDATE property: a DATE, a DATE-TIME or a PERIOD (RFC 5545 §3.8.5.2). */
 export type IcsRecurrenceDate = IcsDateObject | IcsRecurrenceDatePeriod;

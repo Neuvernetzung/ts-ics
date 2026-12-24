@@ -134,21 +134,20 @@ export const getLocalDateFromUtc = (
 
 /**
  * The wall clock of a date object in its `timezone`, as the UTC fields of the returned `Date`, e.g. to
- * display it. Returns `undefined` for a date object without a `timezone`.
+ * display it. A `floating` date object already holds the wall clock (#275), so `date` is returned.
  *
- * A `timezone` that resolves to neither a `VTIMEZONE` of `timezones` nor an IANA timezone is a floating
- * time whose `date` already holds the wall clock (#275), so `date` is returned.
+ * Returns `undefined` for a date object without a `timezone`, or whose `timezone` resolves to neither a
+ * `VTIMEZONE` of `timezones` nor an IANA timezone.
  */
 export const getLocalDate = (
-	dateObject: Pick<IcsDateObject, "date" | "timezone">,
+	dateObject: Pick<IcsDateObject, "date" | "timezone" | "floating">,
 	timezones?: IcsTimezone[],
 ): Date | undefined => {
 	if (!dateObject.timezone) return;
 
-	return (
-		getLocalDateFromUtc(dateObject.date, dateObject.timezone, timezones) ??
-		dateObject.date
-	);
+	if (dateObject.floating) return dateObject.date;
+
+	return getLocalDateFromUtc(dateObject.date, dateObject.timezone, timezones);
 };
 
 /**

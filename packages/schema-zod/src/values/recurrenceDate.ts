@@ -14,6 +14,7 @@ const zIcsRecurrenceDatePeriodStart = {
 	type: z.literal("PERIOD"),
 	date: z.date(),
 	timezone: z.string().optional(),
+	floating: z.literal(true).optional(),
 	...zIcsOtherParametersShape,
 };
 

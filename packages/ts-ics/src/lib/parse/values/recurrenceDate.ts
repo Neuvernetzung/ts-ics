@@ -40,16 +40,21 @@ export const convertIcsRecurrenceDates: ConvertRecurrenceDates = (
 
     const [startValue, endOrDuration = ""] = value.split("/");
 
-    const { date, timezone } = convertIcsDateObject(
+    const { date, timezone, floating } = convertIcsDateObject(
       { value: startValue, options: dateTimeOptions },
       options
     );
 
+    const start = {
+      type: "PERIOD" as const,
+      date,
+      ...(timezone && { timezone }),
+      ...(floating && { floating }),
+    };
+
     if (/^[+-]?P/.test(endOrDuration))
       return {
-        type: "PERIOD",
-        date,
-        ...(timezone && { timezone }),
+        ...start,
         duration: convertIcsDuration(undefined, { value: endOrDuration }),
         ...otherParameters,
       };
@@ -60,9 +65,7 @@ export const convertIcsRecurrenceDates: ConvertRecurrenceDates = (
     );
 
     return {
-      type: "PERIOD",
-      date,
-      ...(timezone && { timezone }),
+      ...start,
       end: end.date,
       ...otherParameters,
     };

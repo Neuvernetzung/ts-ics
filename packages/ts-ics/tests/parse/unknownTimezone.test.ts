@@ -21,6 +21,7 @@ it("Unknown TZID is parsed as floating time and keeps the TZID", () => {
 
 	expect(parsed.date).toEqual(floatingDate);
 	expect(parsed.timezone).toBe("Foo/Bar");
+	expect(parsed.floating).toBe(true);
 	expect(getLocalDate(parsed)).toEqual(floatingDate);
 });
 

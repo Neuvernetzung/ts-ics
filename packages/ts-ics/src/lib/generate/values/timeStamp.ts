@@ -27,17 +27,18 @@ export const generateIcsTimeStamp = (
       ? dateObject.timezone
       : undefined;
 
-  // RFC 5545 §3.2.19: only a TZID that resolves to a VTIMEZONE or an IANA timezone is written (#275).
-  const local = timezone
-    ? generateIcsLocalDateTime(dateObject.date, timezone, options?.timezones, {
+  const zonedDateTime = timezone
+    ? generateIcsLocalDateTime(dateObject.date, timezone, {
+        timezones: options?.timezones,
         onUnknownTimezone: options?.onUnknownTimezone,
+        floating: dateObject.floating,
       })
     : undefined;
 
   const icsOptions = generateIcsOptions(
     [
       dateObject.type && { key: "VALUE", value: dateObject.type },
-      local?.tzid && { key: "TZID", value: local.tzid },
+      zonedDateTime?.tzid && { key: "TZID", value: zonedDateTime.tzid },
       ...lineOptions,
       ...getIcsOtherParameterOptions(dateObject),
     ].filter((v) => !!v)
@@ -46,8 +47,8 @@ export const generateIcsTimeStamp = (
   const value =
     dateObject.type === "DATE"
       ? generateIcsDate(dateObject.date)
-      : local
-        ? local.value
+      : zonedDateTime
+        ? zonedDateTime.value
         : generateIcsUtcDateTime(dateObject.date);
 
   return generateIcsLine(icsKey, value, icsOptions);
