@@ -80,11 +80,7 @@ describe("Ensure Stamp is always generated in UTC Format", () => {
     const event: IcsEvent = {
       stamp: {
         date: utcDate,
-        local: {
-          date: localDate,
-          timezone: "Europe/Berlin",
-          tzoffset: "+0200",
-        },
+        timezone: "Europe/Berlin",
       },
       start: { date: utcDate },
       summary: { value: "123" },

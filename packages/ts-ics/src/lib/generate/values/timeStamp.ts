@@ -1,5 +1,4 @@
 import type { IcsDateObject, TimezoneOptions } from "@/types";
-import { isTimezoneResolvable } from "@/utils";
 
 import {
   generateIcsDate,
@@ -23,20 +22,22 @@ export const generateIcsTimeStamp = (
   lineOptions: GenerateIcsOptionsProps = [],
   options?: GenerateIcsTimeStampOptions
 ) => {
-  const local =
+  const timezone =
     dateObject.type !== "DATE" && !options?.forceUtc
-      ? dateObject.local
+      ? dateObject.timezone
       : undefined;
 
-  // RFC 5545 §3.2.19: only write a TZID that resolves to a VTIMEZONE or an IANA timezone (#275).
-  const writeTzid =
-    !!local &&
-    isTimezoneResolvable(local.date, local.timezone, options?.timezones);
+  // RFC 5545 §3.2.19: only a TZID that resolves to a VTIMEZONE or an IANA timezone is written (#275).
+  const local = timezone
+    ? generateIcsLocalDateTime(dateObject.date, timezone, options?.timezones, {
+        onUnknownTimezone: options?.onUnknownTimezone,
+      })
+    : undefined;
 
   const icsOptions = generateIcsOptions(
     [
       dateObject.type && { key: "VALUE", value: dateObject.type },
-      writeTzid && local && { key: "TZID", value: local.timezone },
+      local?.tzid && { key: "TZID", value: local.tzid },
       ...lineOptions,
       ...getIcsOtherParameterOptions(dateObject),
     ].filter((v) => !!v)
@@ -46,10 +47,8 @@ export const generateIcsTimeStamp = (
     dateObject.type === "DATE"
       ? generateIcsDate(dateObject.date)
       : local
-      ? generateIcsLocalDateTime(local, options?.timezones, {
-          onUnknownTimezone: options?.onUnknownTimezone,
-        })
-      : generateIcsUtcDateTime(dateObject.date);
+        ? local.value
+        : generateIcsUtcDateTime(dateObject.date);
 
   return generateIcsLine(icsKey, value, icsOptions);
 };

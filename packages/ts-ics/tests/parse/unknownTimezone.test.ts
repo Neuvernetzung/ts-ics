@@ -2,6 +2,7 @@ import { convertIcsCalendar, convertIcsEvent } from "@/lib";
 import { convertIcsTimeStamp } from "@/lib/parse/values/timeStamp";
 import { getLine } from "@/lib/parse/utils/line";
 import { icsTestData } from "../utils";
+import { getLocalDate } from "@/utils";
 
 // https://github.com/Neuvernetzung/ts-ics/issues/275
 
@@ -19,11 +20,8 @@ it("Unknown TZID is parsed as floating time and keeps the TZID", () => {
 	const parsed = convertIcsTimeStamp(undefined, line);
 
 	expect(parsed.date).toEqual(floatingDate);
-	expect(parsed.local).toEqual({
-		date: floatingDate,
-		timezone: "Foo/Bar",
-		tzoffset: "+0000",
-	});
+	expect(parsed.timezone).toBe("Foo/Bar");
+	expect(getLocalDate(parsed)).toEqual(floatingDate);
 });
 
 it.each(["UTC", "America/New_York", "Asia/Kolkata", "Pacific/Chatham"])(
@@ -54,7 +52,8 @@ it("onUnknownTimezone: throw does not affect IANA timezones, VTIMEZONEs and UTC 
 		options,
 	);
 	expect(iana.date).toEqual(new Date(Date.UTC(2026, 5, 15, 10, 0, 0)));
-	expect(iana.local?.tzoffset).toBe("+0200");
+	expect(iana.timezone).toBe("Europe/Berlin");
+	expect(getLocalDate(iana)).toEqual(floatingDate);
 
 	const utc = convertIcsTimeStamp(
 		undefined,
@@ -117,7 +116,7 @@ it("Calendar parse treats unknown TZIDs as floating by default", () => {
 	const event = calendar.events?.[0];
 
 	expect(event?.start.date).toEqual(floatingDate);
-	expect(event?.start.local?.timezone).toBe("Foo/Bar");
+	expect(event?.start.timezone).toBe("Foo/Bar");
 	expect(event?.exceptionDates?.[0].date).toEqual(
 		new Date(Date.UTC(2026, 5, 16, 12, 0, 0)),
 	);

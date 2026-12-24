@@ -54,11 +54,7 @@ describe("Ensure Stamp is always generated in UTC Format", () => {
     const freeBusy: IcsFreeBusy = {
       stamp: {
         date: utcDate,
-        local: {
-          date: localDate,
-          timezone: "Europe/Berlin",
-          tzoffset: "+0200",
-        },
+        timezone: "Europe/Berlin",
       },
       start: { date: utcDate },
       uid: { value: "123" },

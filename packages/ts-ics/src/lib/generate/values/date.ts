@@ -1,7 +1,7 @@
-import type { DateObjectTzProps, IcsTimezone, TimezoneOptions } from "@/types";
+import type { IcsTimezone, TimezoneOptions } from "@/types";
 import {
   createUnknownTimezoneError,
-  isTimezoneResolvable,
+  getLocalDateFromUtc,
   timeZoneOffsetToMilliseconds,
 } from "@/utils";
 import { addMilliseconds, isDate } from "date-fns";
@@ -24,24 +24,28 @@ export const generateIcsUtcDateTime = (date: Date) => {
   return generateIcsDateTime(date);
 };
 
+/**
+ * Writes the wall clock of the UTC instant `date` in `timezone` as a local DATE-TIME. `tzid` is the
+ * `TZID` parameter to write with it, or `undefined` if `timezone` resolves to neither a `VTIMEZONE`
+ * of `timezones` nor an IANA timezone (RFC 5545 §3.2.19, #275): then `date` is a floating time whose
+ * UTC fields are written as the wall clock, or an `Error` is thrown with `onUnknownTimezone: "throw"`.
+ */
 export const generateIcsLocalDateTime = (
-  local: DateObjectTzProps,
+  date: Date,
+  timezone: string,
   timezones?: IcsTimezone[],
   options?: Pick<TimezoneOptions, "onUnknownTimezone">
-): string => {
-  const localDate = local.date;
+): { value: string; tzid?: string } => {
+  if (!isDate(date)) throw Error(`Incorrect date object: ${date}`);
 
-  if (!isDate(localDate)) throw Error(`Incorrect date object: ${localDate}`);
+  const local = getLocalDateFromUtc(date, timezone, timezones);
 
-  // Unresolvable TZID (#275): throw, or write the local wall clock as a floating time.
-  // The TZID parameter is left out by generateIcsTimeStamp in that case.
-  if (
-    options?.onUnknownTimezone === "throw" &&
-    !isTimezoneResolvable(localDate, local.timezone, timezones)
-  )
-    throw createUnknownTimezoneError(local.timezone);
+  if (local) return { value: generateIcsDateTime(local, true), tzid: timezone };
 
-  return generateIcsDateTime(localDate, true);
+  if (options?.onUnknownTimezone === "throw")
+    throw createUnknownTimezoneError(timezone);
+
+  return { value: generateIcsDateTime(date, true) };
 };
 
 const generateIcsDateTime = (date: Date, isLocal?: boolean): string => {

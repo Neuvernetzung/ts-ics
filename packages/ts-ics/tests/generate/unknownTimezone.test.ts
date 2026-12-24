@@ -6,11 +6,7 @@ import type { IcsCalendar, IcsDateObject } from "@/types";
 const unknownTzDate: IcsDateObject = {
 	date: new Date(Date.UTC(2026, 5, 15, 12, 0, 0)),
 	type: "DATE-TIME",
-	local: {
-		date: new Date(Date.UTC(2026, 5, 15, 12, 0, 0)),
-		timezone: "Foo/Bar",
-		tzoffset: "+0000",
-	},
+	timezone: "Foo/Bar",
 };
 
 it("Unknown TZID is generated as floating time without TZID", () => {
@@ -31,11 +27,7 @@ it("Known IANA TZID is still written with onUnknownTimezone: throw", () => {
 	const dateObject: IcsDateObject = {
 		date: new Date(Date.UTC(2026, 5, 15, 10, 0, 0)),
 		type: "DATE-TIME",
-		local: {
-			date: new Date(Date.UTC(2026, 5, 15, 12, 0, 0)),
-			timezone: "Europe/Berlin",
-			tzoffset: "+0200",
-		},
+		timezone: "Europe/Berlin",
 	};
 
 	expect(

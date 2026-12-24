@@ -1,6 +1,6 @@
 import { millisecondsToHours, millisecondsToMinutes } from "date-fns";
 
-import type { DateObjectTzProps, IcsTimezone } from "@/types";
+import type { IcsDateObject, IcsTimezone } from "@/types";
 
 import {
 	getOffsetFromTimezoneId,
@@ -13,9 +13,7 @@ export const getTimezoneObjectOffset = (
 	date: Date,
 	tzid: string,
 	timezones?: IcsTimezone[],
-):
-	| { offset: DateObjectTzProps["tzoffset"]; milliseconds: number }
-	| undefined => {
+): { offset: string; milliseconds: number } | undefined => {
 	const vTimezone = findTimezone(tzid, timezones);
 	const prop = vTimezone && getTimezonePropAt(vTimezone, date);
 
@@ -60,8 +58,98 @@ export const isTimezoneResolvable = (
 	return isIanaTimezone(tzid);
 };
 
-/** Offset written to `local.tzoffset` of a floating time, whose wall clock is stored as UTC fields. */
-export const FLOATING_TZOFFSET = "+0000";
+const getOffsetMilliseconds = (
+	date: Date,
+	tzid: string,
+	timezones?: IcsTimezone[],
+) => getTimezoneObjectOffset(date, tzid, timezones)?.milliseconds;
+
+const DAY_MILLISECONDS = 24 * 60 * 60 * 1000;
+
+/**
+ * The UTC instant of a wall clock in `tzid`. The wall clock is given as the UTC fields of `local`.
+ * Returns `undefined` if `tzid` resolves to neither a `VTIMEZONE` nor an IANA timezone.
+ *
+ * RFC 5545 §3.3.5: a wall clock that occurs twice is its first occurrence, one that does not occur
+ * (in a gap) is read with the UTC offset before the gap.
+ */
+export const getUtcDateFromLocal = (
+	local: Date,
+	tzid: string,
+	timezones?: IcsTimezone[],
+): Date | undefined => {
+	const time = local.getTime();
+
+	if (Number.isNaN(time)) return;
+
+	// The offsets in use around the wall clock; a timezone changes its offset at most once in two days.
+	const before = getOffsetMilliseconds(
+		new Date(time - DAY_MILLISECONDS),
+		tzid,
+		timezones,
+	);
+	const after = getOffsetMilliseconds(
+		new Date(time + DAY_MILLISECONDS),
+		tzid,
+		timezones,
+	);
+
+	const candidates = [before, after].filter(
+		(offset): offset is number => offset !== undefined,
+	);
+
+	if (candidates.length === 0) {
+		const offset = getOffsetMilliseconds(local, tzid, timezones);
+
+		return offset === undefined ? undefined : new Date(time - offset);
+	}
+
+	// An offset is valid if it is in use at the instant it gives.
+	const valid = candidates.filter(
+		(offset) =>
+			getOffsetMilliseconds(new Date(time - offset), tzid, timezones) ===
+			offset,
+	);
+
+	// Gap: the offset before it.
+	if (valid.length === 0) return new Date(time - candidates[0]);
+
+	// Overlap: the first occurrence is the earlier instant, given by the larger offset.
+	return new Date(time - Math.max(...valid));
+};
+
+/**
+ * The wall clock of the UTC instant `date` in `tzid`, as the UTC fields of the returned `Date`.
+ * Returns `undefined` if `tzid` resolves to neither a `VTIMEZONE` nor an IANA timezone.
+ */
+export const getLocalDateFromUtc = (
+	date: Date,
+	tzid: string,
+	timezones?: IcsTimezone[],
+): Date | undefined => {
+	const offset = getOffsetMilliseconds(date, tzid, timezones);
+
+	return offset === undefined ? undefined : new Date(date.getTime() + offset);
+};
+
+/**
+ * The wall clock of a date object in its `timezone`, as the UTC fields of the returned `Date`, e.g. to
+ * display it. Returns `undefined` for a date object without a `timezone`.
+ *
+ * A `timezone` that resolves to neither a `VTIMEZONE` of `timezones` nor an IANA timezone is a floating
+ * time whose `date` already holds the wall clock (#275), so `date` is returned.
+ */
+export const getLocalDate = (
+	dateObject: Pick<IcsDateObject, "date" | "timezone">,
+	timezones?: IcsTimezone[],
+): Date | undefined => {
+	if (!dateObject.timezone) return;
+
+	return (
+		getLocalDateFromUtc(dateObject.date, dateObject.timezone, timezones) ??
+		dateObject.date
+	);
+};
 
 /**
  * Error for a `TZID` that matches neither a `VTIMEZONE` nor an IANA timezone,
