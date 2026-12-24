@@ -28,7 +28,7 @@ export const convertIcsRecurrenceDates: ConvertRecurrenceDates = (
   const isPeriod =
     getLineOptionValue(line.options, "VALUE")?.toUpperCase() === "PERIOD";
 
-  // The start and end of a period are DATE-TIMEs in the line's TZID (RFC 5545 §3.3.9).
+  // The start and end of a period are DATE-TIMEs in the line's only TZID (RFC 5545 §3.8.5.2).
   const { VALUE: _value, ...dateTimeOptions } = line.options ?? {};
 
   const values = line.value.split(",").map((value): IcsRecurrenceDate => {
@@ -40,16 +40,21 @@ export const convertIcsRecurrenceDates: ConvertRecurrenceDates = (
 
     const [startValue, endOrDuration = ""] = value.split("/");
 
-    const { date, local } = convertIcsDateObject(
+    const { date, timezone, floating } = convertIcsDateObject(
       { value: startValue, options: dateTimeOptions },
       options
     );
 
+    const start = {
+      type: "PERIOD" as const,
+      date,
+      ...(timezone && { timezone }),
+      ...(floating && { floating }),
+    };
+
     if (/^[+-]?P/.test(endOrDuration))
       return {
-        type: "PERIOD",
-        date,
-        ...(local && { local }),
+        ...start,
         duration: convertIcsDuration(undefined, { value: endOrDuration }),
         ...otherParameters,
       };
@@ -60,10 +65,8 @@ export const convertIcsRecurrenceDates: ConvertRecurrenceDates = (
     );
 
     return {
-      type: "PERIOD",
-      date,
-      ...(local && { local }),
-      end: { date: end.date, ...(end.local && { local: end.local }) },
+      ...start,
+      end: end.date,
       ...otherParameters,
     };
   });

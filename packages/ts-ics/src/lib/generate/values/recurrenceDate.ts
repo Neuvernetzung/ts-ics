@@ -1,6 +1,5 @@
-import type { DateObjectTzProps, TimezoneOptions } from "@/types";
+import type { TimezoneOptions } from "@/types";
 import type { IcsRecurrenceDate } from "@/types/values/recurrenceDate";
-import { isTimezoneResolvable } from "@/utils";
 
 import { generateIcsLocalDateTime, generateIcsUtcDateTime } from "./date";
 import { generateIcsDuration } from "./duration";
@@ -20,37 +19,31 @@ export const generateIcsRecurrenceDate = (
   if (recurrenceDate.type !== "PERIOD")
     return generateIcsTimeStamp(key, recurrenceDate, undefined, options);
 
-  const { local } = recurrenceDate;
+  const { timezone, floating } = recurrenceDate;
 
-  // RFC 5545 §3.2.19: only write a TZID that resolves to a VTIMEZONE or an IANA timezone (#275).
-  const tzid =
-    local && isTimezoneResolvable(local.date, local.timezone, options?.timezones)
-      ? local.timezone
-      : undefined;
+  // One TZID per RDATE line applies to the start and end of every period (RFC 5545 §3.8.5.2).
+  const generateDateTime = (date: Date) =>
+    timezone
+      ? generateIcsLocalDateTime(date, timezone, { ...options, floating })
+      : { value: generateIcsUtcDateTime(date) };
 
-  const generateDateTime = (date: Date, dateLocal?: DateObjectTzProps) =>
-    dateLocal
-      ? generateIcsLocalDateTime(dateLocal, options?.timezones, {
-          onUnknownTimezone: options?.onUnknownTimezone,
-        })
-      : generateIcsUtcDateTime(date);
-
-  const start = generateDateTime(recurrenceDate.date, local);
+  const start = generateDateTime(recurrenceDate.date);
 
   const end = recurrenceDate.end
-    ? generateDateTime(recurrenceDate.end.date, recurrenceDate.end.local)
+    ? generateDateTime(recurrenceDate.end).value
     : generateIcsDuration(recurrenceDate.duration);
 
   // A period without an end or a non-empty duration cannot be written (RFC 5545 §3.3.9).
   if (!end) return "";
 
+  // RFC 5545 §3.2.19: only a TZID that resolves to a VTIMEZONE or an IANA timezone is written (#275).
   const icsOptions = generateIcsOptions(
     [
       { key: "VALUE", value: "PERIOD" },
-      tzid && { key: "TZID", value: tzid },
+      start.tzid && { key: "TZID", value: start.tzid },
       ...getIcsOtherParameterOptions(recurrenceDate),
     ].filter((v) => !!v)
   );
 
-  return generateIcsLine(key, `${start}/${end}`, icsOptions);
+  return generateIcsLine(key, `${start.value}/${end}`, icsOptions);
 };

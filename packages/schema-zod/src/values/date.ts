@@ -8,17 +8,12 @@ import {
 import * as z from "zod";
 import { zIcsOtherParametersShape } from "./unknown";
 
-export const zIcsDateObjectTzProps = z.object({
-	date: z.date(),
-	timezone: z.string(),
-	tzoffset: z.string(),
-});
-
 export const zIcsDateObject: z.ZodType<IcsDateObject, IcsDateObject> = z.object(
 	{
 		date: z.date(),
 		type: z.enum(dateObjectTypes).optional(),
-		local: zIcsDateObjectTzProps.optional(),
+		timezone: z.string().optional(),
+		floating: z.literal(true).optional(),
 		...zIcsOtherParametersShape,
 	},
 );

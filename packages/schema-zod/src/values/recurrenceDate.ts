@@ -6,14 +6,15 @@ import {
 	type ParseRecurrenceDates,
 } from "ts-ics";
 import * as z from "zod";
-import { zIcsDateObject, zIcsDateObjectTzProps } from "./date";
+import { zIcsDateObject } from "./date";
 import { zIcsDuration } from "./duration";
 import { zIcsOtherParametersShape } from "./unknown";
 
 const zIcsRecurrenceDatePeriodStart = {
 	type: z.literal("PERIOD"),
 	date: z.date(),
-	local: zIcsDateObjectTzProps.optional(),
+	timezone: z.string().optional(),
+	floating: z.literal(true).optional(),
 	...zIcsOtherParametersShape,
 };
 
@@ -24,10 +25,7 @@ export const zIcsRecurrenceDatePeriod: z.ZodType<
 > = z.union([
 	z.object({
 		...zIcsRecurrenceDatePeriodStart,
-		end: z.object({
-			date: z.date(),
-			local: zIcsDateObjectTzProps.optional(),
-		}),
+		end: z.date(),
 		duration: z.never().nullish(),
 	}),
 	z.object({

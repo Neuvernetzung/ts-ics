@@ -1,4 +1,9 @@
-import { convertIcsCalendar, generateIcsCalendar, generateIcsTimeStamp } from "@/lib";
+import {
+	convertIcsCalendar,
+	generateIcsCalendar,
+	generateIcsEvent,
+	generateIcsTimeStamp,
+} from "@/lib";
 import type { IcsCalendar, IcsDateObject } from "@/types";
 
 // https://github.com/Neuvernetzung/ts-ics/issues/275
@@ -6,11 +11,8 @@ import type { IcsCalendar, IcsDateObject } from "@/types";
 const unknownTzDate: IcsDateObject = {
 	date: new Date(Date.UTC(2026, 5, 15, 12, 0, 0)),
 	type: "DATE-TIME",
-	local: {
-		date: new Date(Date.UTC(2026, 5, 15, 12, 0, 0)),
-		timezone: "Foo/Bar",
-		tzoffset: "+0000",
-	},
+	timezone: "Foo/Bar",
+	floating: true,
 };
 
 it("Unknown TZID is generated as floating time without TZID", () => {
@@ -31,11 +33,7 @@ it("Known IANA TZID is still written with onUnknownTimezone: throw", () => {
 	const dateObject: IcsDateObject = {
 		date: new Date(Date.UTC(2026, 5, 15, 10, 0, 0)),
 		type: "DATE-TIME",
-		local: {
-			date: new Date(Date.UTC(2026, 5, 15, 12, 0, 0)),
-			timezone: "Europe/Berlin",
-			tzoffset: "+0200",
-		},
+		timezone: "Europe/Berlin",
 	};
 
 	expect(
@@ -94,5 +92,69 @@ it("Parsing and generating an unknown TZID keeps the wall clock", () => {
 
 	expect(generateIcsCalendar(parsed)).toContain(
 		"DTSTART;VALUE=DATE-TIME:20260615T120000\r\n",
+	);
+});
+
+it("A UTC instant with an unresolvable TZID is written in UTC, not shifted - #293", () => {
+	const dateObject: IcsDateObject = {
+		date: new Date(Date.UTC(2026, 5, 15, 10, 0, 0)),
+		type: "DATE-TIME",
+		timezone: "Custom Zone",
+	};
+
+	expect(generateIcsTimeStamp("DTSTART", dateObject)).toBe(
+		"DTSTART;VALUE=DATE-TIME:20260615T100000Z\r\n",
+	);
+	expect(() =>
+		generateIcsTimeStamp("DTSTART", dateObject, undefined, {
+			onUnknownTimezone: "throw",
+		}),
+	).toThrow('Unknown timezone "Custom Zone"');
+});
+
+it("A floating time is written with its TZID once the timezone resolves", () => {
+	expect(
+		generateIcsTimeStamp(
+			"DTSTART",
+			{ ...unknownTzDate, timezone: "Europe/Berlin" },
+			undefined,
+		),
+	).toBe("DTSTART;VALUE=DATE-TIME;TZID=Europe/Berlin:20260615T120000\r\n");
+});
+
+it("A VTIMEZONE TZID generated without its timezone keeps the instant - #293", () => {
+	const parsed = convertIcsCalendar(
+		undefined,
+		[
+			"BEGIN:VCALENDAR",
+			"VERSION:2.0",
+			"PRODID:test",
+			"BEGIN:VTIMEZONE",
+			"TZID:Custom Zone",
+			"BEGIN:STANDARD",
+			"DTSTART:19700101T000000",
+			"TZOFFSETFROM:+0200",
+			"TZOFFSETTO:+0200",
+			"END:STANDARD",
+			"END:VTIMEZONE",
+			"BEGIN:VEVENT",
+			"UID:test",
+			"DTSTAMP:20260101T000000Z",
+			"DTSTART;TZID=Custom Zone:20260615T120000",
+			"END:VEVENT",
+			"END:VCALENDAR",
+		].join("\r\n"),
+	);
+	const event = parsed.events?.[0];
+
+	expect(event?.start.floating).toBeUndefined();
+	if (!event) return;
+
+	// Without the VTIMEZONE: the same instant in UTC instead of 10:00 as a floating time.
+	expect(generateIcsEvent(event)).toContain(
+		"DTSTART;VALUE=DATE-TIME:20260615T100000Z\r\n",
+	);
+	expect(generateIcsEvent(event, { timezones: parsed.timezones })).toContain(
+		"DTSTART;VALUE=DATE-TIME;TZID=Custom Zone:20260615T120000\r\n",
 	);
 });

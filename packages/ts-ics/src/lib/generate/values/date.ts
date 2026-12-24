@@ -1,6 +1,7 @@
-import type { DateObjectTzProps, IcsTimezone, TimezoneOptions } from "@/types";
+import type { IcsFloatingTimezone, TimezoneOptions } from "@/types";
 import {
   createUnknownTimezoneError,
+  getLocalDateFromUtc,
   isTimezoneResolvable,
   timeZoneOffsetToMilliseconds,
 } from "@/utils";
@@ -24,24 +25,36 @@ export const generateIcsUtcDateTime = (date: Date) => {
   return generateIcsDateTime(date);
 };
 
+type GenerateIcsLocalDateTimeOptions = TimezoneOptions & IcsFloatingTimezone;
+
+/**
+ * Writes `date` as a DATE-TIME in `timezone`. `tzid` is the `TZID` parameter to write with it; it is
+ * left out if `timezone` resolves to neither a `VTIMEZONE` of `timezones` nor an IANA timezone
+ * (RFC 5545 §3.2.19, #275), and then an `Error` is thrown with `onUnknownTimezone: "throw"`.
+ *
+ * - `date` is a UTC instant: its wall clock in `timezone` is written, or, if `timezone` does not
+ *   resolve, the instant in UTC, so the time is never shifted.
+ * - With `floating`, `date` holds the wall clock as UTC fields, which are written unchanged.
+ */
 export const generateIcsLocalDateTime = (
-  local: DateObjectTzProps,
-  timezones?: IcsTimezone[],
-  options?: Pick<TimezoneOptions, "onUnknownTimezone">
-): string => {
-  const localDate = local.date;
+  date: Date,
+  timezone: string,
+  options?: GenerateIcsLocalDateTimeOptions
+): { value: string; tzid?: string } => {
+  if (!isDate(date)) throw Error(`Incorrect date object: ${date}`);
 
-  if (!isDate(localDate)) throw Error(`Incorrect date object: ${localDate}`);
+  const local = options?.floating
+    ? isTimezoneResolvable(date, timezone, options.timezones)
+      ? date
+      : undefined
+    : getLocalDateFromUtc(date, timezone, options?.timezones);
 
-  // Unresolvable TZID (#275): throw, or write the local wall clock as a floating time.
-  // The TZID parameter is left out by generateIcsTimeStamp in that case.
-  if (
-    options?.onUnknownTimezone === "throw" &&
-    !isTimezoneResolvable(localDate, local.timezone, timezones)
-  )
-    throw createUnknownTimezoneError(local.timezone);
+  if (local) return { value: generateIcsDateTime(local, true), tzid: timezone };
 
-  return generateIcsDateTime(localDate, true);
+  if (options?.onUnknownTimezone === "throw")
+    throw createUnknownTimezoneError(timezone);
+
+  return { value: generateIcsDateTime(date, options?.floating) };
 };
 
 const generateIcsDateTime = (date: Date, isLocal?: boolean): string => {
