@@ -33,7 +33,7 @@ describe("Property injection - gh#264", () => {
           attendees: [
             {
               name: "Alice\r\nATTENDEE;CN=Eve:mailto:eve@example.com\r\nDESCRIPTION:Injected",
-              email: "alice@example.com",
+              uri: "mailto:alice@example.com",
             },
           ],
         },
@@ -55,7 +55,7 @@ describe("Property injection - gh#264", () => {
     expect(parsed.events?.[0].attendees).toEqual([
       {
         name: "Alice\nATTENDEE;CN=Eve:mailto:eve@example.com\nDESCRIPTION:Injected",
-        email: "alice@example.com",
+        uri: "mailto:alice@example.com",
       },
     ]);
     expect(parsed.events?.[0].description).toBeUndefined();
@@ -66,7 +66,7 @@ describe("Property injection - gh#264", () => {
       ...baseEvent,
       organizer: {
         name: "Bob\nATTENDEE:mailto:eve@example.com",
-        email: "bob@example.com",
+        uri: "mailto:bob@example.com",
       },
     });
 
@@ -80,12 +80,12 @@ describe("Property injection - gh#264", () => {
     const ics = generateIcsEvent({
       ...baseEvent,
       attendees: [
-        { name: "Doe, John;ROLE=CHAIR:x", email: "john@example.com" },
+        { name: "Doe, John;ROLE=CHAIR:x", uri: "mailto:john@example.com" },
       ],
     });
 
     expect(ics).toContain(
-      'ATTENDEE;CN="Doe, John;ROLE=CHAIR:x":MAILTO:john@example.com'
+      'ATTENDEE;CN="Doe, John;ROLE=CHAIR:x":mailto:john@example.com'
     );
 
     const parsed = convertIcsCalendar(
@@ -97,7 +97,7 @@ describe("Property injection - gh#264", () => {
           {
             ...baseEvent,
             attendees: [
-              { name: "Doe, John;ROLE=CHAIR:x", email: "john@example.com" },
+              { name: "Doe, John;ROLE=CHAIR:x", uri: "mailto:john@example.com" },
             ],
           },
         ],
@@ -106,26 +106,26 @@ describe("Property injection - gh#264", () => {
 
     expect(parsed.events?.[0].attendees?.[0]).toEqual({
       name: "Doe, John;ROLE=CHAIR:x",
-      email: "john@example.com",
+      uri: "mailto:john@example.com",
     });
   });
 
   it("encodes double quotes and carets in parameter values (RFC 6868)", () => {
     const ics = generateIcsEvent({
       ...baseEvent,
-      attendees: [{ name: 'George "^" Herman', email: "g@example.com" }],
+      attendees: [{ name: 'George "^" Herman', uri: "mailto:g@example.com" }],
     });
 
-    expect(ics).toContain("ATTENDEE;CN=George ^'^^^' Herman:MAILTO:g@example.com");
+    expect(ics).toContain("ATTENDEE;CN=George ^'^^^' Herman:mailto:g@example.com");
   });
 
   it("keeps unproblematic parameter values unquoted", () => {
     const ics = generateIcsEvent({
       ...baseEvent,
-      attendees: [{ name: "Alice", email: "alice@example.com" }],
+      attendees: [{ name: "Alice", uri: "mailto:alice@example.com" }],
     });
 
-    expect(ics).toContain("ATTENDEE;CN=Alice:MAILTO:alice@example.com");
+    expect(ics).toContain("ATTENDEE;CN=Alice:mailto:alice@example.com");
   });
 
   it("does not quote the parts of an RRULE", () => {
@@ -161,12 +161,12 @@ describe("Property injection - gh#264", () => {
     const ics = generateIcsEvent({
       ...baseEvent,
       uid: { value: "1@example.com\r\nATTENDEE:mailto:eve@example.com" },
-      attendees: [{ email: "a@example.com\rX-INJECTED:1" }],
+      attendees: [{ uri: "mailto:a@example.com\rX-INJECTED:1" }],
     });
 
     expectNoStrayLineBreaks(ics);
     expect(
-      getContentLines(ics).filter((l) => l.startsWith("ATTENDEE:mailto"))
+      getContentLines(ics).filter((l) => l.startsWith("ATTENDEE:mailto:eve"))
     ).toHaveLength(0);
     expect(
       getContentLines(ics).some((l) => l.startsWith("X-INJECTED"))

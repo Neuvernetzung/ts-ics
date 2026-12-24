@@ -154,7 +154,7 @@ describe("Attendee and organizer parameters", () => {
 
 		expect(event.organizer).toEqual({
 			name: "Jane",
-			email: "jane@example.com",
+			uri: "mailto:jane@example.com",
 			language: "de",
 		});
 		expect(event.attendees?.[0].language).toBe("en-US");
@@ -165,30 +165,30 @@ describe("Attendee and organizer parameters", () => {
 		const ics = unfold(
 			generateIcsEvent({
 				...baseEvent,
-				organizer: { email: "jane@example.com", name: "Jane", language: "de" },
+				organizer: { uri: "mailto:jane@example.com", name: "Jane", language: "de" },
 				attendees: [
 					{
-						email: "john@example.com",
+						uri: "mailto:john@example.com",
 						name: "John",
 						language: "en",
-						delegatedTo: ["a@example.com", "b@example.com"],
-						delegatedFrom: ["c@example.com"],
+						delegatedTo: ["mailto:a@example.com", "mailto:b@example.com"],
+						delegatedFrom: ["mailto:c@example.com"],
 					},
 				],
 			}),
 		);
 
-		expect(ics).toContain("ORGANIZER;CN=Jane;LANGUAGE=de:MAILTO:jane@example.com");
+		expect(ics).toContain("ORGANIZER;CN=Jane;LANGUAGE=de:mailto:jane@example.com");
 		expect(ics).toContain(
-			'ATTENDEE;DELEGATED-FROM="MAILTO:c@example.com";DELEGATED-TO="MAILTO:a@example.com","MAILTO:b@example.com";CN=John;LANGUAGE=en:MAILTO:john@example.com',
+			'ATTENDEE;DELEGATED-FROM="mailto:c@example.com";DELEGATED-TO="mailto:a@example.com","mailto:b@example.com";CN=John;LANGUAGE=en:mailto:john@example.com',
 		);
 
 		const event = convertIcsEvent(undefined, ics);
 		expect(event.organizer?.language).toBe("de");
 		expect(event.attendees?.[0]).toMatchObject({
 			language: "en",
-			delegatedTo: ["a@example.com", "b@example.com"],
-			delegatedFrom: ["c@example.com"],
+			delegatedTo: ["mailto:a@example.com", "mailto:b@example.com"],
+			delegatedFrom: ["mailto:c@example.com"],
 		});
 	});
 });

@@ -203,13 +203,13 @@ describe("Other parameters on values", () => {
 
 		expect(event.organizer).toEqual({
 			name: "Jane",
-			email: "jane@example.com",
+			uri: "mailto:jane@example.com",
 			nonStandard: { "X-ORG": "1" },
 			iana: { "SCHEDULE-AGENT": "CLIENT" },
 		});
 		expect(event.attendees?.[0]).toMatchObject({
 			name: "John",
-			email: "john@example.com",
+			uri: "mailto:john@example.com",
 			nonStandard: { "X-NUM-GUESTS": "0" },
 			iana: { EMAIL: "john@example.com" },
 		});

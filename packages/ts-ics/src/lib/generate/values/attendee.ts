@@ -1,6 +1,6 @@
 import type { IcsAttendee } from "@/types/values/attendee";
 
-import { generateIcsMail } from "../values/mail";
+import { mailtoUri } from "@/utils/calAddress";
 import { generateIcsLine } from "../utils/addLine";
 import { getIcsOtherParameterOptions } from "../utils/otherParameters";
 import { generateIcsOptions } from "../utils/generateOptions";
@@ -11,17 +11,17 @@ export const generateIcsAttendee = (attendee: IcsAttendee, key: string) => {
       attendee.dir && { key: "DIR", value: attendee.dir, quoted: true },
       attendee.delegatedFrom?.length && {
         key: "DELEGATED-FROM",
-        value: attendee.delegatedFrom.map((v) => generateIcsMail(v)),
+        value: attendee.delegatedFrom.map(mailtoUri),
         quoted: true,
       },
       attendee.delegatedTo?.length && {
         key: "DELEGATED-TO",
-        value: attendee.delegatedTo.map((v) => generateIcsMail(v)),
+        value: attendee.delegatedTo.map(mailtoUri),
         quoted: true,
       },
       attendee.member?.length && {
         key: "MEMBER",
-        value: attendee.member.map((v) => generateIcsMail(v)),
+        value: attendee.member.map(mailtoUri),
         quoted: true,
       },
       attendee.role && { key: "ROLE", value: attendee.role },
@@ -30,7 +30,7 @@ export const generateIcsAttendee = (attendee: IcsAttendee, key: string) => {
       attendee.partstat && { key: "PARTSTAT", value: attendee.partstat },
       attendee.sentBy && {
         key: "SENT-BY",
-        value: generateIcsMail(attendee.sentBy),
+        value: mailtoUri(attendee.sentBy),
         quoted: true,
       },
       attendee.rsvp !== undefined &&
@@ -43,5 +43,5 @@ export const generateIcsAttendee = (attendee: IcsAttendee, key: string) => {
     ].filter((v) => !!v)
   );
 
-  return generateIcsLine(key, generateIcsMail(attendee.email), options);
+  return generateIcsLine(key, mailtoUri(attendee.uri), options);
 };

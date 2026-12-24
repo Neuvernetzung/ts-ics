@@ -1,5 +1,6 @@
 import type { IcsOtherParameters } from "../unknown";
 import type { ConvertLineType, ParseLineType } from "../parse";
+import type { CalAddressUri } from "./calAddress";
 
 /** PARTSTAT values for VEVENT (RFC 5545 §3.2.12). */
 export const eventAttendeePartStatusTypes = [
@@ -65,15 +66,16 @@ export type IcsAttendeeCalendarUserType =
   | (string & {});
 
 export type IcsAttendee = IcsOtherParameters & {
-  email: string;
+  /** The CAL-ADDRESS as a complete URI, e.g. `mailto:jane@example.com` (RFC 5545 §3.3.3). */
+  uri: CalAddressUri;
   /** CN: the display name (RFC 5545 §3.2.2). */
   name?: string;
   /** MEMBER: the groups the attendee belongs to (RFC 5545 §3.2.11). */
-  member?: string[];
+  member?: CalAddressUri[];
   /** DELEGATED-FROM: who delegated the participation (RFC 5545 §3.2.4). */
-  delegatedFrom?: string[];
+  delegatedFrom?: CalAddressUri[];
   /** DELEGATED-TO: to whom the participation was delegated (RFC 5545 §3.2.5). */
-  delegatedTo?: string[];
+  delegatedTo?: CalAddressUri[];
   /** ROLE (RFC 5545 §3.2.16), upper-cased when parsing. */
   role?: IcsAttendeeRoleType;
   /** PARTSTAT (RFC 5545 §3.2.12), upper-cased when parsing. The values depend on the component. */
@@ -81,7 +83,7 @@ export type IcsAttendee = IcsOtherParameters & {
   /** DIR: URI of a directory entry (RFC 5545 §3.2.6). */
   dir?: string;
   /** SENT-BY: who acts on behalf of the attendee (RFC 5545 §3.2.18). */
-  sentBy?: string;
+  sentBy?: CalAddressUri;
   /** RSVP: whether a reply is expected (RFC 5545 §3.2.17). */
   rsvp?: boolean;
   /** CUTYPE (RFC 5545 §3.2.3), upper-cased when parsing. */

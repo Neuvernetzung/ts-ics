@@ -266,13 +266,29 @@ const event: IcsEvent = {
   priority: { value: 1 },
   class: { value: "X-INTERNAL" },
   attendees: [
-    { email: "jane@example.com", name: "Jane", language: "de", role: "CHAIR", delegatedTo: ["john@example.com"] },
+    { uri: "mailto:jane@example.com", name: "Jane", language: "de", role: "CHAIR", delegatedTo: ["mailto:john@example.com"] },
   ],
 };
 // GEO:37.386013;-122.082932
 // PRIORITY:1
 // CLASS:X-INTERNAL
-// ATTENDEE;DELEGATED-TO="MAILTO:john@example.com";ROLE=CHAIR;CN=Jane;LANGUAGE=de:MAILTO:jane@example.com
+// ATTENDEE;DELEGATED-TO="mailto:john@example.com";ROLE=CHAIR;CN=Jane;LANGUAGE=de:mailto:jane@example.com
+```
+
+### calendar user addresses
+
+`uri` of attendees and organizers, `sentBy`, `member`, `delegatedFrom` and `delegatedTo` are CAL-ADDRESSes (RFC 5545 §3.3.3): complete URIs including their scheme, typed as `CalAddressUri`. Most are `mailto:` URIs, but `urn:uuid:`, `tel:` or `http:` are valid too. The parser keeps the value as it is; the generator only prepends `mailto:` to a value without a scheme.
+
+```ts
+const event: IcsEvent = {
+  // ...
+  organizer: { uri: mailtoUri("jane@example.com"), name: "Jane" },
+  attendees: [{ uri: "urn:uuid:f81d4fae-7dec-11d0-a765-00a0c91e6bf6" }],
+};
+// ORGANIZER;CN=Jane:mailto:jane@example.com
+// ATTENDEE:urn:uuid:f81d4fae-7dec-11d0-a765-00a0c91e6bf6
+
+emailFromUri("mailto:jane@example.com"); // "jane@example.com"
 ```
 
 ### required and optional dates
@@ -294,7 +310,7 @@ A todo needs `uid` and `stamp`. `start` and `due` are optional, `due` and `durat
 
 ```ts
 if (isIcsAlarmAction(alarm, "EMAIL")) {
-  alarm.attendees[0].email; // IcsEmailAlarm
+  alarm.attendees[0].uri; // IcsEmailAlarm
 }
 ```
 
@@ -343,7 +359,7 @@ Content without a typed field is kept, so a parsed calendar is generated again w
 ```ts
 // ATTENDEE;CN=Jane;X-NUM-GUESTS=0;SCHEDULE-AGENT=CLIENT:mailto:jane@example.com
 event.attendees?.[0];
-// { email: "jane@example.com", name: "Jane", nonStandard: { "X-NUM-GUESTS": "0" }, iana: { "SCHEDULE-AGENT": "CLIENT" } }
+// { uri: "mailto:jane@example.com", name: "Jane", nonStandard: { "X-NUM-GUESTS": "0" }, iana: { "SCHEDULE-AGENT": "CLIENT" } }
 ```
 
 ## unknown timezones
@@ -371,6 +387,18 @@ Returns `end`, or `start` plus `duration`. Without either, an event with a `DATE
 import { getEventEnd } from "ts-ics";
 
 getEventEnd(event); // Date
+```
+
+### mailtoUri and emailFromUri
+
+`mailtoUri` turns an email address into a `mailto:` URI and returns a value with a URI scheme unchanged. `emailFromUri` returns the address of a `mailto:` URI (scheme case-insensitive) and `undefined` for any other URI.
+
+```ts
+import { emailFromUri, mailtoUri } from "ts-ics";
+
+mailtoUri("jane@example.com"); // "mailto:jane@example.com"
+emailFromUri("MAILTO:jane@example.com"); // "jane@example.com"
+emailFromUri("urn:uuid:123"); // undefined
 ```
 
 ### extendByRecurrenceRule

@@ -1,6 +1,6 @@
 import type { IcsOrganizer } from "@/types/values/organizer";
 
-import { generateIcsMail } from "./mail";
+import { mailtoUri } from "@/utils/calAddress";
 import { generateIcsLine } from "../utils/addLine";
 import { getIcsOtherParameterOptions } from "../utils/otherParameters";
 import { generateIcsOptions } from "../utils/generateOptions";
@@ -13,7 +13,7 @@ export const generateIcsOrganizer = (organizer: IcsOrganizer) => {
       organizer.language && { key: "LANGUAGE", value: organizer.language },
       organizer.sentBy && {
         key: "SENT-BY",
-        value: generateIcsMail(organizer.sentBy),
+        value: mailtoUri(organizer.sentBy),
         quoted: true,
       },
       ...getIcsOtherParameterOptions(organizer),
@@ -22,7 +22,7 @@ export const generateIcsOrganizer = (organizer: IcsOrganizer) => {
 
   return generateIcsLine(
     "ORGANIZER",
-    generateIcsMail(organizer.email),
+    mailtoUri(organizer.uri),
     options
   );
 };

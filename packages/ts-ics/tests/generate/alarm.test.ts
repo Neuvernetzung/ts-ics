@@ -23,7 +23,7 @@ it("Escapes TEXT in DESCRIPTION and SUMMARY", () => {
     action: { value: "EMAIL" },
     description: { value: "a,b;c\\d\nnext" },
     summary: { value: "x,y;z" },
-    attendees: [{ email: "a@example.com" }],
+    attendees: [{ uri: "mailto:a@example.com" }],
   };
 
   const alarmString = generateIcsAlarm(alarm);

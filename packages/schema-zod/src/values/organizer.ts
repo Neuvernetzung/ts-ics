@@ -4,13 +4,14 @@ import {
 	type ParseOrganizer,
 } from "ts-ics";
 import * as z from "zod";
+import { zIcsCalAddressUri } from "./calAddress";
 import { zIcsOtherParametersShape } from "./unknown";
 
 export const zIcsOrganizer: z.ZodType<IcsOrganizer, IcsOrganizer> = z.object({
 	name: z.string().optional(),
-	email: z.email(),
+	uri: zIcsCalAddressUri,
 	dir: z.string().optional(),
-	sentBy: z.email().optional(),
+	sentBy: zIcsCalAddressUri.optional(),
 	language: z.string().optional(),
 	...zIcsOtherParametersShape,
 });
