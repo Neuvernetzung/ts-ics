@@ -1,0 +1,52 @@
+{
+	"name": "@ts-ics/migrate-data-to-v3",
+	"author": "Neuvernetzung Medienagentur UG",
+	"version": "2.4.10",
+	"description": "Migrate stored ts-ics v2 objects to the ts-ics v3 types",
+	"type": "module",
+	"main": "./dist/index.cjs",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"import": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"require": {
+				"types": "./dist/index.d.cts",
+				"default": "./dist/index.cjs"
+			}
+		},
+		"./package.json": "./package.json"
+	},
+	"files": [
+		"dist"
+	],
+	"sideEffects": false,
+	"scripts": {
+		"type-check": "tsc",
+		"dev": "rslib build --watch",
+		"build": "rslib build",
+		"test": "vitest run"
+	},
+	"license": "MIT",
+	"dependencies": {
+		"ts-ics": "^2.4.10"
+	},
+	"devDependencies": {
+		"@rslib/core": "^1.1.3",
+		"ts-ics-v2": "npm:ts-ics@2.4.10"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Neuvernetzung/ts-ics.git",
+		"directory": "packages/migrate-data-to-v3"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"engines": {
+		"node": ">=20"
+	}
+}
