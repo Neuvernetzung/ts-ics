@@ -125,11 +125,8 @@ it("A wall clock that occurs twice is its first occurrence (RFC 5545 §3.3.5)", 
 	);
 });
 
-it("getLocalDate returns undefined for an instant whose timezone does not resolve", () => {
+it("getLocalDate returns undefined for a timezone that does not resolve", () => {
 	expect(
-		getLocalDate({ date: new Date(), timezone: "Custom Zone" }),
+		getLocalDate({ date: new Date(), timezone: "Foo/Bar" }),
 	).toBeUndefined();
-	expect(
-		getLocalDate({ date: new Date(0), timezone: "Foo/Bar", floating: true }),
-	).toEqual(new Date(0));
 });

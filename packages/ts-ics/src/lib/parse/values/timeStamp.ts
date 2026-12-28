@@ -47,14 +47,12 @@ export const convertIcsDateObject = (
 
   const date = getUtcDateFromLocal(dateTime, tzid, options?.timezones);
 
-  if (date) return { date, type, timezone: tzid };
-
   // TZID is neither a VTIMEZONE nor an IANA timezone (#275).
-  if (options?.onUnknownTimezone === "throw")
+  if (!date && options?.onUnknownTimezone === "throw")
     throw createUnknownTimezoneError(tzid);
 
-  // Floating time: keep the wall clock as UTC fields, never use the process timezone.
-  return { date: dateTime, type, timezone: tzid, floating: true };
+  // Otherwise the wall clock is read as UTC, never in the process timezone.
+  return { date: date ?? dateTime, type, timezone: tzid };
 };
 
 export const convertIcsTimeStamp: ConvertTimeStamp = (

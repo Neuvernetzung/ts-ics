@@ -13,7 +13,6 @@ export const zIcsDateObject: z.ZodType<IcsDateObject, IcsDateObject> = z.object(
 		date: z.date(),
 		type: z.enum(dateObjectTypes).optional(),
 		timezone: z.string().optional(),
-		floating: z.literal(true).optional(),
 		...zIcsOtherParametersShape,
 	},
 );

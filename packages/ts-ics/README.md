@@ -375,13 +375,13 @@ event.start; // { date: 2025-04-14T06:30:00.000Z, type: "DATE-TIME", timezone: "
 getLocalDate(event.start, calendar.timezones); // 2025-04-14T08:30:00.000Z
 ```
 
-A `TZID` of a `VTIMEZONE` needs that timezone in `timezones` when generating; `generateIcsCalendar` passes the timezones of the calendar. Without it, the time is written in UTC, so the instant is kept but the `TZID` is lost; with `onUnknownTimezone: "throw"` generating throws instead. A wall clock that occurs twice is its first occurrence, one in a gap is read with the offset before the gap (RFC 5545 §3.3.5).
+A `TZID` of a `VTIMEZONE` needs that timezone in `timezones` when generating; `generateIcsCalendar` passes the timezones of the calendar. Without it, the time is written in UTC: the instant is kept, the `TZID` is lost. A wall clock that occurs twice is its first occurrence, one in a gap is read with the offset before the gap (RFC 5545 §3.3.5).
 
 ## unknown timezones
 
 RFC 5545 requires a `VTIMEZONE` for every `TZID`. If a `TZID` matches neither a `VTIMEZONE` of the calendar nor an IANA timezone, `onUnknownTimezone` decides what happens. The result never depends on the timezone of the server.
 
-- `"floating"` (default): parsing treats the time as a floating time (the wall clock as UTC fields in `date`), keeps the `TZID` in `timezone` and sets `floating: true`. Generating writes the wall clock without a `TZID`, or with it once the `TZID` resolves.
+- `"floating"` (default): parsing reads the wall clock as UTC into `date` and keeps the `TZID` in `timezone`. Generating writes `date` in UTC without the `TZID`, e.g. `TZID=Foo/Bar:20260615T120000` becomes `20260615T120000Z`.
 - `"throw"`: parsing and generating throw an `Error`.
 
 ```ts

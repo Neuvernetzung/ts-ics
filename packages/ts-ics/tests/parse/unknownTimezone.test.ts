@@ -14,15 +14,14 @@ afterEach(() => {
 
 const floatingDate = new Date(Date.UTC(2026, 5, 15, 12, 0, 0));
 
-it("Unknown TZID is parsed as floating time and keeps the TZID", () => {
+it("Unknown TZID is read as UTC and keeps the TZID", () => {
 	const { line } = getLine("DTSTART;TZID=Foo/Bar:20260615T120000");
 
 	const parsed = convertIcsTimeStamp(undefined, line);
 
 	expect(parsed.date).toEqual(floatingDate);
 	expect(parsed.timezone).toBe("Foo/Bar");
-	expect(parsed.floating).toBe(true);
-	expect(getLocalDate(parsed)).toEqual(floatingDate);
+	expect(getLocalDate(parsed)).toBeUndefined();
 });
 
 it.each(["UTC", "America/New_York", "Asia/Kolkata", "Pacific/Chatham"])(

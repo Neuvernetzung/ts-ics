@@ -19,12 +19,14 @@ export const generateIcsRecurrenceDate = (
   if (recurrenceDate.type !== "PERIOD")
     return generateIcsTimeStamp(key, recurrenceDate, undefined, options);
 
-  const { timezone, floating } = recurrenceDate;
+  const { timezone } = recurrenceDate;
 
   // One TZID per RDATE line applies to the start and end of every period (RFC 5545 §3.8.5.2).
   const generateDateTime = (date: Date) =>
     timezone
-      ? generateIcsLocalDateTime(date, timezone, { ...options, floating })
+      ? generateIcsLocalDateTime(date, timezone, options?.timezones, {
+          onUnknownTimezone: options?.onUnknownTimezone,
+        })
       : { value: generateIcsUtcDateTime(date) };
 
   const start = generateDateTime(recurrenceDate.date);

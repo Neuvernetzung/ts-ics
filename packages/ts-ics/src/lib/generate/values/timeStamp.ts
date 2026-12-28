@@ -27,11 +27,10 @@ export const generateIcsTimeStamp = (
       ? dateObject.timezone
       : undefined;
 
+  // RFC 5545 §3.2.19: only a TZID that resolves to a VTIMEZONE or an IANA timezone is written (#275).
   const zonedDateTime = timezone
-    ? generateIcsLocalDateTime(dateObject.date, timezone, {
-        timezones: options?.timezones,
+    ? generateIcsLocalDateTime(dateObject.date, timezone, options?.timezones, {
         onUnknownTimezone: options?.onUnknownTimezone,
-        floating: dateObject.floating,
       })
     : undefined;
 
