@@ -64,7 +64,9 @@ The migrated data generates the same ICS as v2 did, with these exceptions, where
 - **Timezone sub-components:** v2 wrote `start` in TZOFFSETTO, v3 writes it in TZOFFSETFROM (RFC 5545 §3.6.5). `start` and `recurrenceDate` are moved so the written wall clock stays the same.
 - **`mailto:`** is written in lower case.
 
-`geo` that is not two numbers and `priority` that is not an integer throw an `Error`, as v3 has no place for them.
+An empty `geo` or `priority` (`""`, which v2 wrote as an empty `GEO:`/`PRIORITY:` line) is omitted, as v3 does not write empty values. Any other `geo` that is not two numbers and `priority` that is not an integer throw an `Error`, as v3 has no place for them.
+
+A DATE-TIME `until` in a recurrence rule keeps what v2 wrote: v2 wrote `local.date` as UTC (with `Z`), so the migrated `until` is that value. This is the instant every calendar generated with v2 has used, even where it differs from the wall clock the user meant by the UTC offset of `local.timezone`.
 
 ## License
 

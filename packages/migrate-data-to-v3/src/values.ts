@@ -39,6 +39,13 @@ export type MigrateOptions = {
 export const isSet = <T>(value: T | null | undefined): value is T =>
   value !== undefined && value !== null;
 
+/**
+ * Whether a v2 string that v3 parses into another type (GEO, PRIORITY) has content. v2 wrote an
+ * empty string as an empty line (`PRIORITY:`) and parsed it back as `""`; v3 omits empty values.
+ */
+export const hasContent = (value: string | null | undefined): value is string =>
+  isSet(value) && value.trim() !== "";
+
 export const migrateProperty = <T>(value: T): IcsProperty<T> => ({ value });
 
 export const migrateText = (value: string, altRep?: string): IcsText => ({

@@ -24,6 +24,7 @@ import type {
   V2IcsTodo,
 } from "./v2";
 import {
+  hasContent,
   isSet,
   type MigrateOptions,
   migrateAttach,
@@ -123,12 +124,12 @@ export const migrateEventToV3 = <
       timeTransparent: migrateProperty(event.timeTransparent),
     }),
     ...(isSet(event.url) && { url: migrateProperty(event.url) }),
-    ...(isSet(event.geo) && { geo: migrateGeo(event.geo) }),
+    ...(hasContent(event.geo) && { geo: migrateGeo(event.geo) }),
     ...(isSet(event.class) && { class: migrateProperty(event.class) }),
     ...(isSet(event.organizer) && {
       organizer: migrateOrganizer(event.organizer),
     }),
-    ...(isSet(event.priority) && { priority: migratePriority(event.priority) }),
+    ...(hasContent(event.priority) && { priority: migratePriority(event.priority) }),
     ...(isSet(event.sequence) && { sequence: migrateProperty(event.sequence) }),
     ...(isSet(event.status) && { status: migrateProperty(event.status) }),
     ...(isSet(event.attach) && { attachments: migrateAttach(event.attach) }),
@@ -162,7 +163,7 @@ export const migrateTodoToV3 = <
     ...(isSet(todo.description) && {
       description: migrateText(todo.description),
     }),
-    ...(isSet(todo.geo) && { geo: migrateGeo(todo.geo) }),
+    ...(hasContent(todo.geo) && { geo: migrateGeo(todo.geo) }),
     ...(isSet(todo.lastModified) && {
       lastModified: migrateDate(todo.lastModified, options),
     }),
@@ -173,7 +174,7 @@ export const migrateTodoToV3 = <
     ...(isSet(todo.percentComplete) && {
       percentComplete: migrateProperty(todo.percentComplete),
     }),
-    ...(isSet(todo.priority) && { priority: migratePriority(todo.priority) }),
+    ...(hasContent(todo.priority) && { priority: migratePriority(todo.priority) }),
     ...(isSet(todo.recurrenceId) && {
       recurrenceId: migrateRecurrenceId(todo.recurrenceId, options),
     }),
@@ -240,7 +241,7 @@ export const migrateJournalToV3 = <
   ...(isSet(journal.description) && {
     descriptions: [migrateText(journal.description)],
   }),
-  ...(isSet(journal.geo) && { geo: migrateGeo(journal.geo) }),
+  ...(hasContent(journal.geo) && { geo: migrateGeo(journal.geo) }),
   ...(isSet(journal.exceptionDates) && {
     exceptionDates: migrateDates(journal.exceptionDates, options),
   }),

@@ -91,7 +91,7 @@ describe("migrateEventToV3", () => {
     });
   });
 
-  it.each(["37.386013", "a;b", "1;2;3", ""])("throws for the GEO %j", (geo) => {
+  it.each(["37.386013", "a;b", "1;2;3"])("throws for the GEO %j", (geo) => {
     expect(() => migrateEventToV3(event({ geo }))).toThrow(/GEO/);
   });
 
@@ -100,8 +100,15 @@ describe("migrateEventToV3", () => {
     expect(migrateEventToV3(event({ priority: " 0 " })).priority).toEqual({ value: 0 });
   });
 
-  it.each(["high", "1.5", ""])("throws for the PRIORITY %j", (priority) => {
+  it.each(["high", "1.5"])("throws for the PRIORITY %j", (priority) => {
     expect(() => migrateEventToV3(event({ priority }))).toThrow(/PRIORITY/);
+  });
+
+  it.each(["", "  "])("omits an empty GEO and PRIORITY %j", (value) => {
+    const migrated = migrateEventToV3(event({ geo: value, priority: value }));
+
+    expect(migrated).not.toHaveProperty("geo");
+    expect(migrated).not.toHaveProperty("priority");
   });
 
   it("turns attendee and organizer emails into mailto: URIs (#292)", () => {
