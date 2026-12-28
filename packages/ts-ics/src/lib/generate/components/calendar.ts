@@ -64,32 +64,27 @@ export const generateIcsCalendar = <T extends NonStandardValuesGeneric>(
       timezones: (timezone) =>
         generateIcsTimezone(timezone, {
           nonStandard: options?.nonStandard,
-          skipFormatLines: true,
         }),
       events: (event) =>
         generateIcsEvent(event, {
-          skipFormatLines: true,
           timezones: calendar.timezones,
           onUnknownTimezone: options?.onUnknownTimezone,
           nonStandard: options?.nonStandard,
         }),
       todos: (todo) =>
         generateIcsTodo(todo, {
-          skipFormatLines: true,
           timezones: calendar.timezones,
           onUnknownTimezone: options?.onUnknownTimezone,
           nonStandard: options?.nonStandard,
         }),
       journals: (journal) =>
         generateIcsJournal(journal, {
-          skipFormatLines: true,
           timezones: calendar.timezones,
           onUnknownTimezone: options?.onUnknownTimezone,
           nonStandard: options?.nonStandard,
         }),
       freeBusy: (freeBusy) =>
         generateIcsFreeBusy(freeBusy, {
-          skipFormatLines: true,
           timezones: calendar.timezones,
           onUnknownTimezone: options?.onUnknownTimezone,
           nonStandard: options?.nonStandard,

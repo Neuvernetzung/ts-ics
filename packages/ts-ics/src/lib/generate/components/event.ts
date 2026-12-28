@@ -33,7 +33,7 @@ export const generateIcsEvent = <T extends NonStandardValuesGeneric>(
   event: IcsEvent,
   options?: Pick<
     GenerateIcsComponentProps<IcsEvent, T>,
-    "nonStandard" | "skipFormatLines" | "timezones" | "onUnknownTimezone"
+    "nonStandard" | "timezones" | "onUnknownTimezone"
   >
 ) =>
   _generateIcsComponent(event, {
@@ -112,11 +112,9 @@ export const generateIcsEvent = <T extends NonStandardValuesGeneric>(
       alarms: (alarm) =>
         generateIcsAlarm(alarm, {
           nonStandard: options?.nonStandard,
-          skipFormatLines: true,
         }),
     },
     nonStandard: options?.nonStandard,
-    skipFormatLines: options?.skipFormatLines,
     timezones: options?.timezones,
     onUnknownTimezone: options?.onUnknownTimezone,
   });

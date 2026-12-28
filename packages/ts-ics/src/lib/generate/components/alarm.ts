@@ -19,7 +19,7 @@ export const generateIcsAlarm = <T extends NonStandardValuesGeneric>(
   alarm: IcsAlarm,
   options?: Pick<
     GenerateIcsComponentProps<IcsAlarm, T>,
-    "nonStandard" | "skipFormatLines"
+    "nonStandard"
   >
 ) =>
   _generateIcsComponent(alarm, {
@@ -38,5 +38,4 @@ export const generateIcsAlarm = <T extends NonStandardValuesGeneric>(
       attachments: ({ value }) => generateIcsAttachment(value),
     },
     nonStandard: options?.nonStandard,
-    skipFormatLines: options?.skipFormatLines,
   });
