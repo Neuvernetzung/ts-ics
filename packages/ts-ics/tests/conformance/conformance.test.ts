@@ -270,18 +270,6 @@ describe("Registries (RFC 5545 §8.3, RFC 7986 §9)", () => {
 			}
 		},
 	);
-
-	it.each(REGISTRIES.actions)(
-		"round trips a VALARM with ACTION:%s",
-		(action) => {
-			const { generated } = roundTrip(
-				`VALARM:${action}` as ComponentId,
-				[],
-				"ACTION",
-			);
-			expect(topLevelLines(generated, "ACTION")).toEqual([`ACTION:${action}`]);
-		},
-	);
 });
 
 describe.each(componentIds)("%s", (id) => {

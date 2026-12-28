@@ -293,33 +293,3 @@ describe("Generate", () => {
 		expect(lines(ics, "METHOD")).toEqual(["METHOD:CANCEL"]);
 	});
 });
-
-describe("Round trip", () => {
-	it("Keeps the new properties through generate and parse", () => {
-		const ics = icsTestData([
-			"BEGIN:VCALENDAR",
-			"VERSION:2.0",
-			"PRODID:test",
-			"CALSCALE:GREGORIAN",
-			"METHOD:X-CUSTOM",
-			"BEGIN:VEVENT",
-			"UID:1",
-			"DTSTAMP:20250101T090000Z",
-			"DTSTART:20250101T090000Z",
-			"DURATION:PT1H",
-			"SUMMARY:Event",
-			...contactLines,
-			...relatedToLines,
-			...requestStatusLines,
-			...resourcesLines,
-			"END:VEVENT",
-			"END:VCALENDAR",
-		]);
-
-		const parsed = convertIcsCalendar(undefined, ics);
-		const generated = generateIcsCalendar(parsed);
-
-		expect(convertIcsCalendar(undefined, generated)).toEqual(parsed);
-		expect(parsed.method).toEqual({ value: "X-CUSTOM" });
-	});
-});

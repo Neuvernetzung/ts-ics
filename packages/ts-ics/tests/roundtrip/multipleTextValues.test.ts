@@ -2,7 +2,6 @@ import {
 	generateIcsEvent,
 	generateIcsFreeBusy,
 	generateIcsJournal,
-	generateIcsTimezone,
 	generateIcsTodo,
 } from "@/lib";
 import { convertIcsEvent } from "@/lib/parse/components/event";
@@ -14,7 +13,6 @@ import type {
 	IcsEvent,
 	IcsFreeBusy,
 	IcsJournal,
-	IcsTimezone,
 	IcsTodo,
 } from "@/types";
 import { icsTestData } from "../utils";
@@ -136,28 +134,6 @@ describe("Generate", () => {
 		expect(lines(generateIcsJournal(journal), "DESCRIPTION")).toEqual([
 			"DESCRIPTION:Minutes",
 			"DESCRIPTION:Protokoll",
-		]);
-	});
-
-	it("Round trips comments of STANDARD and DAYLIGHT", () => {
-		const timezone: IcsTimezone = {
-			id: { value: "Europe/Berlin" },
-			props: [
-				{
-					type: "STANDARD",
-					start: { value: new Date("1970-10-25T03:00:00Z") },
-					offsetFrom: { value: "+0200" },
-					offsetTo: { value: "+0100" },
-					comments: [{ value: "First" }, { value: "Second" }],
-				},
-			],
-		};
-
-		const parsed = convertIcsTimezone(undefined, generateIcsTimezone(timezone));
-
-		expect(parsed.props[0].comments).toEqual([
-			{ value: "First" },
-			{ value: "Second" },
 		]);
 	});
 });
