@@ -5,6 +5,7 @@ import { convertIcsCalendar } from "@/lib/parse/components/calendar";
 import { generateIcsEvent } from "@/lib/generate/components/event";
 import { convertIcsEvent } from "@/lib/parse/components/event";
 import type { Line } from "@/types";
+import { readTreeWithIcalJs } from "../conformance/components";
 
 // Real-world calendars carry many X- and IANA properties and parameters (#285).
 // Everything must survive parse → generate → parse unchanged.
@@ -12,7 +13,7 @@ import type { Line } from "@/types";
 const readFixture = (name: string) =>
 	readFileSync(`${__dirname}/fixtures/${name}`, "utf8");
 
-const fixtures = ["google.ics", "outlook.ics", "apple.ics"];
+const fixtures = ["google.ics", "outlook.ics", "apple.ics", "nextcloud.ics"];
 
 it.each(fixtures)("Round trips %s without losing content", (name) => {
 	const parsed = convertIcsCalendar(undefined, readFixture(name));
@@ -24,6 +25,30 @@ it.each(fixtures)("Round trips %s without losing content", (name) => {
 	// A second pass produces the same text.
 	expect(generateIcsCalendar(reparsed)).toBe(generated);
 });
+
+// #296: ical.js, an implementation independent of ts-ics, reads the same content from the
+// generated text as from the original.
+it.each(fixtures)(
+	"Generates %s so that ical.js reads the same content",
+	(name) => {
+		const original = readFixture(name);
+		const generated = generateIcsCalendar(
+			convertIcsCalendar(undefined, original),
+		);
+
+		const expected = readTreeWithIcalJs(original);
+		const { name: names, ...properties } =
+			readTreeWithIcalJs(generated).properties;
+
+		// Every fixture names its calendar only with X-WR-CALNAME, which the generator also writes as NAME (RFC 7986 §5.1).
+		expect(expected.properties.name).toBeUndefined();
+		expect(names?.map(({ value }) => value)).toEqual(
+			expected.properties["x-wr-calname"]?.map(({ value }) => value),
+		);
+
+		expect({ ...readTreeWithIcalJs(generated), properties }).toEqual(expected);
+	},
+);
 
 it("Round trips the X- and IANA content of a Google calendar", () => {
 	const generated = generateIcsCalendar(
@@ -40,9 +65,11 @@ it("Round trips the X- and IANA content of a Google calendar", () => {
 		"X-GOOGLE-CONFERENCE:https://meet.google.com/abc-defg-hij",
 	);
 	expect(unfolded).toContain(
-		'CONFERENCE;VALUE=URI;FEATURE=VIDEO;LABEL=Google Meet:https://meet.google.com/abc-defg-hij',
+		"CONFERENCE;VALUE=URI;FEATURE=VIDEO;LABEL=Google Meet:https://meet.google.com/abc-defg-hij",
 	);
-	expect(unfolded).toMatch(/ATTENDEE;[^\r]*X-NUM-GUESTS=0[^\r]*:mailto:jane@example\.com/i);
+	expect(unfolded).toMatch(
+		/ATTENDEE;[^\r]*X-NUM-GUESTS=0[^\r]*:mailto:jane@example\.com/i,
+	);
 });
 
 it("Round trips the X- content of an Outlook calendar", () => {
@@ -97,7 +124,8 @@ it("Round trips a repeated configured X- property (#322)", () => {
 		nonStandard: {
 			foo: {
 				name: "X-FOO",
-				convert: ({ lines }) => lines.map((line) => ({ value: line.value, options: line.options })),
+				convert: ({ lines }) =>
+					lines.map((line) => ({ value: line.value, options: line.options })),
 			},
 		},
 	});
