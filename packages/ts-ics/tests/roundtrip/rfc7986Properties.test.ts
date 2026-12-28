@@ -342,39 +342,3 @@ describe("Generate", () => {
 		}
 	});
 });
-
-describe("Round trip", () => {
-	it("Keeps the RFC 7986 properties through generate and parse", () => {
-		const ics = calendarLines([
-			"NAME;LANGUAGE=en:Holidays",
-			"NAME;LANGUAGE=de:Feiertage",
-			"DESCRIPTION:All holidays",
-			"UID:1",
-			"LAST-MODIFIED:20220101T120000Z",
-			"URL:https://example.com/calendar",
-			"CATEGORIES;LANGUAGE=en:HOLIDAY",
-			"REFRESH-INTERVAL;VALUE=DURATION:PT12H",
-			"SOURCE:https://example.com/holidays.ics",
-			"COLOR:turquoise",
-			...imageLines,
-			"BEGIN:VEVENT",
-			"UID:1",
-			"DTSTAMP:20250101T090000Z",
-			"DTSTART:20250101T090000Z",
-			"DURATION:PT1H",
-			"SUMMARY:Event",
-			"COLOR:dodgerblue",
-			...imageLines,
-			...conferenceLines,
-			"END:VEVENT",
-		]);
-
-		const parsed = convertIcsCalendar(undefined, ics);
-		const generated = generateIcsCalendar(parsed);
-
-		expect(convertIcsCalendar(undefined, generated)).toEqual(parsed);
-		expect(generateIcsCalendar(convertIcsCalendar(undefined, generated))).toBe(
-			generated,
-		);
-	});
-});

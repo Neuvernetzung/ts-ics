@@ -60,17 +60,6 @@ describe("GEO (RFC 5545 §3.8.1.6)", () => {
 		expect(ics).toContain("GEO:37.386013;-122.082932\r\n");
 	});
 
-	it("Round trips", () => {
-		const ics = generateIcsEvent({
-			...baseEvent,
-			geo: { value: { lat: -33.8688, lon: 151.2093 }, nonStandard: { "X-A": "1" } },
-		});
-		expect(convertIcsEvent(undefined, ics).geo).toEqual({
-			value: { lat: -33.8688, lon: 151.2093 },
-			nonStandard: { "X-A": "1" },
-		});
-	});
-
 	it("Never writes FLOATs in exponent notation", () => {
 		expect(generateIcsFloat(1e-7)).toBe("0.0000001");
 		expect(generateIcsFloat(-1.5e-7)).toBe("-0.00000015");

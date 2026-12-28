@@ -5,6 +5,7 @@ import { convertIcsCalendar } from "@/lib/parse/components/calendar";
 import { generateIcsEvent } from "@/lib/generate/components/event";
 import { convertIcsEvent } from "@/lib/parse/components/event";
 import type { Line } from "@/types";
+import { recordSabreCase } from "../sabre/cases";
 
 // Real-world calendars carry many X- and IANA properties and parameters (#285).
 // Everything must survive parse → generate → parse unchanged.
@@ -12,10 +13,11 @@ import type { Line } from "@/types";
 const readFixture = (name: string) =>
 	readFileSync(`${__dirname}/fixtures/${name}`, "utf8");
 
-const fixtures = ["google.ics", "outlook.ics", "apple.ics"];
+const fixtures = ["google.ics", "outlook.ics", "apple.ics", "nextcloud.ics"];
 
 it.each(fixtures)("Round trips %s without losing content", (name) => {
-	const parsed = convertIcsCalendar(undefined, readFixture(name));
+	const input = readFixture(name);
+	const parsed = convertIcsCalendar(undefined, input);
 
 	const generated = generateIcsCalendar(parsed);
 	const reparsed = convertIcsCalendar(undefined, generated);
@@ -23,6 +25,15 @@ it.each(fixtures)("Round trips %s without losing content", (name) => {
 	expect(reparsed).toEqual(parsed);
 	// A second pass produces the same text.
 	expect(generateIcsCalendar(reparsed)).toBe(generated);
+
+	// #296: sabre/vobject must read the same calendar from both. The fixtures name their calendar
+	// only with X-WR-CALNAME, which the generator also writes as NAME (RFC 7986 §5.1).
+	recordSabreCase({
+		component: "VCALENDAR",
+		added: ["NAME"],
+		input,
+		generated,
+	});
 });
 
 it("Round trips the X- and IANA content of a Google calendar", () => {
@@ -40,9 +51,11 @@ it("Round trips the X- and IANA content of a Google calendar", () => {
 		"X-GOOGLE-CONFERENCE:https://meet.google.com/abc-defg-hij",
 	);
 	expect(unfolded).toContain(
-		'CONFERENCE;VALUE=URI;FEATURE=VIDEO;LABEL=Google Meet:https://meet.google.com/abc-defg-hij',
+		"CONFERENCE;VALUE=URI;FEATURE=VIDEO;LABEL=Google Meet:https://meet.google.com/abc-defg-hij",
 	);
-	expect(unfolded).toMatch(/ATTENDEE;[^\r]*X-NUM-GUESTS=0[^\r]*:mailto:jane@example\.com/i);
+	expect(unfolded).toMatch(
+		/ATTENDEE;[^\r]*X-NUM-GUESTS=0[^\r]*:mailto:jane@example\.com/i,
+	);
 });
 
 it("Round trips the X- content of an Outlook calendar", () => {
@@ -97,7 +110,8 @@ it("Round trips a repeated configured X- property (#322)", () => {
 		nonStandard: {
 			foo: {
 				name: "X-FOO",
-				convert: ({ lines }) => lines.map((line) => ({ value: line.value, options: line.options })),
+				convert: ({ lines }) =>
+					lines.map((line) => ({ value: line.value, options: line.options })),
 			},
 		},
 	});

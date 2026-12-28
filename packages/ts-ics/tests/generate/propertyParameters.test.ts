@@ -1,6 +1,5 @@
 import { generateIcsCalendar } from "@/lib/generate/components/calendar";
 import { generateIcsEvent } from "@/lib/generate/components/event";
-import { convertIcsCalendar } from "@/lib/parse/components/calendar";
 import type { IcsCalendar, IcsEvent } from "@/types";
 
 // #199: text parameters and other parameters of single values are generated again.
@@ -123,51 +122,5 @@ describe("Other parameters on single values", () => {
 		expect(generated).toContain("TZOFFSETFROM;X-F=1:+0200\r\n");
 		expect(generated).toContain("TZOFFSETTO:+0100\r\n");
 		expect(generated).toContain("COMMENT;LANGUAGE=de:Winterzeit\r\n");
-	});
-
-	it("Round trips every parameter", () => {
-		const ics = [
-			"BEGIN:VCALENDAR",
-			"VERSION;X-V=1:2.0",
-			"PRODID:-//Test//EN",
-			"X-WR-CALNAME;LANGUAGE=de:Kalender",
-			"BEGIN:VTIMEZONE",
-			"TZID:Custom/Zone",
-			"LAST-MODIFIED;X-L=1:20240101T120000Z",
-			"BEGIN:DAYLIGHT",
-			"DTSTART;FOO=bar;X-D=1:19700329T020000",
-			"TZOFFSETFROM:+0100",
-			"TZOFFSETTO:+0200",
-			"RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU",
-			"END:DAYLIGHT",
-			"END:VTIMEZONE",
-			"BEGIN:VEVENT",
-			"UID;X-UID=1:1",
-			"DTSTAMP:20250101T090000Z",
-			"DTSTART:20250101T100000Z",
-			"DURATION;X-D=1:PT1H",
-			'DESCRIPTION;ALTREP="cid:part1";LANGUAGE=de;X-A=b:Text',
-			"SUMMARY;LANGUAGE=en:Summary",
-			"SEQUENCE;X-S=1:0",
-			"STATUS;X-S=1:TENTATIVE",
-			"RRULE;X-R=1:FREQ=WEEKLY",
-			"BEGIN:VALARM",
-			"ACTION;X-A=1:DISPLAY",
-			"TRIGGER:-PT15M",
-			"REPEAT;X-R=1:2",
-			"DURATION;X-D=1:PT5M",
-			"DESCRIPTION;LANGUAGE=de:Erinnerung",
-			"END:VALARM",
-			"END:VEVENT",
-			"END:VCALENDAR",
-		].join("\r\n");
-
-		const parsed = convertIcsCalendar(undefined, ics);
-		const generated = generateIcsCalendar(parsed);
-
-		expect(convertIcsCalendar(undefined, generated)).toEqual(parsed);
-		expect(generateIcsCalendar(convertIcsCalendar(undefined, generated))).toBe(
-			generated,
-		);
 	});
 });

@@ -28,7 +28,8 @@
 		"type-check": "tsc",
 		"dev": "rslib build --watch",
 		"build": "rslib build",
-		"test": "vitest run"
+		"test": "vitest run",
+		"test:sabre": "node tests/sabre/run.mjs"
 	},
 	"license": "MIT",
 	"dependencies": {
