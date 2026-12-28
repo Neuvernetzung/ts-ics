@@ -432,6 +432,16 @@ const dates = extendByRecurrenceRule(rule, {
 });
 ```
 
+## migrate stored v2 data
+
+Objects stored with the v2 types (e.g. in a database) can be migrated to the v3 types with [`@ts-ics/migrate-data-to-v3`](https://github.com/Neuvernetzung/ts-ics/tree/master/packages/migrate-data-to-v3).
+
+```ts
+import { migrateCalendarToV3 } from "@ts-ics/migrate-data-to-v3";
+
+const calendar = migrateCalendarToV3(storedV2Calendar);
+```
+
 ## License
 
 MIT - [License](https://github.com/Neuvernetzung/ts-ics/blob/master/LICENSE)
