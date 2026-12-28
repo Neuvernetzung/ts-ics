@@ -28,7 +28,8 @@
 		"type-check": "tsc",
 		"dev": "rslib build --watch",
 		"build": "rslib build",
-		"test": "vitest run"
+		"test": "vitest run",
+		"test:sabre": "node tests/sabre/run.mjs"
 	},
 	"license": "MIT",
 	"dependencies": {
@@ -36,8 +37,7 @@
 	},
 	"devDependencies": {
 		"@rslib/core": "^1.1.3",
-		"date-fns": "^4.4.0",
-		"ical.js": "^2.2.1"
+		"date-fns": "^4.4.0"
 	},
 	"repository": {
 		"type": "git",

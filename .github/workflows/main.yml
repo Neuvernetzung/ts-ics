@@ -38,3 +38,34 @@ jobs:
 
       - name: Test
         run: npm run test
+
+  sabre:
+    name: Conformance against sabre/vobject
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: NodeJs aufsetzen
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: "npm"
+
+      - name: PHP aufsetzen
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          tools: composer
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install sabre/vobject
+        run: composer install --no-interaction --working-dir packages/ts-ics/tests/sabre
+
+      - name: Test against sabre/vobject
+        run: npm run test:sabre -w packages/ts-ics

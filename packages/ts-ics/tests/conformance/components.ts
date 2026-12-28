@@ -1,5 +1,3 @@
-import ICAL from "ical.js";
-
 import {
 	VALARM_TO_KEYS,
 	VCALENDAR_TO_KEYS,
@@ -66,6 +64,14 @@ type Untyped = Record<string, unknown>;
 export const COMPONENT_APIS: Record<ComponentId, ComponentApi> = {
 	VCALENDAR: {
 		base: ["VERSION:2.0", "PRODID:-//ts-ics//conformance//EN"],
+		// An iCalendar object has at least one component (RFC 5545 §3.4).
+		children: [
+			"BEGIN:VEVENT",
+			"UID:conformance@example.com",
+			"DTSTAMP:19970901T130000Z",
+			"DTSTART:19970903T163000Z",
+			"END:VEVENT",
+		],
 		keys: VCALENDAR_TO_KEYS,
 		parse: (ics) => convertIcsCalendar(undefined, ics),
 		generate: (value) => generateIcsCalendar(value as IcsCalendar),
@@ -176,88 +182,19 @@ export const objectKeyOf = (api: ComponentApi, property: PropertyName) => {
 	return key;
 };
 
-type JCalProperty = [string, Record<string, unknown>, string, ...unknown[]];
+/** The parameters of a content line, with upper-case names and unquoted values (RFC 5545 §3.2). */
+export const parametersOf = (line: string) => {
+	const parameters: Record<string, string> = {};
+	// Parameter values may be quoted, and a quoted value may contain `;`, `:` and `,`.
+	const pattern =
+		/;([^=;:]+)=((?:"[^"]*"|[^";:,]*)(?:,(?:"[^"]*"|[^";:,]*))*)/y;
+	pattern.lastIndex = nameOf(line).length;
 
-/** One value of a property line as ical.js reads it, with its parameters and type. */
-export type ReadValue = {
-	params: Record<string, unknown>;
-	type: string;
-	value: unknown;
+	for (let match = pattern.exec(line); match; match = pattern.exec(line))
+		parameters[match[1].toUpperCase()] = match[2].replace(/"/g, "");
+
+	return parameters;
 };
-
-/**
- * Values that are equal by their value type, written in one form: ical.js keeps
- * durations and recurrence rules as written.
- */
-const normalize = (type: string, value: unknown): unknown => {
-	if (type === "duration" && typeof value === "string")
-		return ICAL.Duration.fromString(value).toSeconds();
-	if (type === "period" && Array.isArray(value)) {
-		const [start, end] = value as [string, string];
-		return [
-			start,
-			end.includes("P") ? ICAL.Duration.fromString(end).toSeconds() : end,
-		];
-	}
-	if (type === "recur" && typeof value === "object" && value !== null)
-		return Object.fromEntries(
-			Object.entries(value).sort(([a], [b]) => a.localeCompare(b)),
-		);
-	return value;
-};
-
-/**
- * Every value of every line of a property at the top level of `ics`, read by ical.js, an
- * implementation independent of ts-ics (#296).
- */
-export const readWithIcalJs = (
-	ics: string | ICAL.Component,
-	property: string,
-): ReadValue[] => {
-	const component =
-		typeof ics === "string"
-			? new ICAL.Component(ICAL.parse(ics) as unknown as unknown[])
-			: ics;
-
-	return component.getAllProperties(property.toLowerCase()).flatMap((prop) => {
-		const [, params, type, ...values] = prop.toJSON() as JCalProperty;
-		// `VALUE` is the type ical.js reports, written or not.
-		const { value: _, ...rest } = params;
-		return values.map((value) => ({
-			params: rest,
-			type,
-			value: normalize(type, value),
-		}));
-	});
-};
-
-/** A component as ical.js reads it: its values by property name, and its sub-components. */
-export type ReadComponent = {
-	name: string;
-	properties: Record<string, ReadValue[]>;
-	components: ReadComponent[];
-};
-
-const readComponent = (component: ICAL.Component): ReadComponent => {
-	const names = [
-		...new Set(component.getAllProperties().map((prop) => prop.name)),
-	].sort();
-
-	return {
-		name: component.name,
-		properties: Object.fromEntries(
-			names.map((name) => [name, readWithIcalJs(component, name)]),
-		),
-		components: component.getAllSubcomponents().map(readComponent),
-	};
-};
-
-/**
- * Every component of `ics` as ical.js reads it. Properties are grouped by name, as their order
- * carries no meaning (RFC 5545 §3.6), while the values of one property keep theirs.
- */
-export const readTreeWithIcalJs = (ics: string) =>
-	readComponent(new ICAL.Component(ICAL.parse(ics) as unknown as unknown[]));
 
 /** The unfolded content lines of a property at the top level of `ics`. */
 export const topLevelLines = (ics: string, property: string) => {

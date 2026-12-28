@@ -27,7 +27,9 @@ import type { COMPONENTS, ComponentId } from "./matrix";
 
 /** Keys that are optional in at least one member of a union. */
 type OptionalSomewhere<T> = T extends unknown
-	? { [K in keyof T]-?: Partial<Pick<T, K>> extends Pick<T, K> ? K : never }[keyof T]
+	? {
+			[K in keyof T]-?: Partial<Pick<T, K>> extends Pick<T, K> ? K : never;
+		}[keyof T]
 	: never;
 
 /** Keys every member of a union requires. */

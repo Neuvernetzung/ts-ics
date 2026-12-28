@@ -14,9 +14,10 @@ import {
 	COMPONENT_APIS,
 	nameOf,
 	objectKeyOf,
-	readWithIcalJs,
+	parametersOf,
 	topLevelLines,
 } from "./components";
+import { recordSabreCase } from "../sabre/cases";
 import {
 	COMPONENTS,
 	type ComponentId,
@@ -33,8 +34,10 @@ import {
 
 // #296: tests generated from the property matrix of RFC 5545 (and RFC 7986) in `matrix.ts`.
 // For every component and property: the library has a typed field for it, parses it,
-// generates it, round trips it, keeps every line of it, and keeps its parameters. What a
-// line means is judged by ical.js, an implementation independent of ts-ics.
+// generates it, round trips it, keeps every line of it, and keeps its parameters.
+// `npm run test:sabre` also hands every round trip to sabre/vobject, an implementation
+// independent of ts-ics: it validates the generated text and checks that it reads the same
+// values and parameters from it as from the input (see `tests/sabre`).
 
 /** Where ts-ics knowingly goes beyond the matrix: properties it reads in components that do not allow them. */
 const EXTRA_PROPERTIES: Partial<Record<ComponentId, PropertyName[]>> = {
@@ -43,8 +46,8 @@ const EXTRA_PROPERTIES: Partial<Record<ComponentId, PropertyName[]>> = {
 };
 
 /**
- * Examples ts-ics does not round trip yet, with the reason. Their test is expected to fail, so
- * it reports a fix, after which the entry can go.
+ * Examples whose values ts-ics does not keep yet, with the reason. sabre/vobject expects them to
+ * differ, so it reports a fix, after which the entry can go.
  */
 const KNOWN_DEVIATIONS: Record<string, string> = {
 	// A floating DATE-TIME (RFC 5545 §3.3.5, form 1) is read as UTC and written with `Z` (#293).
@@ -80,12 +83,29 @@ const companions = (spec: ComponentSpec, property: PropertyName) =>
 		return other ? [examplesOf(spec, other)[0]] : [];
 	});
 
-const roundTrip = (id: ComponentId, lines: string[]) => {
+/** Parses `lines` in a component, generates it again, and hands both to sabre/vobject. */
+const roundTrip = (id: ComponentId, lines: string[], property: string) => {
 	const api = COMPONENT_APIS[id];
-	const input = buildComponent(COMPONENTS[id].name, api, lines);
+	const component = COMPONENTS[id].name;
+	const input = buildComponent(component, api, lines);
 	const parsed = api.parse(input);
 	const generated = api.generate(parsed);
+
+	recordSabreCase({
+		component,
+		property,
+		input,
+		generated,
+		differs: lines.map((line) => KNOWN_DEVIATIONS[line]).find(Boolean),
+	});
+
 	return { api, input, parsed, generated };
+};
+
+/** The value of a parameter on the first line of a property at the top level of `ics`. */
+const parameterOf = (ics: string, property: string, parameter: string) => {
+	const [line] = topLevelLines(ics, property);
+	return line === undefined ? undefined : parametersOf(line)[parameter];
 };
 
 const withParameter = (line: string, parameter: string) => {
@@ -243,10 +263,10 @@ describe("Registries (RFC 5545 §8.3, RFC 7986 §9)", () => {
 						? [`${line}:${value}`]
 						: [withParameter(line, `${parameter}=${value}`)];
 				const property = nameOf(lines[0]);
-				const { input, generated } = roundTrip(id, lines);
-				expect(readWithIcalJs(generated, property)).toEqual(
-					readWithIcalJs(input, property),
-				);
+				const { generated } = roundTrip(id, lines, property);
+				if (parameter === undefined)
+					expect(topLevelLines(generated, property)).toEqual([lines[0]]);
+				else expect(parameterOf(generated, property, parameter)).toBe(value);
 			}
 		},
 	);
@@ -254,13 +274,12 @@ describe("Registries (RFC 5545 §8.3, RFC 7986 §9)", () => {
 	it.each(REGISTRIES.actions)(
 		"round trips a VALARM with ACTION:%s",
 		(action) => {
-			const { input, generated } = roundTrip(
+			const { generated } = roundTrip(
 				`VALARM:${action}` as ComponentId,
 				[],
+				"ACTION",
 			);
-			expect(readWithIcalJs(generated, "ACTION")).toEqual(
-				readWithIcalJs(input, "ACTION"),
-			);
+			expect(topLevelLines(generated, "ACTION")).toEqual([`ACTION:${action}`]);
 		},
 	);
 });
@@ -291,40 +310,35 @@ describe.each(componentIds)("%s", (id) => {
 		const key = objectKeyOf(api, property);
 		const extra = companions(spec, property);
 
-		for (const example of examples) {
-			const test = example in KNOWN_DEVIATIONS ? it.fails : it;
+		it.each(examples)("parses, generates and round trips %s", (example) => {
+			const { parsed, generated } = roundTrip(
+				id,
+				[example, ...extra],
+				property,
+			);
 
-			test(`parses, generates and round trips ${example}`, () => {
-				const { input, parsed, generated } = roundTrip(id, [example, ...extra]);
+			expect(parsed[key]).toBeDefined();
+			expect(topLevelLines(generated, property)).not.toHaveLength(0);
 
-				expect(parsed[key]).toBeDefined();
-				expect(topLevelLines(generated, property)).not.toHaveLength(0);
-				// ical.js reads the same values and parameters from the generated text.
-				expect(readWithIcalJs(generated, property)).toEqual(
-					readWithIcalJs(input, property),
-				);
-
-				const reparsed = api.parse(generated);
-				expect(reparsed).toEqual(parsed);
-				expect(api.generate(reparsed)).toBe(generated);
-			});
-		}
+			const reparsed = api.parse(generated);
+			expect(reparsed).toEqual(parsed);
+			expect(api.generate(reparsed)).toBe(generated);
+		});
 
 		if (isMultiple(cardinality)) {
 			it("keeps every line", () => {
-				const { input, parsed, generated } = roundTrip(id, [
-					...examples,
-					...extra,
-				]);
+				const { api, parsed, generated } = roundTrip(
+					id,
+					[...examples, ...extra],
+					property,
+				);
 
 				expect(Array.isArray(parsed[key])).toBe(true);
-				expect(readWithIcalJs(generated, property)).toEqual(
-					readWithIcalJs(input, property),
-				);
+				expect(api.parse(generated)).toEqual(parsed);
 			});
 		} else {
 			it("is written once", () => {
-				const { generated } = roundTrip(id, [examples[0], ...extra]);
+				const { generated } = roundTrip(id, [examples[0], ...extra], property);
 
 				expect(topLevelLines(generated, property)).toHaveLength(1);
 			});
@@ -340,15 +354,12 @@ describe.each(componentIds)("%s", (id) => {
 		];
 
 		it.each(parameters)("keeps the parameter %s", (parameter) => {
-			const { input, generated } = roundTrip(id, [
-				withParameter(examples[0], parameter),
-				...extra,
-			]);
+			const line = withParameter(examples[0], parameter);
+			const { generated } = roundTrip(id, [line, ...extra], property);
 
-			const read = readWithIcalJs(generated, property);
-			expect(read).toEqual(readWithIcalJs(input, property));
-			expect(read.every(({ params }) => Object.keys(params).length > 0)).toBe(
-				true,
+			const name = nameOf(`${parameter}:`);
+			expect(parameterOf(generated, property, name)).toBe(
+				parametersOf(line)[name],
 			);
 		});
 	});
