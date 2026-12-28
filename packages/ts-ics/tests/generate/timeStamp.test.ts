@@ -29,11 +29,7 @@ it("Test Ics Timestamp Generate - IcsTimezone", async () => {
   const dateObject: IcsDateObject = {
     date: new Date(`2025-04-10T08:30:00${offset}`),
     type: "DATE-TIME",
-    local: {
-      date: new Date("2025-04-10T08:30:00Z"),
-      timezone: fictiveTimezone.id.value,
-      tzoffset: offset,
-    },
+    timezone: fictiveTimezone.id.value,
   };
 
   const dateTimeString = generateIcsTimeStamp(
@@ -56,11 +52,7 @@ it("Test Ics Timestamp Generate - IANA Timezone", async () => {
   const dateObject: IcsDateObject = {
     date: new Date("2025-04-10T08:30:00-0400"),
     type: "DATE-TIME",
-    local: {
-      date: new Date("2025-04-10T08:30:00Z"),
-      timezone: "America/New_York",
-      tzoffset: "-0400",
-    },
+    timezone: "America/New_York",
   };
 
   const dateTimeString = generateIcsTimeStamp("DTSTART", dateObject);
@@ -76,11 +68,7 @@ it("Test Ics Timestamp Generate - Z is stripped correctly when local date is pro
   const dateObject: IcsDateObject = {
     date: new Date("2025-04-14T08:30+0200"),
     type: "DATE-TIME",
-    local: {
-      date: new Date("2025-04-14T08:30Z"),
-      timezone: "Europe/Berlin",
-      tzoffset: "+0200",
-    },
+    timezone: "Europe/Berlin",
   };
 
   const dateTimeString = generateIcsTimeStamp("DTSTART", dateObject);
@@ -94,11 +82,7 @@ it("Test Ics Timestamp Generate - no TZID on DATE values - gh#274", async () => 
   const dateObject: IcsDateObject = {
     date: new Date("2025-01-01T00:00:00Z"),
     type: "DATE",
-    local: {
-      date: new Date("2025-01-01T00:00:00Z"),
-      timezone: "Europe/Berlin",
-      tzoffset: "+0100",
-    },
+    timezone: "Europe/Berlin",
   };
 
   const dateTimeString = generateIcsTimeStamp("DTSTART", dateObject);

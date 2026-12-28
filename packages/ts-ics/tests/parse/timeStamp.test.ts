@@ -5,6 +5,7 @@ import { parseIcsComponentTree } from "@/lib/parse/utils/componentTree";
 import { convertIcsTimezone } from "@/lib";
 import { convertIcsTimeStamp } from "@/lib/parse/values/timeStamp";
 import { getLine } from "@/lib/parse/utils/line";
+import { getLocalDate } from "@/utils";
 
 it("Test Ics Timestamp Parse - Date", async () => {
   const year = 2023;
@@ -42,7 +43,7 @@ it("Test Ics Timestamp Parse - UTC", async () => {
 
   expect(parsed.date.getUTCHours()).toEqual(9);
 
-  expect(parsed.local).toBeUndefined();
+  expect(parsed.timezone).toBeUndefined();
 
   expect(() => parsed).not.toThrow();
 });
@@ -64,8 +65,8 @@ it("Test Ics Timestamp Parse - IcsTimezones - Standard", async () => {
 
   expect(parsed.date.getUTCHours()).toEqual(13);
 
-  expect(parsed.local).toBeDefined();
-  if (parsed.local) expect(parsed.local?.date.getUTCHours()).toEqual(14);
+  expect(parsed.timezone).toBe("Europe/Berlin");
+  expect(getLocalDate(parsed, timezones)?.getUTCHours()).toEqual(14);
 
   expect(() => parsed).not.toThrow();
 });
@@ -87,8 +88,8 @@ it("Test Ics Timestamp Parse - IcsTimezones - Daylight", async () => {
 
   expect(parsed.date.getUTCHours()).toEqual(12);
 
-  expect(parsed.local).toBeDefined();
-  if (parsed.local) expect(parsed.local?.date.getUTCHours()).toEqual(14);
+  expect(parsed.timezone).toBe("Europe/Berlin");
+  expect(getLocalDate(parsed, timezones)?.getUTCHours()).toEqual(14);
 
   expect(() => parsed).not.toThrow();
 });
@@ -102,8 +103,8 @@ it("Test Ics Timestamp Parse - IANA Timezone", async () => {
 
   expect(parsed.date.getUTCHours()).toEqual(0);
 
-  expect(parsed.local).toBeDefined();
-  if (parsed.local) expect(parsed.local?.date.getUTCHours()).toEqual(2);
+  expect(parsed.timezone).toBe("Europe/Berlin");
+  expect(getLocalDate(parsed)?.getUTCHours()).toEqual(2);
 
   expect(() => parsed).not.toThrow();
 });

@@ -26,31 +26,20 @@ it("IcsRecurrenceRule UNTIL is not 'undefined' when left empty", async () => {
   expect(ruleString).not.toContain("undefined");
 });
 
-// it("IcsRecurrenceRule UNTIL is generated correctly - with local", async () => { // Dont works because cant find example of how UNTIL with Timezone string is created
-//   const date = new Date(2023, 6, 2, 14, 30);
+it("IcsRecurrenceRule UNTIL with a timezone is generated in UTC - #293", async () => {
+  const rule: IcsRecurrenceRule = {
+    frequency: "WEEKLY",
+    until: {
+      date: new Date("2023-07-02T18:30:00Z"),
+      type: "DATE-TIME",
+      timezone: "America/New_York",
+    },
+  };
 
-//   const rule: IcsRecurrenceRule = {
-//     frequency: "WEEKLY",
-//     until: {
-//       date,
-//       type: "DATE-TIME",
-//       local: {
-//         date: addMilliseconds(
-//           date,
-//           getOffsetFromTimezoneId("America/New_York", date)
-//         ),
-//         timezone: "America/New_York",
-//         tzoffset: "-0400",
-//       },
-//     },
-//   };
+  const ruleString = generateIcsRecurrenceRule(rule);
 
-//   const ruleString = generateIcsRecurrenceRule(rule);
-
-//   const parsed = convertIcsRecurrenceRule(getLine(ruleString).value);
-
-//   expect(rule).toEqual(parsed);
-// });
+  expect(ruleString).toContain("UNTIL=20230702T183000Z");
+});
 
 // https://icalendar.org/iCalendar-RFC-5545/3-3-10-recurrence-rule.html
 // Compliant applications MUST accept rule parts ordered in any sequence, but to ensure backward

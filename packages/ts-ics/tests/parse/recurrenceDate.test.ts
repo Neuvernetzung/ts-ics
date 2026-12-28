@@ -28,27 +28,19 @@ const recurrenceDates: IcsRecurrenceDates = [
 	{
 		date: new Date("1997-07-14T12:30:00Z"),
 		type: "DATE-TIME",
-		local: {
-			date: new Date("1997-07-14T08:30:00Z"),
-			timezone: "America/New_York",
-			tzoffset: "-0400",
-		},
+		timezone: "America/New_York",
 	},
 	{
 		date: new Date("1997-07-15T12:30:00Z"),
 		type: "DATE-TIME",
-		local: {
-			date: new Date("1997-07-15T08:30:00Z"),
-			timezone: "America/New_York",
-			tzoffset: "-0400",
-		},
+		timezone: "America/New_York",
 	},
 	{ date: new Date("1997-01-01T00:00:00Z"), type: "DATE" },
 	{ date: new Date("1997-01-20T00:00:00Z"), type: "DATE" },
 	{
 		type: "PERIOD",
 		date: new Date("1996-04-03T02:00:00Z"),
-		end: { date: new Date("1996-04-03T04:00:00Z") },
+		end: new Date("1996-04-03T04:00:00Z"),
 	},
 	{
 		type: "PERIOD",
@@ -58,19 +50,8 @@ const recurrenceDates: IcsRecurrenceDates = [
 	{
 		type: "PERIOD",
 		date: new Date("1996-04-03T07:00:00Z"),
-		local: {
-			date: new Date("1996-04-03T02:00:00Z"),
-			timezone: "America/New_York",
-			tzoffset: "-0500",
-		},
-		end: {
-			date: new Date("1996-04-03T09:00:00Z"),
-			local: {
-				date: new Date("1996-04-03T04:00:00Z"),
-				timezone: "America/New_York",
-				tzoffset: "-0500",
-			},
-		},
+		timezone: "America/New_York",
+		end: new Date("1996-04-03T09:00:00Z"),
 		nonStandard: { "X-FOO": "bar" },
 	},
 ];

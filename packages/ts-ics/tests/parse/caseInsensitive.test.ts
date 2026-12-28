@@ -76,9 +76,9 @@ it("Parses lower-case and mixed-case property, parameter and component names", (
 	expect(event?.uid?.value).toBe("abc@example.com");
 	expect(event?.summary?.value).toBe("hello");
 	expect(event?.sequence?.value).toBe(0);
-	expect(event?.start.local?.timezone).toBe("Europe/Berlin");
+	expect(event?.start.timezone).toBe("Europe/Berlin");
 	expect(event?.start.date.toISOString()).toBe("2025-01-01T09:00:00.000Z");
-	expect(event?.end?.local?.timezone).toBe("Europe/Berlin");
+	expect(event?.end?.timezone).toBe("Europe/Berlin");
 	expect(event?.end?.date.toISOString()).toBe("2025-01-01T10:00:00.000Z");
 	expect(event?.alarms?.[0].action?.value).toBe("DISPLAY");
 });

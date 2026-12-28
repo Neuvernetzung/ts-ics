@@ -2,6 +2,18 @@ import * as z from "zod";
 import { convertIcsCalendar, convertIcsEvent } from "@/lib";
 import { convertIcsTimezone } from "@/lib/parse/components/timezone";
 import { icsTestData } from "../utils";
+import type { IcsCalendar } from "@/types";
+import { getLocalDate, timeZoneOffsetToMilliseconds } from "@/utils";
+
+// The offset between the wall clock and the UTC instant of the first event start.
+const expectOffset = (cal: IcsCalendar, offset: string) => {
+	const start = cal.events?.[0].start;
+	const local = start && getLocalDate(start, cal.timezones);
+
+	expect(local && start && local.getTime() - start.date.getTime()).toBe(
+		timeZoneOffsetToMilliseconds(offset),
+	);
+};
 
 it("Test Ics Timezone Parse", async () => {
 	const timezone = icsTestData([
@@ -265,11 +277,8 @@ it("should resolve correct CEST offset (+0200) for a summer date in Berlin", asy
 	expect(cal.events?.[0].start.date.toISOString()).toBe(
 		"2026-06-15T10:00:00.000Z",
 	);
-	expect(cal.events?.[0].start.local).toEqual({
-		date: expect.any(Date),
-		timezone: "Europe/Berlin",
-		tzoffset: "+0200",
-	});
+	expect(cal.events?.[0].start.timezone).toBe("Europe/Berlin");
+	expectOffset(cal, "+0200");
 });
 
 it("should resolve correct CET offset (+0100) for a winter date in Berlin", async () => {
@@ -306,11 +315,8 @@ it("should resolve correct CET offset (+0100) for a winter date in Berlin", asyn
 	expect(cal.events?.[0].start.date.toISOString()).toBe(
 		"2026-01-15T11:00:00.000Z",
 	);
-	expect(cal.events?.[0].start.local).toEqual({
-		date: expect.any(Date),
-		timezone: "Europe/Berlin",
-		tzoffset: "+0100",
-	});
+	expect(cal.events?.[0].start.timezone).toBe("Europe/Berlin");
+	expectOffset(cal, "+0100");
 });
 
 it("should resolve correct offset for a historical date covered by an expired RRULE", async () => {
@@ -347,11 +353,8 @@ it("should resolve correct offset for a historical date covered by an expired RR
 	expect(cal.events?.[0].start.date.toISOString()).toBe(
 		"1990-06-15T10:00:00.000Z",
 	);
-	expect(cal.events?.[0].start.local).toEqual({
-		date: expect.any(Date),
-		timezone: "Europe/Berlin",
-		tzoffset: "+0200",
-	});
+	expect(cal.events?.[0].start.timezone).toBe("Europe/Berlin");
+	expectOffset(cal, "+0200");
 });
 
 it("should fall back to IANA offset when no VTIMEZONE is provided for Europe/Berlin", async () => {
@@ -371,11 +374,8 @@ it("should fall back to IANA offset when no VTIMEZONE is provided for Europe/Ber
 	expect(cal.events?.[0].start.date.toISOString()).toBe(
 		"2026-06-15T10:00:00.000Z",
 	);
-	expect(cal.events?.[0].start.local).toEqual({
-		date: expect.any(Date),
-		timezone: "Europe/Berlin",
-		tzoffset: "+0200",
-	});
+	expect(cal.events?.[0].start.timezone).toBe("Europe/Berlin");
+	expectOffset(cal, "+0200");
 });
 
 it("should resolve correct offset exactly at DST transition in Berlin", async () => {
@@ -410,11 +410,8 @@ it("should resolve correct offset exactly at DST transition in Berlin", async ()
 
 	const cal = convertIcsCalendar(undefined, icsString);
 
-	expect(cal.events?.[0].start.local).toEqual({
-		date: expect.any(Date),
-		timezone: "Europe/Berlin",
-		tzoffset: "+0200",
-	});
+	expect(cal.events?.[0].start.timezone).toBe("Europe/Berlin");
+	expectOffset(cal, "+0200");
 });
 
 it("should resolve correct CET offset (+0100) exactly at end-of-DST transition in Berlin", async () => {
@@ -449,11 +446,8 @@ it("should resolve correct CET offset (+0100) exactly at end-of-DST transition i
 
 	const cal = convertIcsCalendar(undefined, icsString);
 
-	expect(cal.events?.[0].start.local).toEqual({
-		date: expect.any(Date),
-		timezone: "Europe/Berlin",
-		tzoffset: "+0100",
-	});
+	expect(cal.events?.[0].start.timezone).toBe("Europe/Berlin");
+	expectOffset(cal, "+0100");
 });
 
 it("should resolve correct CET offset (+0100) for a date before first VTIMEZONE observance", async () => {
@@ -488,11 +482,8 @@ it("should resolve correct CET offset (+0100) for a date before first VTIMEZONE 
 	const cal = convertIcsCalendar(undefined, icsString);
 
 	// Kein RRULE greift → Fallback auf IANA
-	expect(cal.events?.[0].start.local).toEqual({
-		date: expect.any(Date),
-		timezone: "Europe/Berlin",
-		tzoffset: "+0100",
-	});
+	expect(cal.events?.[0].start.timezone).toBe("Europe/Berlin");
+	expectOffset(cal, "+0100");
 });
 
 it("should resolve correct offset (+0900) when VTIMEZONE contains historical DST observances (regression for #246)", async () => {
@@ -554,9 +545,6 @@ it("should resolve correct offset (+0900) when VTIMEZONE contains historical DST
 	expect(cal.events?.[0].end?.date.toISOString()).toBe(
 		"2026-05-27T07:05:00.000Z",
 	);
-	expect(cal.events?.[0].start.local).toEqual({
-		date: expect.any(Date),
-		timezone: "Asia/Tokyo",
-		tzoffset: "+0900",
-	});
+	expect(cal.events?.[0].start.timezone).toBe("Asia/Tokyo");
+	expectOffset(cal, "+0900");
 });

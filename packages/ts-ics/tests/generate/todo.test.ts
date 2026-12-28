@@ -79,11 +79,7 @@ describe("Ensure Stamp is always generated in UTC Format", () => {
     const todo: IcsTodo = {
       stamp: {
         date: utcDate,
-        local: {
-          date: localDate,
-          timezone: "Europe/Berlin",
-          tzoffset: "+0200",
-        },
+        timezone: "Europe/Berlin",
       },
       start: { date: utcDate },
       summary: { value: "123" },
@@ -152,11 +148,7 @@ it("Generate todo - CREATED, LAST-MODIFIED and COMPLETED in UTC - gh#274", () =>
   const local: IcsDateObject = {
     date: new Date("2025-04-14T08:30+0200"),
     type: "DATE-TIME",
-    local: {
-      date: new Date("2025-04-14T08:30Z"),
-      timezone: "Europe/Berlin",
-      tzoffset: "+0200",
-    },
+    timezone: "Europe/Berlin",
   };
 
   const todo: IcsTodo = {

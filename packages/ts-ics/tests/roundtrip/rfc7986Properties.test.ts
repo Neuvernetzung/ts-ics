@@ -236,11 +236,7 @@ describe("Generate", () => {
 			uid: { value: "5FC53010-1267-4F8E-BC28-1D7AE55A7C99" },
 			lastModified: {
 				date: new Date("2022-01-01T12:00:00Z"),
-				local: {
-					date: new Date("2022-01-01T13:00:00Z"),
-					timezone: "Europe/Berlin",
-					tzoffset: "+0100",
-				},
+				timezone: "Europe/Berlin",
 			},
 			url: { value: "https://example.com/calendar" },
 			categories: [{ value: ["HOLIDAY", "WORK"] }],

@@ -1,7 +1,7 @@
-import type { DateObjectTzProps, IcsTimezone, TimezoneOptions } from "@/types";
+import type { IcsTimezone, TimezoneOptions } from "@/types";
 import {
   createUnknownTimezoneError,
-  isTimezoneResolvable,
+  getLocalDateFromUtc,
   timeZoneOffsetToMilliseconds,
 } from "@/utils";
 import { addMilliseconds, isDate } from "date-fns";
@@ -24,24 +24,29 @@ export const generateIcsUtcDateTime = (date: Date) => {
   return generateIcsDateTime(date);
 };
 
+/**
+ * Writes the wall clock of the UTC instant `date` in `timezone` as a local DATE-TIME, with `tzid` as
+ * its `TZID` parameter. If `timezone` resolves to neither a `VTIMEZONE` of `timezones` nor an IANA
+ * timezone (RFC 5545 §3.2.19, #275), `date` is written in UTC without `tzid`, so its instant is kept,
+ * or an `Error` is thrown with `onUnknownTimezone: "throw"`.
+ */
 export const generateIcsLocalDateTime = (
-  local: DateObjectTzProps,
+  date: Date,
+  timezone: string,
   timezones?: IcsTimezone[],
   options?: Pick<TimezoneOptions, "onUnknownTimezone">
-): string => {
-  const localDate = local.date;
+): { value: string; tzid?: string } => {
+  if (!isDate(date)) throw Error(`Incorrect date object: ${date}`);
 
-  if (!isDate(localDate)) throw Error(`Incorrect date object: ${localDate}`);
+  const local = getLocalDateFromUtc(date, timezone, timezones);
 
-  // Unresolvable TZID (#275): throw, or write the local wall clock as a floating time.
-  // The TZID parameter is left out by generateIcsTimeStamp in that case.
-  if (
-    options?.onUnknownTimezone === "throw" &&
-    !isTimezoneResolvable(localDate, local.timezone, timezones)
-  )
-    throw createUnknownTimezoneError(local.timezone);
+  if (local) return { value: generateIcsDateTime(local, true), tzid: timezone };
 
-  return generateIcsDateTime(localDate, true);
+  if (options?.onUnknownTimezone === "throw")
+    throw createUnknownTimezoneError(timezone);
+
+  // A wall clock written without its TZID would be shifted by the timezone's offset (#293).
+  return { value: generateIcsDateTime(date) };
 };
 
 const generateIcsDateTime = (date: Date, isLocal?: boolean): string => {

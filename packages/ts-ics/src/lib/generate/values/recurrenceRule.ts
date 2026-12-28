@@ -46,9 +46,8 @@ export const generateIcsRecurrenceRule = (value: IcsRecurrenceRule) => {
         value:
           value.until.type === "DATE"
             ? generateIcsDate(value.until.date)
-            : generateIcsUtcDateTime(
-                value.until.local?.date || value.until.date,
-              ),
+            : // A DATE-TIME UNTIL is written in UTC (RFC 5545 §3.3.10).
+              generateIcsUtcDateTime(value.until.date),
       },
       value.workweekStart && { key: "WKST", value: value.workweekStart },
     ].filter((v) => !!v),

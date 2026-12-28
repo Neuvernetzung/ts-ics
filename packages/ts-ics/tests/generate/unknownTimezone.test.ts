@@ -1,4 +1,9 @@
-import { convertIcsCalendar, generateIcsCalendar, generateIcsTimeStamp } from "@/lib";
+import {
+	convertIcsCalendar,
+	generateIcsCalendar,
+	generateIcsEvent,
+	generateIcsTimeStamp,
+} from "@/lib";
 import type { IcsCalendar, IcsDateObject } from "@/types";
 
 // https://github.com/Neuvernetzung/ts-ics/issues/275
@@ -6,16 +11,12 @@ import type { IcsCalendar, IcsDateObject } from "@/types";
 const unknownTzDate: IcsDateObject = {
 	date: new Date(Date.UTC(2026, 5, 15, 12, 0, 0)),
 	type: "DATE-TIME",
-	local: {
-		date: new Date(Date.UTC(2026, 5, 15, 12, 0, 0)),
-		timezone: "Foo/Bar",
-		tzoffset: "+0000",
-	},
+	timezone: "Foo/Bar",
 };
 
-it("Unknown TZID is generated as floating time without TZID", () => {
+it("Unknown TZID is generated in UTC without TZID - #293", () => {
 	expect(generateIcsTimeStamp("DTSTART", unknownTzDate)).toBe(
-		"DTSTART;VALUE=DATE-TIME:20260615T120000\r\n",
+		"DTSTART;VALUE=DATE-TIME:20260615T120000Z\r\n",
 	);
 });
 
@@ -31,11 +32,7 @@ it("Known IANA TZID is still written with onUnknownTimezone: throw", () => {
 	const dateObject: IcsDateObject = {
 		date: new Date(Date.UTC(2026, 5, 15, 10, 0, 0)),
 		type: "DATE-TIME",
-		local: {
-			date: new Date(Date.UTC(2026, 5, 15, 12, 0, 0)),
-			timezone: "Europe/Berlin",
-			tzoffset: "+0200",
-		},
+		timezone: "Europe/Berlin",
 	};
 
 	expect(
@@ -65,9 +62,9 @@ it("Calendar generate never writes an unresolvable TZID", () => {
 	const ics = generateIcsCalendar(calendar);
 
 	expect(ics).not.toContain("TZID=Foo/Bar");
-	expect(ics).toContain("DTSTART;VALUE=DATE-TIME:20260615T120000\r\n");
-	expect(ics).toContain("EXDATE;VALUE=DATE-TIME:20260615T120000\r\n");
-	expect(ics).toContain("RECURRENCE-ID;VALUE=DATE-TIME:20260615T120000\r\n");
+	expect(ics).toContain("DTSTART;VALUE=DATE-TIME:20260615T120000Z\r\n");
+	expect(ics).toContain("EXDATE;VALUE=DATE-TIME:20260615T120000Z\r\n");
+	expect(ics).toContain("RECURRENCE-ID;VALUE=DATE-TIME:20260615T120000Z\r\n");
 });
 
 it("onUnknownTimezone is passed from the calendar to its components", () => {
@@ -76,7 +73,7 @@ it("onUnknownTimezone is passed from the calendar to its components", () => {
 	).toThrow('Unknown timezone "Foo/Bar"');
 });
 
-it("Parsing and generating an unknown TZID keeps the wall clock", () => {
+it("Parsing and generating an unknown TZID writes the wall clock in UTC - #293", () => {
 	const parsed = convertIcsCalendar(
 		undefined,
 		[
@@ -93,6 +90,42 @@ it("Parsing and generating an unknown TZID keeps the wall clock", () => {
 	);
 
 	expect(generateIcsCalendar(parsed)).toContain(
-		"DTSTART;VALUE=DATE-TIME:20260615T120000\r\n",
+		"DTSTART;VALUE=DATE-TIME:20260615T120000Z\r\n",
+	);
+});
+
+it("A VTIMEZONE TZID generated without its timezone keeps the instant - #293", () => {
+	const parsed = convertIcsCalendar(
+		undefined,
+		[
+			"BEGIN:VCALENDAR",
+			"VERSION:2.0",
+			"PRODID:test",
+			"BEGIN:VTIMEZONE",
+			"TZID:W. Europe Standard Time",
+			"BEGIN:STANDARD",
+			"DTSTART:19700101T000000",
+			"TZOFFSETFROM:+0200",
+			"TZOFFSETTO:+0200",
+			"END:STANDARD",
+			"END:VTIMEZONE",
+			"BEGIN:VEVENT",
+			"UID:test",
+			"DTSTAMP:20260101T000000Z",
+			"DTSTART;TZID=W. Europe Standard Time:20260615T120000",
+			"END:VEVENT",
+			"END:VCALENDAR",
+		].join("\r\n"),
+	);
+	const event = parsed.events?.[0];
+
+	if (!event) throw new Error("missing event");
+
+	// Without the VTIMEZONE: the same instant in UTC, not 10:00 as a local time.
+	expect(generateIcsEvent(event)).toContain(
+		"DTSTART;VALUE=DATE-TIME:20260615T100000Z\r\n",
+	);
+	expect(generateIcsEvent(event, { timezones: parsed.timezones })).toContain(
+		"DTSTART;VALUE=DATE-TIME;TZID=W. Europe Standard Time:20260615T120000\r\n",
 	);
 });
