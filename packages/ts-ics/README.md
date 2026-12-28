@@ -1,6 +1,6 @@
 # TS-ICS
 
-[![neuvernetzung-logo](https://raw.githubusercontent.com/Neuvernetzung/ts-ics/master/public/Header.png)](https://neuvernetzung.de/?utm_source=github&utm_campaign=ts-ics&utm_id=ts-ics)
+[![ts-ics v3 by Neuvernetzung](https://raw.githubusercontent.com/Neuvernetzung/ts-ics/master/public/header.svg)](https://neuvernetzung.de/?utm_source=github&utm_campaign=ts-ics&utm_id=ts-ics)
 
 [![NPM](https://nodei.co/npm/ts-ics.png)](https://nodei.co/npm/ts-ics/)
 
