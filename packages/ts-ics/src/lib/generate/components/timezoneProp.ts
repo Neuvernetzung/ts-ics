@@ -16,7 +16,7 @@ export const generateIcsTimezoneProp = <T extends NonStandardValuesGeneric>(
   timezoneProp: IcsTimezoneProp,
   options?: Pick<
     GenerateIcsComponentProps<IcsTimezoneProp, T>,
-    "nonStandard" | "skipFormatLines"
+    "nonStandard"
   >
 ) =>
   _generateIcsComponent(timezoneProp, {
@@ -52,5 +52,4 @@ export const generateIcsTimezoneProp = <T extends NonStandardValuesGeneric>(
     },
     omitGenerateKeys: ["type"],
     nonStandard: options?.nonStandard,
-    skipFormatLines: options?.skipFormatLines,
   });

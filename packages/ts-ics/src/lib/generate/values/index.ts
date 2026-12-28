@@ -2,7 +2,6 @@ export * from "./attachment";
 export * from "./attendee";
 export * from "./date";
 export * from "./duration";
-export * from "./mail";
 export * from "./organizer";
 export * from "./recurrenceRule";
 export * from "./timeStamp";

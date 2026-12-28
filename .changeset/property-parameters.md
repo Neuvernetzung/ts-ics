@@ -11,5 +11,4 @@ Keep the parameters of every property: text properties get `ALTREP` and `LANGUAG
 - `recurrenceRule` and the `duration` property carry `nonStandard` and `iana` themselves. `IcsDuration` is unchanged, so a relative trigger has no parameter fields; the property type is `IcsDurationProperty`.
 - **Breaking:** `convertIcsText` returns `IcsText`, `generateIcsText` and `generateIcsInteger` take the property object.
 - New `convertIcsProperty` and `generateIcsProperty` helpers.
-- `TZNAME` stays a string for now (#286). `ATTACH` is handled in #205.
 - `@ts-ics/schema-zod`: schemas follow the new shapes. New `zIcsProperty`, `zIcsText` and `zIcsDurationProperty`.

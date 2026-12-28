@@ -14,6 +14,10 @@ Many of the Ics libraries provide good functionality, but none of them are type 
 
 `npm i ts-ics`
 
+### upgrading from v2
+
+v3 has many breaking changes: properties are objects with their parameters, properties that may occur more than once are arrays, and dates no longer have `local`. See the [migration guide](https://github.com/Neuvernetzung/ts-ics/blob/master/packages/ts-ics/MIGRATION.md) for every change with before and after examples, and [`@ts-ics/migrate-data-to-v3`](#migrate-stored-v2-data) to migrate stored v2 objects.
+
 ## generate
 
 ### generateIcsCalendar
@@ -21,7 +25,12 @@ Many of the Ics libraries provide good functionality, but none of them are type 
 ```ts
 import { generateIcsCalendar, type IcsCalendar } from "ts-ics";
 
-const calendar: IcsCalendar = {...}
+const calendar: IcsCalendar = {
+  version: { value: "2.0" },
+  prodId: { value: "-//Example Corp.//Example Calendar//EN" },
+  names: [{ value: "Team" }],
+  events: [event], // see generateIcsEvent
+};
 
 const icsCalendarString = generateIcsCalendar(calendar);
 ```
@@ -29,9 +38,25 @@ const icsCalendarString = generateIcsCalendar(calendar);
 ### generateIcsEvent
 
 ```ts
-import { generateIcsEvent, type IcsEvent } from "ts-ics";
+import { generateIcsEvent, mailtoUri, type IcsEvent } from "ts-ics";
 
-const event: IcsEvent = {...}
+const event: IcsEvent = {
+  uid: { value: "19970610T172345Z-AF23B2@example.com" },
+  stamp: { date: new Date() },
+  start: { date: new Date("2026-06-15T08:00:00Z"), timezone: "Europe/Berlin" },
+  duration: { hours: 1 },
+  summary: { value: "Planning" },
+  location: { value: "Room 1" },
+  organizer: { uri: mailtoUri("jane@example.com"), name: "Jane" },
+  attendees: [{ uri: "mailto:john@example.com", partstat: "NEEDS-ACTION", rsvp: true }],
+  alarms: [
+    {
+      action: { value: "DISPLAY" },
+      trigger: { type: "relative", value: { before: true, minutes: 15 } },
+      description: { value: "Planning starts in 15 minutes" },
+    },
+  ],
+};
 
 const icsEventString = generateIcsEvent(event);
 ```
@@ -419,12 +444,13 @@ emailFromUri("urn:uuid:123"); // undefined
 ### extendByRecurrenceRule
 
 ```ts
-import { extendByRecurrenceRule } from "ts-ics";
+import { convertIcsRecurrenceRule, extendByRecurrenceRule } from "ts-ics";
+import { addDays } from "date-fns";
 
 const start = new Date(Date.UTC(2023, 9, 5));
 const ruleString = "FREQ=DAILY;BYMINUTE=15,16,17,18,19;BYSECOND=0,20,40";
 
-const rule = parseIcsRecurrenceRule(ruleString);
+const rule = convertIcsRecurrenceRule(undefined, { value: ruleString });
 
 const dates = extendByRecurrenceRule(rule, {
   start,

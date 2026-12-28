@@ -29,7 +29,7 @@ export const generateIcsJournal = <T extends NonStandardValuesGeneric>(
   journal: IcsJournal,
   options?: Pick<
     GenerateIcsComponentProps<IcsJournal, T>,
-    "nonStandard" | "skipFormatLines" | "timezones" | "onUnknownTimezone"
+    "nonStandard" | "timezones" | "onUnknownTimezone"
   >
 ) =>
   _generateIcsComponent(journal, {
@@ -95,7 +95,6 @@ export const generateIcsJournal = <T extends NonStandardValuesGeneric>(
         }),
     },
     nonStandard: options?.nonStandard,
-    skipFormatLines: options?.skipFormatLines,
     timezones: options?.timezones,
     onUnknownTimezone: options?.onUnknownTimezone,
   });

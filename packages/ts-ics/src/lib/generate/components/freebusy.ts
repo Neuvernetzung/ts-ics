@@ -19,7 +19,7 @@ export const generateIcsFreeBusy = <T extends NonStandardValuesGeneric>(
   freeBusy: IcsFreeBusy,
   options?: Pick<
     GenerateIcsComponentProps<IcsFreeBusy, T>,
-    "nonStandard" | "skipFormatLines" | "timezones" | "onUnknownTimezone"
+    "nonStandard" | "timezones" | "onUnknownTimezone"
   >
 ) =>
   _generateIcsComponent(freeBusy, {
@@ -53,7 +53,6 @@ export const generateIcsFreeBusy = <T extends NonStandardValuesGeneric>(
       freeBusy: ({ value }) => generateIcsFreeBusyTime(value, "FREEBUSY"),
     },
     nonStandard: options?.nonStandard,
-    skipFormatLines: options?.skipFormatLines,
     timezones: options?.timezones,
     onUnknownTimezone: options?.onUnknownTimezone,
   });

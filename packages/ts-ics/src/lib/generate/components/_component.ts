@@ -40,11 +40,6 @@ export type GenerateIcsComponentProps<
 > = {
   icsComponent: IcsComponent;
   icsKeyMap: Partial<Omit<Record<keyof TData, string>, "nonStandard">>;
-  /**
-   * @deprecated Has no effect. Every line is folded as it is generated
-   * (RFC 5545 3.1), so there is no document-wide formatting pass to skip.
-   */
-  skipFormatLines?: boolean;
   nonStandard?: GenerateNonStandardValues<TNonStandard>;
   timezones?: IcsTimezone[];
   onUnknownTimezone?: UnknownTimezoneBehavior;
