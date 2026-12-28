@@ -37,7 +37,6 @@ export const zIcsJournal: z.ZodType<
 	uid: zIcsProperty(z.string()),
 	created: zIcsDateObject.optional(),
 	lastModified: zIcsDateObject.optional(),
-	completed: zIcsDateObject.optional(),
 	start: zIcsDateObject.optional(),
 	stamp: zIcsDateObject,
 	location: zIcsText.optional(),
@@ -64,7 +63,6 @@ export const zIcsJournal: z.ZodType<
 	conferences: z.array(zIcsConference).optional(),
 	nonStandard: z.record(z.string(), z.any()).optional(),
 	...zIcsUnknownComponentValuesShape,
-	percentComplete: zIcsProperty(z.number().int()).optional(),
 });
 
 export const parseIcsJournal = <T extends NonStandardValuesGeneric>(

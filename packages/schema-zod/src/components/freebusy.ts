@@ -18,7 +18,6 @@ import * as z from "zod";
 import { zIcsUnknownComponentValuesShape } from "../values/unknown";
 import { zIcsOtherParametersShape } from "../values/unknown";
 import { zIcsAttendee } from "../values/attendee";
-import { zIcsClassType } from "../values/class";
 import { zIcsDateObject } from "../values/date";
 import { zIcsDuration } from "../values/duration";
 import { zIcsOrganizer } from "../values/organizer";
@@ -61,7 +60,6 @@ export const zIcsFreeBusy: z.ZodType<
 	end: zIcsDateObject.optional(),
 	stamp: zIcsDateObject,
 	url: zIcsProperty(z.url()).optional(),
-	class: zIcsProperty(zIcsClassType).optional(),
 	organizer: zIcsOrganizer.optional(),
 	attendees: z.array(zIcsAttendee).optional(),
 	comments: z.array(zIcsText).optional(),
