@@ -1,13 +1,13 @@
-import {
-  addDays,
-  addHours,
-  addMinutes,
-  addMonths,
-  addSeconds,
-  addWeeks,
-  addYears,
-} from "date-fns";
+import { addHours, addMinutes, addSeconds } from "date-fns";
+
+import { addUtcDays, addUtcMonths } from "../recurrence/utc";
 import { getDurationFromInterval } from "./durationFromInterval";
+
+// Days, months and years on the UTC fields, so no DST change of the process timezone is in between (#346).
+const addDays = addUtcDays;
+const addWeeks = (date: Date, amount: number) => addUtcDays(date, amount * 7);
+const addMonths = addUtcMonths;
+const addYears = (date: Date, amount: number) => addUtcMonths(date, amount * 12);
 
 const weeks = 1;
 const days = 2;

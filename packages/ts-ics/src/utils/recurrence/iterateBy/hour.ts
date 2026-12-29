@@ -1,6 +1,6 @@
-import { getHours, setHours } from "date-fns";
-
 import type { IcsRecurrenceRule } from "@/types";
+
+import { setUtcHours } from "../utc";
 
 export const iterateByHour = (
   rule: IcsRecurrenceRule,
@@ -14,11 +14,11 @@ export const iterateByHour = (
     rule.frequency === "DAILY"
   ) {
     return dateGroups.map((dates) =>
-      dates.flatMap((date) => byHour.map((hour) => setHours(date, hour)))
+      dates.flatMap((date) => byHour.map((hour) => setUtcHours(date, hour)))
     );
   }
 
   return dateGroups.map((dates) =>
-    dates.filter((date) => byHour.includes(getHours(date)))
+    dates.filter((date) => byHour.includes(date.getUTCHours()))
   );
 };

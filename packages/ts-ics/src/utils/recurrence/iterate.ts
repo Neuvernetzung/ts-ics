@@ -1,26 +1,26 @@
-import {
-  addDays,
-  addHours,
-  addMinutes,
-  addMonths,
-  addSeconds,
-  addWeeks,
-  addYears,
-} from "date-fns";
-
 import type { IcsRecurrenceRule, IcsRecurrenceRuleFrequency } from "@/types";
 
+import { addUtcDays, addUtcMonths } from "./utc";
+
+const SECOND_MILLISECONDS = 1000;
+
+const addMilliseconds = (date: Date, amount: number) =>
+  new Date(date.getTime() + amount);
+
+// Days, months and years are added on the UTC fields, the wall clock of the recurrence (#346).
 const addByFrequency: Record<
   IcsRecurrenceRuleFrequency,
   (date: Date, amount: number) => Date
 > = {
-  SECONDLY: addSeconds,
-  MINUTELY: addMinutes,
-  HOURLY: addHours,
-  DAILY: addDays,
-  WEEKLY: addWeeks,
-  MONTHLY: addMonths,
-  YEARLY: addYears,
+  SECONDLY: (date, amount) => addMilliseconds(date, amount * SECOND_MILLISECONDS),
+  MINUTELY: (date, amount) =>
+    addMilliseconds(date, amount * 60 * SECOND_MILLISECONDS),
+  HOURLY: (date, amount) =>
+    addMilliseconds(date, amount * 60 * 60 * SECOND_MILLISECONDS),
+  DAILY: addUtcDays,
+  WEEKLY: (date, amount) => addUtcDays(date, amount * 7),
+  MONTHLY: addUtcMonths,
+  YEARLY: (date, amount) => addUtcMonths(date, amount * 12),
 };
 
 // Liefert den Startzeitpunkt jeder Periode, beginnend mit `start`. Der erste Wert nach `end` wird noch geliefert, da seine Periode in den Zeitraum hineinreichen kann.

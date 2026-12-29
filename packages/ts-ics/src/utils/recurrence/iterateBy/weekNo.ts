@@ -1,6 +1,6 @@
-import { setWeek } from "date-fns";
-
 import type { IcsRecurrenceRule, WeekDayNumber } from "@/types";
+
+import { setUtcWeek } from "../utc";
 
 export const iterateByWeekNo = (
   rule: IcsRecurrenceRule,
@@ -11,7 +11,7 @@ export const iterateByWeekNo = (
   if (rule.frequency === "YEARLY") {
     return dateGroups.map((dates) =>
       dates.flatMap((date) =>
-        byWeekNo.map((weekNo) => setWeek(date, weekNo, { weekStartsOn }))
+        byWeekNo.map((weekNo) => setUtcWeek(date, weekNo, weekStartsOn))
       )
     );
   }

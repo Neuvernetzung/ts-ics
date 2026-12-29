@@ -1,6 +1,9 @@
-import { getDate, getDaysInMonth, setDate } from "date-fns";
-
 import type { IcsRecurrenceRule } from "@/types";
+
+import { getUtcDaysInMonth, setUtcDate } from "../utc";
+
+const getDaysInMonth = (date: Date) =>
+  getUtcDaysInMonth(date.getUTCFullYear(), date.getUTCMonth());
 
 // Löst negative Werte vom Monatsende her auf (-1 = letzter Tag) und gibt `undefined` für Tage zurück, die es im Monat nicht gibt (z.B. 30. FEB).
 const resolveMonthDay = (day: number, daysInMonth: number) => {
@@ -21,7 +24,7 @@ export const iterateByMonthDay = (
 
         return byMonthday.flatMap((day) => {
           const resolved = resolveMonthDay(day, daysInMonth);
-          return resolved === undefined ? [] : [setDate(date, resolved)];
+          return resolved === undefined ? [] : [setUtcDate(date, resolved)];
         });
       })
     );
@@ -33,7 +36,7 @@ export const iterateByMonthDay = (
     dates.filter((date) => {
       const daysInMonth = getDaysInMonth(date);
       return byMonthday.some(
-        (day) => resolveMonthDay(day, daysInMonth) === getDate(date)
+        (day) => resolveMonthDay(day, daysInMonth) === date.getUTCDate()
       );
     })
   );
