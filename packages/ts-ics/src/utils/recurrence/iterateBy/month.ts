@@ -1,4 +1,5 @@
-import { getMonth, setMonth } from "date-fns";
+import { getMonth } from "date-fns/getMonth";
+import { setMonth } from "date-fns/setMonth";
 
 import type { IcsRecurrenceRule } from "@/types";
 

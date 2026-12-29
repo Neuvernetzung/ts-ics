@@ -1,11 +1,9 @@
-import {
-  addDays,
-  addYears,
-  differenceInCalendarDays,
-  isSameYear,
-  setDay,
-  setDayOfYear,
-} from "date-fns";
+import { addDays } from "date-fns/addDays";
+import { addYears } from "date-fns/addYears";
+import { differenceInCalendarDays } from "date-fns/differenceInCalendarDays";
+import { isSameYear } from "date-fns/isSameYear";
+import { setDay } from "date-fns/setDay";
+import { setDayOfYear } from "date-fns/setDayOfYear";
 
 import type { IcsRecurrenceRule, WeekDayNumber } from "@/types";
 

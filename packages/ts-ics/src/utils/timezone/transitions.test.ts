@@ -1,4 +1,4 @@
-import { compareAsc } from "date-fns";
+import { compareAsc } from "date-fns/compareAsc";
 
 import { convertIcsTimezone } from "@/lib/parse/components/timezone";
 import type { IcsTimezone, IcsTimezoneProp } from "@/types";

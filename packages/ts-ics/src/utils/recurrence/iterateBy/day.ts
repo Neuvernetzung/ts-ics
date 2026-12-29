@@ -1,12 +1,10 @@
-import {
-	addDays,
-	getDay,
-	getDaysInMonth,
-	getDaysInYear,
-	setDate,
-	setDay,
-	setDayOfYear,
-} from "date-fns";
+import { addDays } from "date-fns/addDays";
+import { getDay } from "date-fns/getDay";
+import { getDaysInMonth } from "date-fns/getDaysInMonth";
+import { getDaysInYear } from "date-fns/getDaysInYear";
+import { setDate } from "date-fns/setDate";
+import { setDay } from "date-fns/setDay";
+import { setDayOfYear } from "date-fns/setDayOfYear";
 
 import { type IcsRecurrenceRule, type WeekDayNumber, weekDays } from "@/types";
 

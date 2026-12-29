@@ -1,5 +1,6 @@
 import { UTCDateMini } from "@date-fns/utc";
-import { addYears, isDate } from "date-fns";
+import { addYears } from "date-fns/addYears";
+import { isDate } from "date-fns/isDate";
 
 import type { IcsDateObject, IcsRecurrenceRule, IcsTimezone } from "@/types";
 

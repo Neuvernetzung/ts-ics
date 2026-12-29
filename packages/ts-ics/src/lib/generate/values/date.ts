@@ -4,7 +4,8 @@ import {
   getLocalDateFromUtc,
   timeZoneOffsetToMilliseconds,
 } from "@/utils";
-import { addMilliseconds, isDate } from "date-fns";
+import { addMilliseconds } from "date-fns/addMilliseconds";
+import { isDate } from "date-fns/isDate";
 
 export const generateIcsDate = (date: Date) => {
   if (!isDate(date)) throw Error(`Incorrect date object: ${date}`);

@@ -1,4 +1,6 @@
-import { getDayOfYear, getDaysInYear, setDayOfYear } from "date-fns";
+import { getDayOfYear } from "date-fns/getDayOfYear";
+import { getDaysInYear } from "date-fns/getDaysInYear";
+import { setDayOfYear } from "date-fns/setDayOfYear";
 
 import type { IcsRecurrenceRule } from "@/types";
 

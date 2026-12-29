@@ -1,4 +1,5 @@
-import { getHours, setHours } from "date-fns";
+import { getHours } from "date-fns/getHours";
+import { setHours } from "date-fns/setHours";
 
 import type { IcsRecurrenceRule } from "@/types";
 

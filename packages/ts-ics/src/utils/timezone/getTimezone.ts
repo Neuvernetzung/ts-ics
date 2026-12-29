@@ -1,4 +1,5 @@
-import { millisecondsToHours, millisecondsToMinutes } from "date-fns";
+import { millisecondsToHours } from "date-fns/millisecondsToHours";
+import { millisecondsToMinutes } from "date-fns/millisecondsToMinutes";
 
 import type { IcsDateObject, IcsTimezone } from "@/types";
 

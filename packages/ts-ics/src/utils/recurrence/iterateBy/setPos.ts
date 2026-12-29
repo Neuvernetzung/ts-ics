@@ -1,4 +1,4 @@
-import { compareAsc } from "date-fns";
+import { compareAsc } from "date-fns/compareAsc";
 
 import type { IcsRecurrenceRule } from "@/types";
 
