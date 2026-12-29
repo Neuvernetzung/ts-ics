@@ -2,10 +2,11 @@ import { compareAsc } from "date-fns";
 
 import type { IcsRecurrenceRule, WeekDayNumber } from "@/types";
 
+import { completeRule } from "../completeRule";
 import { iterateByDay } from "./day";
 import { iterateByHour } from "./hour";
 import { iterateByMinute } from "./minute";
-import { iterateByMonth } from "./month";
+import { isMonthCheckedOnDays, iterateByMonth } from "./month";
 import { iterateByMonthDay } from "./monthDay";
 import { iterateBySecond } from "./second";
 import { iterateBySetPos } from "./setPos";
@@ -13,13 +14,14 @@ import { iterateByWeekNo } from "./weekNo";
 import { iterateByYearDay } from "./yearDay";
 
 export const iterateBy = (
-  rule: IcsRecurrenceRule,
-  options: { weekStartsOn: WeekDayNumber },
+  givenRule: IcsRecurrenceRule,
+  options: { start: Date; weekStartsOn: WeekDayNumber },
   dateGroups: Date[][]
 ): Date[][] => {
+  const rule = completeRule(givenRule, options.start);
   let extendedDateGroups = dateGroups;
 
-  if (rule.byMonth) {
+  if (rule.byMonth && !isMonthCheckedOnDays(rule)) {
     extendedDateGroups = iterateByMonth(rule, extendedDateGroups, rule.byMonth);
   }
 
@@ -57,6 +59,10 @@ export const iterateBy = (
     );
   }
 
+  if (rule.byMonth && isMonthCheckedOnDays(rule)) {
+    extendedDateGroups = iterateByMonth(rule, extendedDateGroups, rule.byMonth);
+  }
+
   if (rule.byHour) {
     extendedDateGroups = iterateByHour(rule, extendedDateGroups, rule.byHour);
   }
@@ -79,7 +85,7 @@ export const iterateBy = (
 
   if (rule.bySetPos) {
     extendedDateGroups = iterateBySetPos(
-      rule,
+      givenRule,
       extendedDateGroups,
       rule.bySetPos
     );
