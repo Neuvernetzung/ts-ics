@@ -2,7 +2,7 @@
 
 [![ts-ics v3 by Neuvernetzung](https://raw.githubusercontent.com/Neuvernetzung/ts-ics/master/public/header.svg)](https://neuvernetzung.de/?utm_source=github&utm_campaign=ts-ics&utm_id=ts-ics)
 
-[![NPM](https://nodei.co/npm/ts-ics.png)](https://nodei.co/npm/ts-ics/)
+[![NPM](https://nodei.co/npm/ts-ics.png)](https://www.npmjs.com/package/ts-ics)
 
 This library can parse and create Ics files and provides TypeScript types for easy handling and aims to be fully [RFC 5545](https://www.rfc-editor.org/rfc/rfc5545.html) compliant.
 
