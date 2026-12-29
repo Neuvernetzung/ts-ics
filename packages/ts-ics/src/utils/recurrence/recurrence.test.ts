@@ -3,7 +3,6 @@ import * as dateFns from "date-fns";
 import { addHours, addMinutes } from "date-fns";
 
 import { convertIcsRecurrenceRule } from "@/lib";
-import type { WeekDayNumber } from "@/types";
 
 import { extendByRecurrenceRule } from ".";
 
@@ -16,8 +15,7 @@ const getMinutes = (date: Date) => dateFns.getMinutes(date, inUtc);
 const getMonth = (date: Date) => dateFns.getMonth(date, inUtc);
 const getSeconds = (date: Date) => dateFns.getSeconds(date);
 const getDayOfYear = (date: Date) => dateFns.getDayOfYear(date, inUtc);
-const getWeek = (date: Date, options: { weekStartsOn: WeekDayNumber }) =>
-	dateFns.getWeek(date, { ...options, ...inUtc });
+const getISOWeek = (date: Date) => dateFns.getISOWeek(date, inUtc);
 const addDays = (date: Date, amount: number) =>
 	new Date(+dateFns.addDays(date, amount, inUtc));
 const addWeeks = (date: Date, amount: number) =>
@@ -439,7 +437,7 @@ it("Test extendByRecurrenceRule - Every 20th Monday of the year, forever - V2", 
 	expect(dates.length).toBe(2);
 	dates.forEach((d) => {
 		expect([1]).toContain(getDay(d));
-		expect(getWeek(d, { weekStartsOn: 1 })).toEqual(20);
+		expect(getISOWeek(d)).toEqual(20);
 	});
 });
 

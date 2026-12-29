@@ -1,4 +1,4 @@
-import { getDate, getDaysInMonth, setDate } from "date-fns";
+import { getDate, getDaysInMonth, setDate, setMonth } from "date-fns";
 
 import type { IcsRecurrenceRule } from "@/types";
 
@@ -9,9 +9,19 @@ export const iterateByMonthDay = (
   dateGroups: Date[][],
   byMonthday: NonNullable<IcsRecurrenceRule["byMonthday"]>
 ): Date[][] => {
-  if (rule.frequency === "YEARLY" || rule.frequency === "MONTHLY") {
+  // Nach BYWEEKNO und BYYEARDAY schränkt BYMONTHDAY die Tage nur noch ein.
+  const isExpandedInYear =
+    rule.frequency === "YEARLY" && !rule.byWeekNo && !rule.byYearday;
+
+  if (isExpandedInYear || rule.frequency === "MONTHLY") {
+    // Ohne BYMONTH gilt BYMONTHDAY für jeden Monat des Jahres.
+    const getMonths = (date: Date) =>
+      isExpandedInYear && !rule.byMonth
+        ? Array.from({ length: 12 }, (_, month) => setMonth(date, month))
+        : [date];
+
     return dateGroups.map((dates) =>
-      dates.flatMap((date) => {
+      dates.flatMap(getMonths).flatMap((date) => {
         const daysInMonth = getDaysInMonth(date);
 
         return byMonthday.flatMap((day) => {

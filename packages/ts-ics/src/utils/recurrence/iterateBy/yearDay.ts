@@ -9,7 +9,8 @@ export const iterateByYearDay = (
   dateGroups: Date[][],
   byYearday: NonNullable<IcsRecurrenceRule["byYearday"]>
 ): Date[][] => {
-  if (rule.frequency === "YEARLY") {
+  // Nach BYWEEKNO schränkt BYYEARDAY die Tage nur noch ein.
+  if (rule.frequency === "YEARLY" && !rule.byWeekNo) {
     return dateGroups.map((dates) =>
       dates.flatMap((date) =>
         byYearday.flatMap((day) => {

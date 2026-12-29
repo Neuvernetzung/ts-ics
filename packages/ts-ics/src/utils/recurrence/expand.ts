@@ -49,7 +49,11 @@ export const expandOnWallClock = (
 
   // Periode für Periode erweitern und filtern, damit COUNT erst nach den BY*-Regeln greift.
   for (const date of iterateBase(rule, localStart, (d) => toTime(d) < endTime)) {
-    const [locals] = iterateBy(rule, { weekStartsOn }, [[date]]);
+    const [locals] = iterateBy(
+      rule,
+      { start: localStart, weekStartsOn },
+      [[date]]
+    );
 
     for (const local of locals) {
       const time = toTime(local);

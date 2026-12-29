@@ -6,6 +6,8 @@ import {
   addSeconds,
   addWeeks,
   addYears,
+  setDate,
+  setDayOfYear,
 } from "date-fns";
 
 import type { IcsRecurrenceRule, IcsRecurrenceRuleFrequency } from "@/types";
@@ -23,13 +25,21 @@ const addByFrequency: Record<
   YEARLY: addYears,
 };
 
-// Liefert den Startzeitpunkt jeder Periode, beginnend mit `start`. Der erste Wert nach dem Ende wird noch geliefert, da seine Periode in den Zeitraum hineinreichen kann.
+// Monate und Jahre beginnen am Ersten, damit das Addieren nie auf das Monatsende gekürzt wird. Den Tag setzen die BY*-Regeln (siehe `completeRule`).
+const getFirstPeriod = (rule: IcsRecurrenceRule, start: Date) => {
+  if (rule.frequency === "YEARLY") return setDayOfYear(start, 1);
+  if (rule.frequency === "MONTHLY") return setDate(start, 1);
+  return start;
+};
+
+// Liefert den Anker jeder Periode mit der Uhrzeit von `start`, beginnend mit der Periode, in der `start` liegt. Der erste Wert nach dem Ende wird noch geliefert, da seine Periode in den Zeitraum hineinreichen kann.
 export function* iterateBase(
   rule: IcsRecurrenceRule,
   start: Date,
   isBeforeEnd: (date: Date) => boolean
 ): Generator<Date> {
-  let date = start;
+  const first = getFirstPeriod(rule, start);
+  let date = first;
   yield date;
 
   if (!rule.frequency) return;
@@ -37,8 +47,8 @@ export function* iterateBase(
   const add = addByFrequency[rule.frequency];
   const interval = rule.interval || 1;
 
-  while (isBeforeEnd(date)) {
-    date = add(date, interval);
+  for (let n = 1; isBeforeEnd(date); n++) {
+    date = add(first, n * interval);
     yield date;
   }
 }

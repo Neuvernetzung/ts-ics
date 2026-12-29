@@ -24,18 +24,10 @@ export const iterateByDay = (
 	}));
 
 	if (rule.frequency === "YEARLY") {
-		if (rule.byYearday || rule.byMonthday) {
+		if (rule.byWeekNo || rule.byYearday || rule.byMonthday) {
 			return dateGroups.map((dates) =>
 				dates.filter((date) =>
 					dayIndeces.find(({ day }) => day === getDay(date)),
-				),
-			);
-		}
-
-		if (rule.byWeekNo) {
-			return dateGroups.map((dates) =>
-				dates.flatMap((date) =>
-					dayIndeces.map(({ day }) => setDay(date, day, { weekStartsOn })),
 				),
 			);
 		}
