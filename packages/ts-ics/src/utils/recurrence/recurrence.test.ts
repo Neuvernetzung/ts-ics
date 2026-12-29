@@ -1,6 +1,18 @@
 import { utc } from "@date-fns/utc";
-import * as dateFns from "date-fns";
-import { addHours, addMinutes } from "date-fns";
+import { addDays as dateFns_addDays } from "date-fns/addDays";
+import { addMonths as dateFns_addMonths } from "date-fns/addMonths";
+import { addWeeks as dateFns_addWeeks } from "date-fns/addWeeks";
+import { addYears as dateFns_addYears } from "date-fns/addYears";
+import { getDate as dateFns_getDate } from "date-fns/getDate";
+import { getDay as dateFns_getDay } from "date-fns/getDay";
+import { getDayOfYear as dateFns_getDayOfYear } from "date-fns/getDayOfYear";
+import { getHours as dateFns_getHours } from "date-fns/getHours";
+import { getISOWeek as dateFns_getISOWeek } from "date-fns/getISOWeek";
+import { getMinutes as dateFns_getMinutes } from "date-fns/getMinutes";
+import { getMonth as dateFns_getMonth } from "date-fns/getMonth";
+import { getSeconds as dateFns_getSeconds } from "date-fns/getSeconds";
+import { addHours } from "date-fns/addHours";
+import { addMinutes } from "date-fns/addMinutes";
 
 import { convertIcsRecurrenceRule } from "@/lib";
 
@@ -8,22 +20,22 @@ import { extendByRecurrenceRule } from ".";
 
 // The occurrences are asserted in UTC, independent of the timezone of the process (#346).
 const inUtc = { in: utc };
-const getDate = (date: Date) => dateFns.getDate(date, inUtc);
-const getDay = (date: Date) => dateFns.getDay(date, inUtc);
-const getHours = (date: Date) => dateFns.getHours(date, inUtc);
-const getMinutes = (date: Date) => dateFns.getMinutes(date, inUtc);
-const getMonth = (date: Date) => dateFns.getMonth(date, inUtc);
-const getSeconds = (date: Date) => dateFns.getSeconds(date);
-const getDayOfYear = (date: Date) => dateFns.getDayOfYear(date, inUtc);
-const getISOWeek = (date: Date) => dateFns.getISOWeek(date, inUtc);
+const getDate = (date: Date) => dateFns_getDate(date, inUtc);
+const getDay = (date: Date) => dateFns_getDay(date, inUtc);
+const getHours = (date: Date) => dateFns_getHours(date, inUtc);
+const getMinutes = (date: Date) => dateFns_getMinutes(date, inUtc);
+const getMonth = (date: Date) => dateFns_getMonth(date, inUtc);
+const getSeconds = (date: Date) => dateFns_getSeconds(date);
+const getDayOfYear = (date: Date) => dateFns_getDayOfYear(date, inUtc);
+const getISOWeek = (date: Date) => dateFns_getISOWeek(date, inUtc);
 const addDays = (date: Date, amount: number) =>
-	new Date(+dateFns.addDays(date, amount, inUtc));
+	new Date(+dateFns_addDays(date, amount, inUtc));
 const addWeeks = (date: Date, amount: number) =>
-	new Date(+dateFns.addWeeks(date, amount, inUtc));
+	new Date(+dateFns_addWeeks(date, amount, inUtc));
 const addMonths = (date: Date, amount: number) =>
-	new Date(+dateFns.addMonths(date, amount, inUtc));
+	new Date(+dateFns_addMonths(date, amount, inUtc));
 const addYears = (date: Date, amount: number) =>
-	new Date(+dateFns.addYears(date, amount, inUtc));
+	new Date(+dateFns_addYears(date, amount, inUtc));
 const format = (date: Date) => date.toISOString().slice(0, 19);
 
 it("Test extendByRecurrenceRule - Daily for 10 occurrences", async () => {

@@ -1,4 +1,8 @@
-import { addDays, addHours, addMinutes, addSeconds, addWeeks } from "date-fns";
+import { addDays } from "date-fns/addDays";
+import { addHours } from "date-fns/addHours";
+import { addMinutes } from "date-fns/addMinutes";
+import { addSeconds } from "date-fns/addSeconds";
+import { addWeeks } from "date-fns/addWeeks";
 
 import type { IcsDuration } from "../../types";
 

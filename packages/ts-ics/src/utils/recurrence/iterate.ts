@@ -1,14 +1,12 @@
-import {
-  addDays,
-  addHours,
-  addMinutes,
-  addMonths,
-  addSeconds,
-  addWeeks,
-  addYears,
-  setDate,
-  setDayOfYear,
-} from "date-fns";
+import { addDays } from "date-fns/addDays";
+import { addHours } from "date-fns/addHours";
+import { addMinutes } from "date-fns/addMinutes";
+import { addMonths } from "date-fns/addMonths";
+import { addSeconds } from "date-fns/addSeconds";
+import { addWeeks } from "date-fns/addWeeks";
+import { addYears } from "date-fns/addYears";
+import { setDate } from "date-fns/setDate";
+import { setDayOfYear } from "date-fns/setDayOfYear";
 
 import type { IcsRecurrenceRule, IcsRecurrenceRuleFrequency } from "@/types";
 

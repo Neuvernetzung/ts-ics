@@ -1,4 +1,5 @@
-import { getSeconds, setSeconds } from "date-fns";
+import { getSeconds } from "date-fns/getSeconds";
+import { setSeconds } from "date-fns/setSeconds";
 
 import type { IcsRecurrenceRule } from "@/types";
 

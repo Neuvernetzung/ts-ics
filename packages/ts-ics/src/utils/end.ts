@@ -1,4 +1,4 @@
-import { addDays } from "date-fns";
+import { addDays } from "date-fns/addDays";
 
 import type { IcsEvent } from "../types";
 import { getEventEndFromDuration } from "./duration";

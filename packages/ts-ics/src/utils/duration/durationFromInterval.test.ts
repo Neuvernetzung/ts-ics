@@ -1,13 +1,11 @@
 import { UTCDateMini } from "@date-fns/utc";
-import {
-  addDays,
-  addHours,
-  addMinutes,
-  addMonths,
-  addSeconds,
-  addWeeks,
-  addYears,
-} from "date-fns";
+import { addDays } from "date-fns/addDays";
+import { addHours } from "date-fns/addHours";
+import { addMinutes } from "date-fns/addMinutes";
+import { addMonths } from "date-fns/addMonths";
+import { addSeconds } from "date-fns/addSeconds";
+import { addWeeks } from "date-fns/addWeeks";
+import { addYears } from "date-fns/addYears";
 import { getDurationFromInterval } from "./durationFromInterval";
 
 const weeks = 1;

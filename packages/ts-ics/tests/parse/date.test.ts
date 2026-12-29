@@ -1,6 +1,6 @@
 import { generateIcsUtcDateTime } from "@/lib";
 import { convertIcsDate, convertIcsDateTime } from "@/lib/parse/values/date";
-import { setMilliseconds } from "date-fns";
+import { setMilliseconds } from "date-fns/setMilliseconds";
 
 it("Test Ics Date Time Parse", async () => {
   const value = "20230118T073000Z";

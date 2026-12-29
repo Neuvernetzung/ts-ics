@@ -1,4 +1,6 @@
-import { getDate, getDay, getMonth } from "date-fns";
+import { getDate } from "date-fns/getDate";
+import { getDay } from "date-fns/getDay";
+import { getMonth } from "date-fns/getMonth";
 
 import { type IcsRecurrenceRule, weekDays } from "@/types";
 

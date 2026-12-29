@@ -1,6 +1,6 @@
 import { generateIcsFreeBusy } from "@/lib";
 import type { IcsFreeBusy } from "@/types";
-import { addHours } from "date-fns";
+import { addHours } from "date-fns/addHours";
 
 it("Generate non standard value", () => {
   const date = new Date(2025, 2, 13);

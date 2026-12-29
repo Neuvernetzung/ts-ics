@@ -1,4 +1,4 @@
-import { compareDesc } from "date-fns";
+import { compareDesc } from "date-fns/compareDesc";
 
 import { generateIcsTimeStamp, convertIcsTimeStamp } from "@/lib";
 import { getLine } from "@/lib/parse/utils/line";

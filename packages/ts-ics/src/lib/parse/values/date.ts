@@ -1,7 +1,7 @@
 import { timeZoneOffsetToMilliseconds } from "@/utils";
 import { standardValidate } from "../utils/standardValidate";
 import type { ConvertDate } from "@/types";
-import { subMilliseconds } from "date-fns";
+import { subMilliseconds } from "date-fns/subMilliseconds";
 
 export const convertIcsDate: ConvertDate = (schema, line) => {
   const year = Number.parseInt(line.value.slice(0, 4), 10);
