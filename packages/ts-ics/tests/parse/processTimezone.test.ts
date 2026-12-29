@@ -1,4 +1,5 @@
 import { convertIcsCalendar } from "@/lib";
+import type { IcsRecurrenceRule } from "@/types";
 import { extendByRecurrenceRule, getLocalDateFromUtc } from "@/utils";
 import { icsTestData } from "../utils";
 
@@ -59,8 +60,7 @@ it("keeps the wall clock of DTSTART in its TZID across DST", () => {
 	if (!event?.start || !event.recurrenceRule) throw new Error("no event");
 
 	const dates = extendByRecurrenceRule(event.recurrenceRule, {
-		start: event.start.date,
-		timezone: event.start.timezone,
+		start: event.start,
 		timezones: calendar.timezones,
 	}).map((date) => date.toISOString());
 
@@ -82,8 +82,10 @@ it("keeps the wall clock of an IANA TZID across DST", () => {
 	if (!event?.recurrenceRule) throw new Error("no event");
 
 	const dates = extendByRecurrenceRule(event.recurrenceRule, {
-		start: new Date("2025-03-03T16:00:00Z"), // 08:00 PST
-		timezone: "America/Los_Angeles",
+		start: {
+			date: new Date("2025-03-03T16:00:00Z"), // 08:00 PST
+			timezone: "America/Los_Angeles",
+		},
 	}).map((date) => date.toISOString());
 
 	expect(dates.slice(0, 3)).toEqual([
@@ -108,8 +110,10 @@ it("resolves a wall clock in the gap with the offset before it", () => {
 	const dates = extendByRecurrenceRule(
 		{ frequency: "DAILY", count: 3 },
 		{
-			start: new Date("2025-03-29T01:30:00Z"), // 02:30 CET
-			timezone: "Custom/Berlin",
+			start: {
+				date: new Date("2025-03-29T01:30:00Z"), // 02:30 CET
+				timezone: "Custom/Berlin",
+			},
 			timezones: calendar.timezones,
 		},
 	).map((date) => date.toISOString());
@@ -120,4 +124,47 @@ it("resolves a wall clock in the gap with the offset before it", () => {
 		"2025-03-30T01:30:00.000Z",
 		"2025-03-31T00:30:00.000Z",
 	]);
+});
+
+describe("sub-daily occurrences around a UTC offset change", () => {
+	const run = (rule: IcsRecurrenceRule, date: string) =>
+		extendByRecurrenceRule(rule, {
+			start: { date: new Date(date), timezone: "Europe/Berlin" },
+		}).map((occurrence) => occurrence.toISOString().slice(5, 16));
+
+	it("counts an instant given by two wall clocks around the gap once", () => {
+		expect(
+			run({ frequency: "HOURLY", count: 4 }, "2025-03-29T23:00:00Z"),
+		).toEqual(["03-29T23:00", "03-30T00:00", "03-30T01:00", "03-30T02:00"]);
+	});
+
+	it("keeps the order when the gap shifts a wall clock past the next one", () => {
+		expect(
+			run(
+				{ frequency: "MINUTELY", interval: 30, count: 5 },
+				"2025-03-30T00:30:00Z",
+			),
+		).toEqual([
+			"03-30T00:30",
+			"03-30T01:00",
+			"03-30T01:30",
+			"03-30T02:00",
+			"03-30T02:30",
+		]);
+	});
+
+	it("starts at the given instant in the second pass of an overlap", () => {
+		expect(
+			run({ frequency: "DAILY", count: 2 }, "2025-10-26T01:30:00Z"),
+		).toEqual(["10-26T01:30", "10-27T01:30"]);
+	});
+});
+
+it("returns plain dates", () => {
+	const [date] = extendByRecurrenceRule(
+		{ frequency: "DAILY", count: 1 },
+		{ start: new Date("2025-01-01T00:00:00Z") },
+	);
+
+	expect(date.constructor).toBe(Date);
 });

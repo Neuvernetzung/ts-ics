@@ -458,14 +458,13 @@ const dates = extendByRecurrenceRule(rule, {
 });
 ```
 
-The rule is expanded on the UTC fields of `start`, so the result does not depend on the timezone of the process. For a DTSTART with `TZID`, pass `timezone` (and the `VTIMEZONE`s of the calendar as `timezones`): the occurrences then keep the wall clock of DTSTART in that timezone across DST changes (RFC 5545 §3.3.10), and a wall clock in a gap or overlap is resolved like any DATE-TIME with `TZID` (§3.3.5).
+The rule is expanded in UTC, so the result does not depend on the timezone of the process. For a DTSTART with `TZID`, pass the date object itself as `start`, and the `VTIMEZONE`s of the calendar as `timezones`: the occurrences then keep the wall clock of DTSTART in that timezone across DST changes (RFC 5545 §3.3.10), and a wall clock in a gap or overlap is resolved like any DATE-TIME with `TZID` (§3.3.5).
 
 ```ts
 const event = calendar.events[0];
 
 const dates = extendByRecurrenceRule(event.recurrenceRule, {
-  start: event.start.date,
-  timezone: event.start.timezone,
+  start: event.start,
   timezones: calendar.timezones,
 });
 ```

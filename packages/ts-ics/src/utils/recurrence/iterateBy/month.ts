@@ -1,6 +1,6 @@
-import type { IcsRecurrenceRule } from "@/types";
+import { getMonth, setMonth } from "date-fns";
 
-import { setUtcMonth } from "../utc";
+import type { IcsRecurrenceRule } from "@/types";
 
 export const iterateByMonth = (
   rule: IcsRecurrenceRule,
@@ -9,11 +9,11 @@ export const iterateByMonth = (
 ): Date[][] => {
   if (rule.frequency === "YEARLY") {
     return dateGroups.map((dates) =>
-      dates.flatMap((date) => byMonth.map((month) => setUtcMonth(date, month)))
+      dates.flatMap((date) => byMonth.map((month) => setMonth(date, month)))
     );
   }
 
   return dateGroups.map((dates) =>
-    dates.filter((date) => byMonth.includes(date.getUTCMonth()))
+    dates.filter((date) => byMonth.includes(getMonth(date)))
   );
 };

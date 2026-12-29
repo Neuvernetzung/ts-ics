@@ -1,6 +1,8 @@
+import { addMilliseconds, subMilliseconds } from "date-fns";
+
 import type { IcsTimezoneProp } from "@/types";
 
-import { expandWithFixedOffset } from "../recurrence/expand";
+import { expandRecurrenceRule } from "../recurrence/expand";
 import { timeZoneOffsetToMilliseconds } from "./offsetToMilliseconds";
 
 /**
@@ -14,13 +16,18 @@ export const extendTimezoneProps = (
 	timezoneProps: IcsTimezoneProp[],
 ): IcsTimezoneProp[] =>
 	timezoneProps.flatMap((timezoneProp) => {
+		const offsetFrom =
+			timeZoneOffsetToMilliseconds(timezoneProp.offsetFrom.value) || 0;
+
 		const starts = timezoneProp.recurrenceRule
-			? expandWithFixedOffset(timezoneProp.recurrenceRule, {
-					start: timezoneProp.start.value,
-					end: date,
-					offset:
-						timeZoneOffsetToMilliseconds(timezoneProp.offsetFrom.value) || 0,
-				})
+			? expandRecurrenceRule(
+					timezoneProp.recurrenceRule,
+					{ start: timezoneProp.start.value, end: date },
+					{
+						toLocal: (utc) => addMilliseconds(utc, offsetFrom),
+						toUtc: (local) => subMilliseconds(local, offsetFrom),
+					},
+				)
 			: [timezoneProp.start.value];
 
 		if (!timezoneProp.recurrenceRule && !timezoneProp.recurrenceDates)

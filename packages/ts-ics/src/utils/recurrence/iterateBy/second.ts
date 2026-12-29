@@ -1,6 +1,6 @@
-import type { IcsRecurrenceRule } from "@/types";
+import { getSeconds, setSeconds } from "date-fns";
 
-import { setUtcSeconds } from "../utc";
+import type { IcsRecurrenceRule } from "@/types";
 
 export const iterateBySecond = (
   rule: IcsRecurrenceRule,
@@ -16,11 +16,11 @@ export const iterateBySecond = (
     rule.frequency === "MINUTELY"
   ) {
     return dateGroups.map((dates) =>
-      dates.flatMap((date) => bySecond.map((second) => setUtcSeconds(date, second)))
+      dates.flatMap((date) => bySecond.map((hour) => setSeconds(date, hour)))
     );
   }
 
   return dateGroups.map((dates) =>
-    dates.filter((date) => bySecond.includes(date.getUTCSeconds()))
+    dates.filter((date) => bySecond.includes(getSeconds(date)))
   );
 };

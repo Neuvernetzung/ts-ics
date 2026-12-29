@@ -1,13 +1,14 @@
-import { addHours, addMinutes, addSeconds } from "date-fns";
-
-import { addUtcDays, addUtcMonths } from "../recurrence/utc";
+import { UTCDateMini } from "@date-fns/utc";
+import {
+  addDays,
+  addHours,
+  addMinutes,
+  addMonths,
+  addSeconds,
+  addWeeks,
+  addYears,
+} from "date-fns";
 import { getDurationFromInterval } from "./durationFromInterval";
-
-// Days, months and years on the UTC fields, so no DST change of the process timezone is in between (#346).
-const addDays = addUtcDays;
-const addWeeks = (date: Date, amount: number) => addUtcDays(date, amount * 7);
-const addMonths = addUtcMonths;
-const addYears = (date: Date, amount: number) => addUtcMonths(date, amount * 12);
 
 const weeks = 1;
 const days = 2;
@@ -16,7 +17,7 @@ const minutes = 4;
 const seconds = 5;
 
 it("Test getDurationFromInterval", async () => {
-  const start = new Date("2023-09-01");
+  const start = new UTCDateMini("2023-09-01");
   const end = addWeeks(
     addDays(
       addHours(addMinutes(addSeconds(start, seconds), minutes), hours),
@@ -36,7 +37,7 @@ it("Test getDurationFromInterval", async () => {
 });
 
 it("Test getDurationFromInterval", async () => {
-  const start = new Date("2023-09-01");
+  const start = new UTCDateMini("2023-09-01");
   const end = addWeeks(
     addDays(
       addHours(addMinutes(addSeconds(start, seconds), minutes), hours),
@@ -59,7 +60,7 @@ const years = 1;
 const months = 1;
 
 it("Test getDurationFromInterval", async () => {
-  const start = new Date("2023-09-01");
+  const start = new UTCDateMini("2023-09-01");
   const end = addYears(
     addMonths(
       addWeeks(

@@ -1,25 +1,31 @@
+import { utc } from "@date-fns/utc";
+import * as dateFns from "date-fns";
 import { addHours, addMinutes } from "date-fns";
 
 import { convertIcsRecurrenceRule } from "@/lib";
 import type { WeekDayNumber } from "@/types";
 
 import { extendByRecurrenceRule } from ".";
-import { addUtcDays, addUtcMonths, getUtcDayOfYear, getUtcWeek } from "./utc";
 
-// The recurrence utilities work on the UTC fields of a date (#346), so the tests read them too.
-const getDate = (date: Date) => date.getUTCDate();
-const getDay = (date: Date) => date.getUTCDay();
-const getHours = (date: Date) => date.getUTCHours();
-const getMinutes = (date: Date) => date.getUTCMinutes();
-const getMonth = (date: Date) => date.getUTCMonth();
-const getSeconds = (date: Date) => date.getUTCSeconds();
-const getDayOfYear = getUtcDayOfYear;
-const getWeek = (date: Date, { weekStartsOn }: { weekStartsOn: WeekDayNumber }) =>
-	getUtcWeek(date, weekStartsOn);
-const addDays = addUtcDays;
-const addWeeks = (date: Date, amount: number) => addUtcDays(date, amount * 7);
-const addMonths = addUtcMonths;
-const addYears = (date: Date, amount: number) => addUtcMonths(date, amount * 12);
+// The occurrences are asserted in UTC, independent of the timezone of the process (#346).
+const inUtc = { in: utc };
+const getDate = (date: Date) => dateFns.getDate(date, inUtc);
+const getDay = (date: Date) => dateFns.getDay(date, inUtc);
+const getHours = (date: Date) => dateFns.getHours(date, inUtc);
+const getMinutes = (date: Date) => dateFns.getMinutes(date, inUtc);
+const getMonth = (date: Date) => dateFns.getMonth(date, inUtc);
+const getSeconds = (date: Date) => dateFns.getSeconds(date);
+const getDayOfYear = (date: Date) => dateFns.getDayOfYear(date, inUtc);
+const getWeek = (date: Date, options: { weekStartsOn: WeekDayNumber }) =>
+	dateFns.getWeek(date, { ...options, ...inUtc });
+const addDays = (date: Date, amount: number) =>
+	new Date(+dateFns.addDays(date, amount, inUtc));
+const addWeeks = (date: Date, amount: number) =>
+	new Date(+dateFns.addWeeks(date, amount, inUtc));
+const addMonths = (date: Date, amount: number) =>
+	new Date(+dateFns.addMonths(date, amount, inUtc));
+const addYears = (date: Date, amount: number) =>
+	new Date(+dateFns.addYears(date, amount, inUtc));
 const format = (date: Date) => date.toISOString().slice(0, 19);
 
 it("Test extendByRecurrenceRule - Daily for 10 occurrences", async () => {
