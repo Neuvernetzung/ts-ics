@@ -1,7 +1,7 @@
 {
 	"name": "@ts-ics/migrate-data-to-v3",
 	"author": "Neuvernetzung Medienagentur UG",
-	"version": "2.4.10",
+	"version": "3.0.0",
 	"description": "Migrate stored ts-ics v2 objects to the ts-ics v3 types",
 	"type": "module",
 	"main": "./dist/index.cjs",
@@ -32,7 +32,7 @@
 	},
 	"license": "MIT",
 	"dependencies": {
-		"ts-ics": "^2.4.10"
+		"ts-ics": "^3.0.0"
 	},
 	"devDependencies": {
 		"@rslib/core": "^1.1.3",
