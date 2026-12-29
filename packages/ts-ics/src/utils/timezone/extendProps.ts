@@ -2,7 +2,7 @@ import { addMilliseconds, subMilliseconds } from "date-fns";
 
 import type { IcsTimezoneProp } from "@/types";
 
-import { expandRecurrenceRule } from "../recurrence/expand";
+import { expandOnWallClock } from "../recurrence/expand";
 import { timeZoneOffsetToMilliseconds } from "./offsetToMilliseconds";
 
 /**
@@ -20,7 +20,7 @@ export const extendTimezoneProps = (
 			timeZoneOffsetToMilliseconds(timezoneProp.offsetFrom.value) || 0;
 
 		const starts = timezoneProp.recurrenceRule
-			? expandRecurrenceRule(
+			? expandOnWallClock(
 					timezoneProp.recurrenceRule,
 					{ start: timezoneProp.start.value, end: date },
 					{

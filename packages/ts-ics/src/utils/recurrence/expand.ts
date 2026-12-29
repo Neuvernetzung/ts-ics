@@ -24,7 +24,7 @@ export const UTC_WALL_CLOCK: WallClock = {
  * The rule is expanded with a `UTCDateMini`: date-fns keeps the type of the dates it is given and so
  * works on the UTC fields instead of the timezone of the process (#346).
  */
-export const expandRecurrenceRule = (
+export const expandOnWallClock = (
   rule: IcsRecurrenceRule,
   { start, end }: { start: Date; end: Date },
   { toLocal, toUtc }: WallClock

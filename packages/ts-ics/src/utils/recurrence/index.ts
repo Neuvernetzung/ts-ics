@@ -8,7 +8,7 @@ import {
   getUtcDateFromLocal,
   isTimezoneResolvable,
 } from "../timezone/getTimezone";
-import { expandRecurrenceRule, UTC_WALL_CLOCK, type WallClock } from "./expand";
+import { expandOnWallClock, UTC_WALL_CLOCK, type WallClock } from "./expand";
 
 export type ExtendByRecurrenceRuleOptions = {
   /**
@@ -55,7 +55,7 @@ export const extendByRecurrenceRule = (
   const exceptions = new Set(options.exceptions?.map((date) => date.getTime()));
 
   // EXDATE wird nach COUNT angewendet und verbraucht damit Vorkommen (RFC 5545 3.8.5.1).
-  return expandRecurrenceRule(
+  return expandOnWallClock(
     rule,
     { start, end },
     getWallClock(dtStart, options.timezones)
