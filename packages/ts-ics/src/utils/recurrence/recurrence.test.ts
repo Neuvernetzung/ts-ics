@@ -1,24 +1,32 @@
-import {
-	addDays,
-	addHours,
-	addMinutes,
-	addMonths,
-	addWeeks,
-	addYears,
-	format,
-	getDate,
-	getDay,
-	getDayOfYear,
-	getHours,
-	getMinutes,
-	getMonth,
-	getSeconds,
-	getWeek,
-} from "date-fns";
+import { utc } from "@date-fns/utc";
+import * as dateFns from "date-fns";
+import { addHours, addMinutes } from "date-fns";
 
 import { convertIcsRecurrenceRule } from "@/lib";
+import type { WeekDayNumber } from "@/types";
 
 import { extendByRecurrenceRule } from ".";
+
+// The occurrences are asserted in UTC, independent of the timezone of the process (#346).
+const inUtc = { in: utc };
+const getDate = (date: Date) => dateFns.getDate(date, inUtc);
+const getDay = (date: Date) => dateFns.getDay(date, inUtc);
+const getHours = (date: Date) => dateFns.getHours(date, inUtc);
+const getMinutes = (date: Date) => dateFns.getMinutes(date, inUtc);
+const getMonth = (date: Date) => dateFns.getMonth(date, inUtc);
+const getSeconds = (date: Date) => dateFns.getSeconds(date);
+const getDayOfYear = (date: Date) => dateFns.getDayOfYear(date, inUtc);
+const getWeek = (date: Date, options: { weekStartsOn: WeekDayNumber }) =>
+	dateFns.getWeek(date, { ...options, ...inUtc });
+const addDays = (date: Date, amount: number) =>
+	new Date(+dateFns.addDays(date, amount, inUtc));
+const addWeeks = (date: Date, amount: number) =>
+	new Date(+dateFns.addWeeks(date, amount, inUtc));
+const addMonths = (date: Date, amount: number) =>
+	new Date(+dateFns.addMonths(date, amount, inUtc));
+const addYears = (date: Date, amount: number) =>
+	new Date(+dateFns.addYears(date, amount, inUtc));
+const format = (date: Date) => date.toISOString().slice(0, 19);
 
 it("Test extendByRecurrenceRule - Daily for 10 occurrences", async () => {
 	const start = new Date(Date.UTC(2023, 5, 17));
@@ -710,9 +718,12 @@ it("Test extendByRecurrenceRule - An example where an invalid date (i.e., Februa
 });
 
 it("Test extendByRecurrenceRule - Every Friday the 13th except first and last", async () => {
-	const start = new Date(2024, 1, 1);
-	const end = new Date(2027, 1, 1);
-	const exceptions = [new Date(2024, 8, 13), new Date(2026, 10, 13)];
+	const start = new Date(Date.UTC(2024, 1, 1));
+	const end = new Date(Date.UTC(2027, 1, 1));
+	const exceptions = [
+		new Date(Date.UTC(2024, 8, 13)),
+		new Date(Date.UTC(2026, 10, 13)),
+	];
 	const value = "FREQ=MONTHLY;BYDAY=FR;BYMONTHDAY=13";
 
 	const rule = convertIcsRecurrenceRule(undefined, { value });
@@ -729,15 +740,14 @@ it("Test extendByRecurrenceRule - Every Friday the 13th except first and last", 
 });
 
 // https://github.com/Neuvernetzung/ts-ics/issues/260
-// Recurrences are evaluated in local time (like date-fns), so start and
-// expected values are local timestamps. With TZ=UTC they match the issue.
+// Start and expected values are wall clocks in UTC fields, independent of the process timezone (#346).
 describe("extendByRecurrenceRule - gh#260", () => {
 	const run = (value: string, start: string, limit?: number) =>
 		extendByRecurrenceRule(convertIcsRecurrenceRule(undefined, { value }), {
-			start: new Date(start),
+			start: new Date(`${start}Z`),
 		})
 			.slice(0, limit)
-			.map((d) => format(d, "yyyy-MM-dd'T'HH:mm:ss"));
+			.map((d) => format(d));
 
 	describe("negative BYMONTHDAY", () => {
 		it("counts from the end of the month", () => {
@@ -948,10 +958,10 @@ describe("extendByRecurrenceRule - gh#260", () => {
 			const dates = extendByRecurrenceRule(
 				convertIcsRecurrenceRule(undefined, { value: "FREQ=MONTHLY;COUNT=3" }),
 				{
-					start: new Date("2024-01-15T09:00:00"),
-					exceptions: [new Date("2024-02-15T09:00:00")],
+					start: new Date("2024-01-15T09:00:00Z"),
+					exceptions: [new Date("2024-02-15T09:00:00Z")],
 				},
-			).map((d) => format(d, "yyyy-MM-dd'T'HH:mm:ss"));
+			).map((d) => format(d));
 
 			expect(dates).toEqual(["2024-01-15T09:00:00", "2024-03-15T09:00:00"]);
 		});

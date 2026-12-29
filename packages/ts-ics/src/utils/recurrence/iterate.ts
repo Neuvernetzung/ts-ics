@@ -23,10 +23,11 @@ const addByFrequency: Record<
   YEARLY: addYears,
 };
 
-// Liefert den Startzeitpunkt jeder Periode, beginnend mit `start`. Der erste Wert nach `end` wird noch geliefert, da seine Periode in den Zeitraum hineinreichen kann.
+// Liefert den Startzeitpunkt jeder Periode, beginnend mit `start`. Der erste Wert nach dem Ende wird noch geliefert, da seine Periode in den Zeitraum hineinreichen kann.
 export function* iterateBase(
   rule: IcsRecurrenceRule,
-  { start, end }: { start: Date; end: Date }
+  start: Date,
+  isBeforeEnd: (date: Date) => boolean
 ): Generator<Date> {
   let date = start;
   yield date;
@@ -36,7 +37,7 @@ export function* iterateBase(
   const add = addByFrequency[rule.frequency];
   const interval = rule.interval || 1;
 
-  while (date < end) {
+  while (isBeforeEnd(date)) {
     date = add(date, interval);
     yield date;
   }

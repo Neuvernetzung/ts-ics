@@ -1,3 +1,4 @@
+import { UTCDateMini } from "@date-fns/utc";
 import {
   differenceInDays,
   differenceInHours,
@@ -12,14 +13,18 @@ export const getDurationFromInterval = (
   start: Date,
   end: Date
 ): IcsDuration => {
-  const weeks = Math.abs(differenceInWeeks(end, start));
-  const rawDays = Math.abs(differenceInDays(end, start));
+  // A day is 24 hours, also across a DST change in the timezone of the process (#346).
+  const utcStart = new UTCDateMini(start.getTime());
+  const utcEnd = new UTCDateMini(end.getTime());
+
+  const weeks = Math.abs(differenceInWeeks(utcEnd, utcStart));
+  const rawDays = Math.abs(differenceInDays(utcEnd, utcStart));
   const days = rawDays - weeks * 7;
-  const rawHours = Math.abs(differenceInHours(end, start));
+  const rawHours = Math.abs(differenceInHours(utcEnd, utcStart));
   const hours = rawHours - rawDays * 24;
-  const rawMinutes = Math.abs(differenceInMinutes(end, start));
+  const rawMinutes = Math.abs(differenceInMinutes(utcEnd, utcStart));
   const minutes = rawMinutes - rawHours * 60;
-  const rawSeconds = Math.abs(differenceInSeconds(end, start));
+  const rawSeconds = Math.abs(differenceInSeconds(utcEnd, utcStart));
   const seconds = rawSeconds - rawMinutes * 60;
 
   return {

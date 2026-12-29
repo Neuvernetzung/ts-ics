@@ -1,19 +1,16 @@
 import {
-	eachDayOfInterval,
-	endOfMonth,
-	endOfYear,
+	addDays,
 	getDay,
-	getHours,
-	getMilliseconds,
-	getMinutes,
-	getSeconds,
-	set,
+	getDaysInMonth,
+	getDaysInYear,
+	setDate,
 	setDay,
-	startOfMonth,
-	startOfYear,
+	setDayOfYear,
 } from "date-fns";
 
 import { type IcsRecurrenceRule, type WeekDayNumber, weekDays } from "@/types";
+
+import { resolveOrdinal } from "./ordinal";
 
 export const iterateByDay = (
 	rule: IcsRecurrenceRule,
@@ -47,13 +44,7 @@ export const iterateByDay = (
 			return dateGroups.map((dates) =>
 				dates.flatMap((date) =>
 					dayIndeces.flatMap(({ day, occurrence }) =>
-						expandByOccurence(
-							date,
-							startOfMonth(date),
-							endOfMonth(date),
-							day,
-							occurrence,
-						),
+						expandInMonth(date, day, occurrence),
 					),
 				),
 			);
@@ -62,13 +53,7 @@ export const iterateByDay = (
 		return dateGroups.map((dates) =>
 			dates.flatMap((date) =>
 				dayIndeces.flatMap(({ day, occurrence }) =>
-					expandByOccurence(
-						date,
-						startOfYear(date),
-						endOfYear(date),
-						day,
-						occurrence,
-					),
+					expandInYear(date, day, occurrence),
 				),
 			),
 		);
@@ -86,13 +71,7 @@ export const iterateByDay = (
 		return dateGroups.map((dates) =>
 			dates.flatMap((date) =>
 				dayIndeces.flatMap(({ day, occurrence }) =>
-					expandByOccurence(
-						date,
-						startOfMonth(date),
-						endOfMonth(date),
-						day,
-						occurrence,
-					),
+					expandInMonth(date, day, occurrence),
 				),
 			),
 		);
@@ -111,29 +90,33 @@ export const iterateByDay = (
 	);
 };
 
-// Liefert alle passenden Wochentage im Zeitraum bzw. bei gesetzter occurrence nur den n-ten (negativ: vom Ende her). Die Uhrzeit wird von `date` übernommen.
-const expandByOccurence = (
-	date: Date,
-	start: Date,
-	end: Date,
+// Liefert alle passenden Wochentage in den `length` Tagen ab `firstDay` bzw. bei gesetzter occurrence nur den n-ten (negativ: vom Ende her).
+const expandByOccurrence = (
+	firstDay: Date,
+	length: number,
 	day: number,
 	occurrence?: number,
 ): Date[] => {
-	const days = eachDayOfInterval({ start, end })
-		.filter((d) => getDay(d) === day)
-		.map((d) => withTimeOf(d, date));
+	const offset = (day - getDay(firstDay) + 7) % 7;
+	const count = Math.ceil((length - offset) / 7);
 
-	if (!occurrence) return days;
+	if (!occurrence)
+		return Array.from({ length: count }, (_, i) =>
+			addDays(firstDay, offset + i * 7),
+		);
 
-	const nthDay = days.at(occurrence > 0 ? occurrence - 1 : occurrence);
+	const nth = resolveOrdinal(occurrence, count);
 
-	return nthDay ? [nthDay] : [];
+	return nth ? [addDays(firstDay, offset + (nth - 1) * 7)] : [];
 };
 
-const withTimeOf = (day: Date, time: Date) =>
-	set(day, {
-		hours: getHours(time),
-		minutes: getMinutes(time),
-		seconds: getSeconds(time),
-		milliseconds: getMilliseconds(time),
-	});
+const expandInMonth = (date: Date, day: number, occurrence?: number) =>
+	expandByOccurrence(setDate(date, 1), getDaysInMonth(date), day, occurrence);
+
+const expandInYear = (date: Date, day: number, occurrence?: number) =>
+	expandByOccurrence(
+		setDayOfYear(date, 1),
+		getDaysInYear(date),
+		day,
+		occurrence,
+	);

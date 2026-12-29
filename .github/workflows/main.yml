@@ -39,6 +39,17 @@ jobs:
       - name: Test
         run: npm run test
 
+      # Dates must not depend on the timezone of the process (#346): west of UTC, east of UTC
+      # with DST on the southern hemisphere, and an offset that is not a whole hour.
+      - name: Test in other process timezones
+        working-directory: packages/ts-ics
+        run: |
+          for tz in America/Los_Angeles Pacific/Auckland Asia/Kolkata; do
+            echo "::group::TZ=$tz"
+            TZ=$tz npx vitest run
+            echo "::endgroup::"
+          done
+
   sabre:
     name: Conformance against sabre/vobject
     runs-on: ubuntu-latest

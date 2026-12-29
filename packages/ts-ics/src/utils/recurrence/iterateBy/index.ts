@@ -1,8 +1,7 @@
-import { compareAsc, isWithinInterval } from "date-fns";
+import { compareAsc } from "date-fns";
 
 import type { IcsRecurrenceRule, WeekDayNumber } from "@/types";
 
-import type { ExtendByRecurrenceRuleOptions } from "..";
 import { iterateByDay } from "./day";
 import { iterateByHour } from "./hour";
 import { iterateByMinute } from "./minute";
@@ -15,9 +14,7 @@ import { iterateByYearDay } from "./yearDay";
 
 export const iterateBy = (
   rule: IcsRecurrenceRule,
-  options: Required<Omit<ExtendByRecurrenceRuleOptions, "exceptions">> & {
-    weekStartsOn: WeekDayNumber;
-  },
+  options: { weekStartsOn: WeekDayNumber },
   dateGroups: Date[][]
 ): Date[][] => {
   let extendedDateGroups = dateGroups;
@@ -88,11 +85,5 @@ export const iterateBy = (
     );
   }
 
-  return extendedDateGroups.map((dates) =>
-    dates
-      .sort(compareAsc)
-      .filter((date) =>
-        isWithinInterval(date, { start: options.start, end: options.end })
-      )
-  );
+  return extendedDateGroups.map((dates) => dates.sort(compareAsc));
 };

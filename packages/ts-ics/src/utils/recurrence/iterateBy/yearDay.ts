@@ -1,6 +1,8 @@
-import { getYear, setDayOfYear } from "date-fns";
+import { getDayOfYear, getDaysInYear, setDayOfYear } from "date-fns";
 
 import type { IcsRecurrenceRule } from "@/types";
+
+import { resolveOrdinal } from "./ordinal";
 
 export const iterateByYearDay = (
   rule: IcsRecurrenceRule,
@@ -9,7 +11,12 @@ export const iterateByYearDay = (
 ): Date[][] => {
   if (rule.frequency === "YEARLY") {
     return dateGroups.map((dates) =>
-      dates.flatMap((date) => byYearday.map((year) => setDayOfYear(date, year)))
+      dates.flatMap((date) =>
+        byYearday.flatMap((day) => {
+          const resolved = resolveOrdinal(day, getDaysInYear(date));
+          return resolved === undefined ? [] : [setDayOfYear(date, resolved)];
+        })
+      )
     );
   }
 
@@ -21,6 +28,10 @@ export const iterateByYearDay = (
     return dateGroups; // Nicht verfügbar für Monthly, Weekly und Daily
 
   return dateGroups.map((dates) =>
-    dates.filter((date) => byYearday.includes(getYear(date)))
+    dates.filter((date) =>
+      byYearday.some(
+        (day) => resolveOrdinal(day, getDaysInYear(date)) === getDayOfYear(date)
+      )
+    )
   );
 };
