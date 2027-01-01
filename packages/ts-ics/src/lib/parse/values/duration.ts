@@ -9,6 +9,8 @@ export const convertIcsDuration: ConvertDuration = (schema, line) => {
 	if (newString[0] === "-") {
 		duration.before = true;
 		newString = newString.slice(1);
+	} else if (newString[0] === "+") {
+		newString = newString.slice(1);
 	}
 	newString = newString.slice(1); // P entfernen
 
