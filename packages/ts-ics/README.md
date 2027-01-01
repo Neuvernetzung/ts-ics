@@ -482,7 +482,3 @@ const calendar = migrateCalendarToV3(storedV2Calendar);
 ## License
 
 MIT - [License](https://github.com/Neuvernetzung/ts-ics/blob/master/LICENSE)
-
-## Thanks
-
-Thanks to [iCalendar.org](https://icalendar.org/) for the ics documentation and the many examples which are used for testing purposes.
